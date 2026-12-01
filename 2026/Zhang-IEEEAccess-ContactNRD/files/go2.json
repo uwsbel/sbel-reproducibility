@@ -1,0 +1,619 @@
+{
+ "repo": "uwsbel/NeDM",
+ "repo_type": "dataset",
+ "files": [
+  {
+   "path": "go2_sand_finetune/eval/eval_suite_v2/results/decision_q1.json",
+   "revision": "ee97b73e395e690659a50b45db8a32bda97a9575",
+   "sha256": "97c606cd6b85e1600365bacb5d6370963021fe8250c8ee18a9f48aa8e1e22cd7",
+   "bytes": 44275,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "Table tab:go2, held-out text, Fig. go2 (b)"
+  },
+  {
+   "path": "go2_sand_finetune/eval/eval_suite_v2/results/episodes_q1.json",
+   "revision": "ee97b73e395e690659a50b45db8a32bda97a9575",
+   "sha256": "2963053cde13421afd0d7589696038c7208fe64670a231e2fcc84e1b4fbcb9b1",
+   "bytes": 3443026,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "Table tab:go2 progress/command; falls by cell"
+  },
+  {
+   "path": "go2_sand_finetune/eval/eval_suite_v2/suite_v2.json",
+   "revision": "ee97b73e395e690659a50b45db8a32bda97a9575",
+   "sha256": "9f21ffc0363d8e0dc65897f1603e1b5837967097287aaeda98501f3b5c36b599",
+   "bytes": 61409,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "held-out suite design (commands, repeats, phase shifts, thresholds)"
+  },
+  {
+   "path": "go2_sand_finetune/eval/eval_suite_v2/RELEASE.json",
+   "revision": "ee97b73e395e690659a50b45db8a32bda97a9575",
+   "sha256": "db1e85288ec1282beaf72433b9f126e8ac4bb34b7c33c0ee8a2b2e3bd2e8a6af",
+   "bytes": 2505,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "App. sel-go2: picks sent to the held-out suite; released ONNX sha256"
+  },
+  {
+   "path": "go2_sand_finetune/eval/selection/selection_v1_result.json",
+   "revision": "ee97b73e395e690659a50b45db8a32bda97a9575",
+   "sha256": "def5edccd01a453d6dadd1fcad594df01ab894afa705ea8cff6a614ec95cd931",
+   "bytes": 90929,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "App. sel-go2: 21 candidates, selection scores"
+  },
+  {
+   "path": "go2_sand_finetune/eval/selection/phase4/selection_v2_result.json",
+   "revision": "ee97b73e395e690659a50b45db8a32bda97a9575",
+   "sha256": "eb5ea794b87e66302ca5d35da122f6d302775e5c3ec1334d877d0ef8a8a2a401",
+   "bytes": 61571,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "App. sel-go2: later rule v2 picks"
+  },
+  {
+   "path": "go2_sand_finetune/eval/selection/phase5/selection_v3_result.json",
+   "revision": "ee97b73e395e690659a50b45db8a32bda97a9575",
+   "sha256": "b5ba413f2d9bf36a8a033f2f4dd39a599c63366bd0acc99ca6bc614579fd7897",
+   "bytes": 96698,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "App. sel-go2: later rule v3 picks"
+  },
+  {
+   "path": "go2_sand_finetune/nrd/gates/candidate_runs/FRESH-b/gate_results.json",
+   "revision": "ee97b73e395e690659a50b45db8a32bda97a9575",
+   "sha256": "bb04b8b454221d791847a66b0f7957273991f1cb2810ff90ec0f053173016541",
+   "bytes": 734705,
+   "groups": [
+    "t1",
+    "t2-go2"
+   ],
+   "used_by": "Table tab:dynamics Go2 row; NRD fall share; gain bias"
+  },
+  {
+   "path": "go2_sand_finetune/nrd/gates/candidate_runs/FRESH-b/gate_verdict.json",
+   "revision": "ee97b73e395e690659a50b45db8a32bda97a9575",
+   "sha256": "8bb95941ca0ebb651e28c32abf07538add2aee0ab1fe5ec05eb340d544fe1e4e",
+   "bytes": 37094,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "App. sel-go2: gate limit and rigid rules"
+  },
+  {
+   "path": "go2_sand_finetune/nrd/gates/candidate_runs/FRESH-a/gate_verdict.json",
+   "revision": "ee97b73e395e690659a50b45db8a32bda97a9575",
+   "sha256": "8c46e67bbcdb58c6c4862c48b29d0cc549730044698671e0b3aede4add45e3a0",
+   "bytes": 37130,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "App. sel-go2: seed 61 gap"
+  },
+  {
+   "path": "go2_sand_finetune/nrd/reports/replicate/gate_runs/FRESH-c/gate_verdict.json",
+   "revision": "ee97b73e395e690659a50b45db8a32bda97a9575",
+   "sha256": "75f1486b59720e45fca3da98abd5737da761bbb57820e29b0d7df11925303d4a",
+   "bytes": 37138,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "App. sel-go2: seed 63 gap"
+  },
+  {
+   "path": "go2_sand_finetune/nrd/reports/replicate/gate_runs/FRESH-d/gate_verdict.json",
+   "revision": "ee97b73e395e690659a50b45db8a32bda97a9575",
+   "sha256": "536fc5cc6463ea4fec4e759f21ef74d803b1f21e5d269fcb46100e02f9332a48",
+   "bytes": 37093,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "App. sel-go2: seed 64 gap"
+  },
+  {
+   "path": "go2_sand_finetune/nrd/gates/waiver_v1.json",
+   "revision": "ee97b73e395e690659a50b45db8a32bda97a9575",
+   "sha256": "9f045fee4dc6bbbe204987e8c9669b60f5d287f40941c2c318561eb71eaa5c40",
+   "bytes": 1522,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "App. sel-go2: written waiver"
+  },
+  {
+   "path": "go2_sand_finetune/eval/rigid_check/results_p2nrd.json",
+   "revision": "ee97b73e395e690659a50b45db8a32bda97a9575",
+   "sha256": "8ea4720b66c35dd25be8b5b8cc26383616cb9238cd71fc64e3931367bf4e100b",
+   "bytes": 26368,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "rigid dev120 check of the released policy"
+  },
+  {
+   "path": "go2_sand_finetune/eval/rigid_check/deploy_results_sel1.json",
+   "revision": "ee97b73e395e690659a50b45db8a32bda97a9575",
+   "sha256": "0cccbc15683426cf0f13a5ccdf65b65f6178f941ecd5c0da5e07b8fd37d5ccf8",
+   "bytes": 66464,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "C++ deploy check of the released policy"
+  },
+  {
+   "path": "go2_sand_finetune/eval/mechanism/results.json",
+   "revision": "ee97b73e395e690659a50b45db8a32bda97a9575",
+   "sha256": "ad9bb31e3b5201ef0b2a357c55e3219540bb379f4eca127c6be421be9b528416",
+   "bytes": 52627,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "failure mechanism (ratio early/late, persistence)"
+  },
+  {
+   "path": "go2_sand_finetune/eval/mechanism/data/episodes.json",
+   "revision": "ee97b73e395e690659a50b45db8a32bda97a9575",
+   "sha256": "500fa60ed24563575a27ebc9d6ea5483cb1f952b4a7322e08994687981302ad9",
+   "bytes": 1484632,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "failure mechanism (sand step features)"
+  },
+  {
+   "path": "go2_sand_finetune/eval/mechanism/TABLES.txt",
+   "revision": "ee97b73e395e690659a50b45db8a32bda97a9575",
+   "sha256": "9043374877888216eef7f969e2eb8f014c521014aec43b7d5d81f608c728c861",
+   "bytes": 24239,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "failure mechanism (rigid reference column of Table B1)"
+  },
+  {
+   "path": "go2_sand_finetune/nrd/fresh_b/complete.json",
+   "revision": "ee97b73e395e690659a50b45db8a32bda97a9575",
+   "sha256": "a3bde22c037b306228c081e0e1cd2c2c9df7253b42a119996a974ea17a41affa",
+   "bytes": 27677,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "NRD updates and training time"
+  },
+  {
+   "path": "go2_sand_finetune/nrd/fresh_b/lineage.json",
+   "revision": "ee97b73e395e690659a50b45db8a32bda97a9575",
+   "sha256": "f9a3ce8d85a75bf5bb3b7ee77978f9ec4272f614a165907a15e1ee9c8d3270cf",
+   "bytes": 3657,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "NRD schedule, arm, seed"
+  },
+  {
+   "path": "go2_sand_finetune/nrd/fresh_b/gpu_preflight_509956.json",
+   "revision": "ee97b73e395e690659a50b45db8a32bda97a9575",
+   "sha256": "b20e451b18d278f8d3192ae090d7397ac9391e9784e2b4aaad278a29a47779a7",
+   "bytes": 144,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "NRD GPU type"
+  },
+  {
+   "path": "go2_sand_finetune/policy/v2n_s81/run/config.json",
+   "revision": "ee97b73e395e690659a50b45db8a32bda97a9575",
+   "sha256": "87067a83b5b3b477d447c853b35f334564eb074cca3f5e66995f0f13545bacc0",
+   "bytes": 9556,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "fine-tuning recipe numbers"
+  },
+  {
+   "path": "go2_sand_finetune/policy/v2n_s81/run/sacct_114010.txt",
+   "revision": "ee97b73e395e690659a50b45db8a32bda97a9575",
+   "sha256": "76629f203eb62e5e55f9dc5eb8622c77e0c96ef868ea184fca6e8738d68749fe",
+   "bytes": 389,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "PPO job time"
+  },
+  {
+   "path": "go2_sand_finetune/policy/v2n_s81/run/lsp-ppo-nrdv3_114010.out",
+   "revision": "ee97b73e395e690659a50b45db8a32bda97a9575",
+   "sha256": "78495705cafbddf700767cf91ce11132b5aa9007a17d9bd91ddefb1d4c41d747",
+   "bytes": 642,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "PPO GPU type"
+  },
+  {
+   "path": "go2_sand_finetune/data/splits/splits_lateral_v2.json",
+   "revision": "ee97b73e395e690659a50b45db8a32bda97a9575",
+   "sha256": "9ba6dce9f4b7e29ad385da61d1209d71f5f7478c7863b4dba23c9519047bee4f",
+   "bytes": 7587844,
+   "groups": [
+    "t1",
+    "t2-go2"
+   ],
+   "used_by": "Table tab:cases Go2 row: training and gate-set hours"
+  },
+  {
+   "path": "go2_sand_finetune/data/reports/lateral_v2/plan_stats_v2.json",
+   "revision": "ee97b73e395e690659a50b45db8a32bda97a9575",
+   "sha256": "d98ffe150f2661735f360a3cc420925ecac1a57574b1f1bb5b098e79014c1d32",
+   "bytes": 10173,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "lateral episodes with swing lift (144 of 384)"
+  },
+  {
+   "path": "go2_sand_finetune/data/lateral_crm_v2_test_hip/system.json",
+   "revision": "ee97b73e395e690659a50b45db8a32bda97a9575",
+   "sha256": "84406be3a230c24c70a1ae7b0c13c3b3f90bf39df11dfd15646a055cd3514f08",
+   "bytes": 19645,
+   "groups": [
+    "t1",
+    "t2-go2"
+   ],
+   "used_by": "Table tab:cases Go2 row: state, pairs, actions, ground code"
+  },
+  {
+   "path": "go2_sand_finetune/code/study_scripts_lateral_stuck_20261108.tar.gz",
+   "revision": "ee97b73e395e690659a50b45db8a32bda97a9575",
+   "sha256": "5ba3b8c4330110b089f7d2639527b1f1a56b74d05367ef953bbe9e7eb6d587d4",
+   "bytes": 13016731,
+   "groups": [
+    "t2-go2"
+   ],
+   "used_by": "T2: gate code (run_gates.py, gatelib.py, scoring.py, diag/nrd_lateral_fidelity)"
+  },
+  {
+   "path": "go2_sand_finetune/code/ppo_snapshot_8e08e2544f0d.tar.gz",
+   "revision": "ee97b73e395e690659a50b45db8a32bda97a9575",
+   "sha256": "e54474044a6bc37ab6b4260629c2b2d695a7368384996eaef2d90103242520ff",
+   "bytes": 595152,
+   "groups": [
+    "t2-go2"
+   ],
+   "used_by": "T2: go2nrd source (NRD loader runtime, closed loop)"
+  },
+  {
+   "path": "go2_sand_finetune/nrd/fresh_b/export/nrd_v3_FRESH-b_loader.pt",
+   "revision": "ee97b73e395e690659a50b45db8a32bda97a9575",
+   "sha256": "501c9b8da022caf9594ad9cd7c50a7eda1e00424e5d4c9c7c8add65ee788848c",
+   "bytes": 10153435,
+   "groups": [
+    "t2-go2"
+   ],
+   "used_by": "T2: the NRD (FRESH-b loader)"
+  },
+  {
+   "path": "go2_sand_finetune/teacher/model_10000.pt",
+   "revision": "ee97b73e395e690659a50b45db8a32bda97a9575",
+   "sha256": "7ee303f98c48044d792c884edeeedacb58142aece8af56de6f0ba58fb6c9723c",
+   "bytes": 4741959,
+   "groups": [
+    "t2-go2"
+   ],
+   "used_by": "T2: base policy in the loop"
+  },
+  {
+   "path": "go2_sand_finetune/nrd/gates/windows_v1.json",
+   "revision": "ee97b73e395e690659a50b45db8a32bda97a9575",
+   "sha256": "fe496a064e918b3923977d962971bb373e1226b1851918b286e95d597fda55fc",
+   "bytes": 2600646,
+   "groups": [
+    "t2-go2"
+   ],
+   "used_by": "T2: frozen gate windows"
+  },
+  {
+   "path": "go2_sand_finetune/nrd/gates/gates_v1.json",
+   "revision": "ee97b73e395e690659a50b45db8a32bda97a9575",
+   "sha256": "38c8554706b56db97269eacda596b43aef2bd61934ab78017feabafc2d63d918",
+   "bytes": 31763,
+   "groups": [
+    "t2-go2"
+   ],
+   "used_by": "T2: registered gate spec (windows sha256)"
+  },
+  {
+   "path": "go2_sand_finetune/data/lateral_crm_v2_test_hip/unified_data.npz",
+   "revision": "ee97b73e395e690659a50b45db8a32bda97a9575",
+   "sha256": "e1f18d4814353a5ff0dbf6b86771896b1cdd68c3243e21731676013a868e5701",
+   "bytes": 38062158,
+   "groups": [
+    "t2-go2"
+   ],
+   "used_by": "T2: held-out lateral test episodes (Chrono CRM)"
+  },
+  {
+   "path": "go2_sand_finetune/data/lateral_crm_v2_test_hip/manifest.json",
+   "revision": "ee97b73e395e690659a50b45db8a32bda97a9575",
+   "sha256": "b4dcaa08aaee26bb4290ee6e76c538340ef50d0f4a8bc348027e117f520ecd89",
+   "bytes": 174978,
+   "groups": [
+    "t2-go2"
+   ],
+   "used_by": "T2: test export manifest (sha256 checked by the gate code)"
+  },
+  {
+   "path": "go2_sand_finetune/robot_20261124/session.json",
+   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "sha256": "a408f9b11ed2ace11660c9ac146442fa360ac5405fddb8d0e0c3a903f386b5a6",
+   "bytes": 9482,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "robot test (Sec. go2 robot text, Fig. go2-real, Table tab:architecture-policies note d, abstract/intro/conclusion/Fig. 1)"
+  },
+  {
+   "path": "go2_sand_finetune/robot_20261124/go2_real_lateral.py",
+   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "sha256": "09424ed675a9a6b27a21349f54ed1cec5a8c46d988294d2cee9426bbfd56c4c8",
+   "bytes": 18464,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "robot test (Sec. go2 robot text, Fig. go2-real, Table tab:architecture-policies note d, abstract/intro/conclusion/Fig. 1)"
+  },
+  {
+   "path": "go2_sand_finetune/robot_20261124/tracker/1m24_11_2026_17_42_13.csv",
+   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "sha256": "168ee97f2b264bd3cae092aaf999d23d36489caa60caed1da76b4dcb25c77b7d",
+   "bytes": 765628,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "robot test (Sec. go2 robot text, Fig. go2-real, Table tab:architecture-policies note d, abstract/intro/conclusion/Fig. 1)"
+  },
+  {
+   "path": "go2_sand_finetune/robot_20261124/tracker/1t24_11_2026_17_43_30.csv",
+   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "sha256": "802b3dc85353982ee0458f916c27b33a01513dd3f5f90a052b0599aa7f307c1e",
+   "bytes": 836718,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "robot test (Sec. go2 robot text, Fig. go2-real, Table tab:architecture-policies note d, abstract/intro/conclusion/Fig. 1)"
+  },
+  {
+   "path": "go2_sand_finetune/robot_20261124/tracker/3m24_11_2026_17_44_57.csv",
+   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "sha256": "c9feb7cd434643c78eeab2b2d170ea9b9696afa752979888ae09ae359b69b107",
+   "bytes": 619046,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "robot test (Sec. go2 robot text, Fig. go2-real, Table tab:architecture-policies note d, abstract/intro/conclusion/Fig. 1)"
+  },
+  {
+   "path": "go2_sand_finetune/robot_20261124/tracker/3t24_11_2026_17_46_03.csv",
+   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "sha256": "e3511941d788859c9092419c16ed612e7d8cd23a3e5b12acc04fd15c41ed2574",
+   "bytes": 936798,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "robot test (Sec. go2 robot text, Fig. go2-real, Table tab:architecture-policies note d, abstract/intro/conclusion/Fig. 1)"
+  },
+  {
+   "path": "go2_sand_finetune/robot_20261124/tracker/base24_11_2026_17_40_58.csv",
+   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "sha256": "0ebdc8e0d60e584d6c205fff756f00e890823d35f99354730fdf18b951fd67a1",
+   "bytes": 649653,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "robot test (Sec. go2 robot text, Fig. go2-real, Table tab:architecture-policies note d, abstract/intro/conclusion/Fig. 1)"
+  },
+  {
+   "path": "go2_sand_finetune/robot_20261124/processed/1m_timeseries.csv",
+   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "sha256": "530ed5cc872059ef379678025a30a6cec1031f45f2f8b1177c5adbe2f544467c",
+   "bytes": 238702,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "robot test (Sec. go2 robot text, Fig. go2-real, Table tab:architecture-policies note d, abstract/intro/conclusion/Fig. 1)"
+  },
+  {
+   "path": "go2_sand_finetune/robot_20261124/processed/1t_timeseries.csv",
+   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "sha256": "46bebd11e17d5f95a4d451ffa1d46a7d4b2e1decde006a82953589dd3a111950",
+   "bytes": 254904,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "robot test (Sec. go2 robot text, Fig. go2-real, Table tab:architecture-policies note d, abstract/intro/conclusion/Fig. 1)"
+  },
+  {
+   "path": "go2_sand_finetune/robot_20261124/processed/3m_timeseries.csv",
+   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "sha256": "eaa7cf85d75808a00e88705dacc3c66474675534e7731f7656ab0744988db079",
+   "bytes": 188426,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "robot test (Sec. go2 robot text, Fig. go2-real, Table tab:architecture-policies note d, abstract/intro/conclusion/Fig. 1)"
+  },
+  {
+   "path": "go2_sand_finetune/robot_20261124/processed/3t_timeseries.csv",
+   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "sha256": "32853e04cf7cbbcc1011a165187ef03216c2ffb5c71cc3b79a39cf12eb16a5a3",
+   "bytes": 210714,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "robot test (Sec. go2 robot text, Fig. go2-real, Table tab:architecture-policies note d, abstract/intro/conclusion/Fig. 1)"
+  },
+  {
+   "path": "go2_sand_finetune/robot_20261124/processed/base_timeseries.csv",
+   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "sha256": "93845cae96e8195ea74a27c848e7d4aefbe2a90aa1b06a1e7bd502a9219312d2",
+   "bytes": 194804,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "robot test (Sec. go2 robot text, Fig. go2-real, Table tab:architecture-policies note d, abstract/intro/conclusion/Fig. 1)"
+  },
+  {
+   "path": "go2_sand_finetune/robot_20261124/processed/excursions.csv",
+   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "sha256": "ecc486024570a94801ef4f12b12a08d93a19ea5447e8683846ed7e8ccd8f0db7",
+   "bytes": 8484,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "robot test (Sec. go2 robot text, Fig. go2-real, Table tab:architecture-policies note d, abstract/intro/conclusion/Fig. 1)"
+  },
+  {
+   "path": "go2_sand_finetune/robot_20261124/processed/summary.json",
+   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "sha256": "8dbba147dc1ddda1c4ef87126fa97cfaca2ad34cbc3426bf34b7708163fc6323",
+   "bytes": 22684,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "robot test (Sec. go2 robot text, Fig. go2-real, Table tab:architecture-policies note d, abstract/intro/conclusion/Fig. 1)"
+  },
+  {
+   "source": "github",
+   "repo": "harryzhang1018/legged_rl_deploy",
+   "path": "policies/go2/unitree_rl_mjlab/velocity/policy.onnx",
+   "revision": "4797c1b0fc984467056cb2328fc12adcce55bca7",
+   "sha256": "c58a3494b22604b5aa67640ec6ebabe0c6c277d85b072dc9e76c3191e2dfdd45",
+   "bytes": 763857,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "robot policy identity (session.json) and the 0.5 m/s joystick limit"
+  },
+  {
+   "source": "github",
+   "repo": "harryzhang1018/legged_rl_deploy",
+   "path": "policies/go2/unitree_rl_mjlab/velocity/config.yaml",
+   "revision": "4797c1b0fc984467056cb2328fc12adcce55bca7",
+   "sha256": "63449afd2ad1f06783b71d22cec2e442a880b9b6aac608ce673769b68ece7f04",
+   "bytes": 3265,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "robot policy identity (session.json) and the 0.5 m/s joystick limit"
+  },
+  {
+   "source": "github",
+   "repo": "harryzhang1018/legged_rl_deploy",
+   "path": "policies/go2/nrd_finetune_lateral_arch1m_seed81/velocity/policy.onnx",
+   "revision": "4797c1b0fc984467056cb2328fc12adcce55bca7",
+   "sha256": "e530a616d83ea743a07f1addc69b0db1d817295da216c4fda2edbeee77584111",
+   "bytes": 763815,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "robot policy identity (session.json) and the 0.5 m/s joystick limit"
+  },
+  {
+   "source": "github",
+   "repo": "harryzhang1018/legged_rl_deploy",
+   "path": "policies/go2/nrd_finetune_lateral_arch1m_seed81/velocity/config.yaml",
+   "revision": "4797c1b0fc984467056cb2328fc12adcce55bca7",
+   "sha256": "4a978caecbecc314c4c306814681cee26b67ddee5b75eb547eae599201e170eb",
+   "bytes": 3527,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "robot policy identity (session.json) and the 0.5 m/s joystick limit"
+  },
+  {
+   "source": "github",
+   "repo": "harryzhang1018/legged_rl_deploy",
+   "path": "policies/go2/nrd_finetune_lateral_arch1t_seed81/velocity/policy.onnx",
+   "revision": "4797c1b0fc984467056cb2328fc12adcce55bca7",
+   "sha256": "59d0251a7c67b4e623c6fd052707ae0b50ee006ce458242b6c7debfc41e6ad7f",
+   "bytes": 763815,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "robot policy identity (session.json) and the 0.5 m/s joystick limit"
+  },
+  {
+   "source": "github",
+   "repo": "harryzhang1018/legged_rl_deploy",
+   "path": "policies/go2/nrd_finetune_lateral_arch1t_seed81/velocity/config.yaml",
+   "revision": "4797c1b0fc984467056cb2328fc12adcce55bca7",
+   "sha256": "6be17f7f07701db6ea7781975bb92bda06fb589700ef89314635f5a661903d6c",
+   "bytes": 3527,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "robot policy identity (session.json) and the 0.5 m/s joystick limit"
+  },
+  {
+   "source": "github",
+   "repo": "harryzhang1018/legged_rl_deploy",
+   "path": "policies/go2/nrd_finetune_lateral_arch3m_seed81/velocity/policy.onnx",
+   "revision": "4797c1b0fc984467056cb2328fc12adcce55bca7",
+   "sha256": "b2804cdc091e73f2f05e1638b201d7fdba616e7d3b8d4654a3334b828d902829",
+   "bytes": 763815,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "robot policy identity (session.json) and the 0.5 m/s joystick limit"
+  },
+  {
+   "source": "github",
+   "repo": "harryzhang1018/legged_rl_deploy",
+   "path": "policies/go2/nrd_finetune_lateral_arch3m_seed81/velocity/config.yaml",
+   "revision": "4797c1b0fc984467056cb2328fc12adcce55bca7",
+   "sha256": "58052f86626eccd1db16979225e2f650acd1343eca05a8532a4a76e41c5671ca",
+   "bytes": 3509,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "robot policy identity (session.json) and the 0.5 m/s joystick limit"
+  },
+  {
+   "source": "github",
+   "repo": "harryzhang1018/legged_rl_deploy",
+   "path": "policies/go2/nrd_finetune_lateral_arch3t_seed81/velocity/policy.onnx",
+   "revision": "4797c1b0fc984467056cb2328fc12adcce55bca7",
+   "sha256": "3aea21c14b6916e36bb6957187d6a9b744fbee705313c6459944b86381de7bf0",
+   "bytes": 763819,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "robot policy identity (session.json) and the 0.5 m/s joystick limit"
+  },
+  {
+   "source": "github",
+   "repo": "harryzhang1018/legged_rl_deploy",
+   "path": "policies/go2/nrd_finetune_lateral_arch3t_seed81/velocity/config.yaml",
+   "revision": "4797c1b0fc984467056cb2328fc12adcce55bca7",
+   "sha256": "e2049cab7ae96902a9bb56ab0c8661333edc67b50f84aeaeda3944fdf835f386",
+   "bytes": 3526,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "robot policy identity (session.json) and the 0.5 m/s joystick limit"
+  }
+ ]
+}

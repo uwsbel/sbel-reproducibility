@@ -1,0 +1,321 @@
+{
+ "repo": "uwsbel/NeDM",
+ "repo_type": "dataset",
+ "note": "SO101 pick-and-place (Sec. VIII-A, Appendix B, tab:pickplace, tab:dynamics and tab:cases rows, fig:pickplace). Data at HF revision dcb873bc (the 503-file release); code overlay at 6039542e. sha256 = HF LFS sha256, or for non-LFS files the sha256 of a local copy whose git blob id equals the Hub blob id.",
+ "files": [
+  {
+   "path": "so101_pick_place/results/robot/results.json",
+   "revision": "dcb873bc5da3da8ad5abdec6137c77ef46038f43",
+   "sha256": "dc6aa66306602d59b512c2e28ec30b5c2dc8b9925b3195ab17ac444315dfd319",
+   "bytes": 70275,
+   "groups": [
+    "t1",
+    "fig-pickplace"
+   ],
+   "used_by": "Table tab:pickplace, Sec. VIII-A text, Appendix B, Fig. fig:pickplace (c) (episodes, sessions, per_student)"
+  },
+  {
+   "path": "so101_pick_place/results/robot/stress_episodes.json",
+   "revision": "dcb873bc5da3da8ad5abdec6137c77ef46038f43",
+   "sha256": "4d49c1f64ecc2ace3e145e659497f718d0e7ee1442ebb390a130063b106e8dc7",
+   "bytes": 26908,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "Sec. VIII-A robot test text: cube radius 177-289 mm, angle -47..+40 deg (unrounded positions)"
+  },
+  {
+   "path": "so101_pick_place/results/sim_checks/v12_tb10_s1210_it1000.json",
+   "revision": "dcb873bc5da3da8ad5abdec6137c77ef46038f43",
+   "sha256": "71152cae8924f9049dd0d98ad7153de56409639ac68942aefea0f58a225fdb58",
+   "bytes": 6274,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "Appendix B: G1 3.5%, G3 +3 mm 94 places, threshold 144.9"
+  },
+  {
+   "path": "so101_pick_place/results/sim_checks/LAB_PICK_RULE_v13.md",
+   "revision": "dcb873bc5da3da8ad5abdec6137c77ef46038f43",
+   "sha256": "4d8e1abde9e295c51da12ea69bef8624ff81f2207a234bd460239f1f800303f0",
+   "bytes": 1872,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "Appendix B: later rule, threshold 90, lower-table exemption"
+  },
+  {
+   "path": "so101_pick_place/results/sim_checks/LAB_PLAN_v13.md",
+   "revision": "dcb873bc5da3da8ad5abdec6137c77ef46038f43",
+   "sha256": "9c20a4d973009a247a4c000182e64311b75e2f48a1391437b20bd939acbe7c7d",
+   "bytes": 4366,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "Appendix B: optional fifth candidate"
+  },
+  {
+   "path": "so101_pick_place/results/nrd/sealed_test.json",
+   "revision": "dcb873bc5da3da8ad5abdec6137c77ef46038f43",
+   "sha256": "f3df465e76d9fd2b7ec5407933b6263c1f8c5d48a3103e7825767181d980c20a",
+   "bytes": 13729783,
+   "groups": [
+    "t1",
+    "t2-pickplace"
+   ],
+   "used_by": "Table tab:dynamics pick-and-place rows and Sec. V text; reference of the T2 rerun"
+  },
+  {
+   "path": "so101_pick_place/nrd_test/manifest.json",
+   "revision": "dcb873bc5da3da8ad5abdec6137c77ef46038f43",
+   "sha256": "65d1430ff9ca1f18e86e67a3288905009215990475511de7bef5c4ede651eb21",
+   "bytes": 34493,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "Table tab:cases: MuJoCo 3.15, 0.5 ms, test 3,050"
+  },
+  {
+   "path": "so101_pick_place/nrd_test/system.json",
+   "revision": "dcb873bc5da3da8ad5abdec6137c77ef46038f43",
+   "sha256": "8d96d4aaea77a1a4482f46a33ec9278ae97eaf4498c215f0216c3a56f4ea5b5f",
+   "bytes": 18470,
+   "groups": [
+    "t1",
+    "t2-pickplace"
+   ],
+   "used_by": "Table tab:cases: state sizes, contact pairs, action size; test data description (T2)"
+  },
+  {
+   "path": "so101_pick_place/nrd_test/unified_data.npz",
+   "revision": "dcb873bc5da3da8ad5abdec6137c77ef46038f43",
+   "sha256": "657e3b471849340dc17eb130fb6441ba981084d687755b4517f3fd44bbeae4b8",
+   "bytes": 344851750,
+   "groups": [
+    "t2-pickplace"
+   ],
+   "used_by": "sealed NRD test episodes (3,050)"
+  },
+  {
+   "path": "so101_pick_place/nrd_data/production_plus/manifest.json",
+   "revision": "dcb873bc5da3da8ad5abdec6137c77ef46038f43",
+   "sha256": "662f887d9018708ecb6c5cd25f336a7bcabde499b8f3c27d2e425d0da4ad8737",
+   "bytes": 263,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "Table tab:cases: base data 37,500 episodes"
+  },
+  {
+   "path": "so101_pick_place/nrd_data/production_plus/production_manifest.json",
+   "revision": "dcb873bc5da3da8ad5abdec6137c77ef46038f43",
+   "sha256": "86df9afbc73c304747919dcc8d4683a3ba140bc2d5e5cc4446a612717845fbe8",
+   "bytes": 35621,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "Table tab:cases / Sec. IV-A / Sec. VIII-A: 12 grasp families, 28,500 episodes"
+  },
+  {
+   "path": "so101_pick_place/nrd_data/production_plus/extra_manifest.json",
+   "revision": "dcb873bc5da3da8ad5abdec6137c77ef46038f43",
+   "sha256": "49571b925d178a0a5c96216d08e732032320079020d2f0b7af0fa222f096da4d",
+   "bytes": 24220,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "Table tab:cases: 9,000 extra scripted episodes"
+  },
+  {
+   "path": "so101_pick_place/nrd_data/noisy_v1/manifest.json",
+   "revision": "dcb873bc5da3da8ad5abdec6137c77ef46038f43",
+   "sha256": "42a94d43bc08ba04f7194a89b6ebad5336ffaf0c6a697314672f8fd6503e3522",
+   "bytes": 29508,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "Table tab:cases / Sec. VIII-A: 10,000 noisy-command episodes"
+  },
+  {
+   "path": "so101_pick_place/nrd_data/expert_v2/manifest.json",
+   "revision": "dcb873bc5da3da8ad5abdec6137c77ef46038f43",
+   "sha256": "3a532ca30a013d9ee90ef68c96a1685dcc59ea8f48b8b2507f782178ce4b7f34",
+   "bytes": 20982,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "Table tab:cases / Sec. VIII-A: 26,763 expert episodes"
+  },
+  {
+   "path": "so101_pick_place/nrd_data/policy_v3/manifest.json",
+   "revision": "dcb873bc5da3da8ad5abdec6137c77ef46038f43",
+   "sha256": "c94c62dde473733a38885394376c1cd09e15bbd5b6aec0ae9dd60141b1b20540",
+   "bytes": 25244,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "Table tab:cases / Sec. VIII-A: 19,231 policy episodes of 7 PPO policies"
+  },
+  {
+   "path": "so101_pick_place/nrd/c0_s62/best.pt",
+   "revision": "dcb873bc5da3da8ad5abdec6137c77ef46038f43",
+   "sha256": "01c44cd0424d4f0bee47c18bd29a58ef0465c184a2f309df509f2555b733b007",
+   "bytes": 10886175,
+   "groups": [
+    "t2-pickplace"
+   ],
+   "used_by": "base NRD (model A of tab:dynamics)"
+  },
+  {
+   "path": "so101_pick_place/nrd/c1_s62/best.pt",
+   "revision": "dcb873bc5da3da8ad5abdec6137c77ef46038f43",
+   "sha256": "2d1a24926d463c5432a8dcb6897c05fe1082f04095c773ec914dd53986d66abc",
+   "bytes": 10893663,
+   "groups": [
+    "t2-pickplace"
+   ],
+   "used_by": "policy NRD (model B of tab:dynamics)"
+  },
+  {
+   "path": "so101_pick_place/release_manifest.json",
+   "revision": "dcb873bc5da3da8ad5abdec6137c77ef46038f43",
+   "sha256": "46d21683fa777bed95ccedfa18c0f45c825bf844f07dd336588951d0076c7add",
+   "bytes": 257036,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "Sec. VIII-A: the two teleoperation recordings (file list of the release)"
+  },
+  {
+   "path": "so101_pick_place/robot/logs/eval_20261027_145520/session.json",
+   "revision": "dcb873bc5da3da8ad5abdec6137c77ef46038f43",
+   "sha256": "19fbf1662a3fd078bf698054a3729cb76bb4fdf2a7b0432fcb26ede4ffcc4c62",
+   "bytes": 3929,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "Fig. fig:pickplace caption: images logged at 112 px (args.thumb_res); Sec. VIII-A: 36/50 recounted from the session logs"
+  },
+  {
+   "path": "so101_pick_place/robot/logs/eval_20261027_150916/session.json",
+   "revision": "dcb873bc5da3da8ad5abdec6137c77ef46038f43",
+   "sha256": "dea539aa0a4152aa6609ae65d04a728d96181daaa3521fe4b4c7bee1d280ad0a",
+   "bytes": 1744,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "Fig. fig:pickplace caption: images logged at 112 px (args.thumb_res); Sec. VIII-A: 36/50 recounted from the session logs"
+  },
+  {
+   "path": "so101_pick_place/robot/logs/eval_20261027_151136/session.json",
+   "revision": "dcb873bc5da3da8ad5abdec6137c77ef46038f43",
+   "sha256": "621ecbdedbe657a83dd3d68b39ad84e154711c28acab76165b1667c833db3dee",
+   "bytes": 3331,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "Fig. fig:pickplace caption: images logged at 112 px (args.thumb_res); Sec. VIII-A: 36/50 recounted from the session logs"
+  },
+  {
+   "path": "so101_pick_place/robot/logs/eval_20261027_151953/session.json",
+   "revision": "dcb873bc5da3da8ad5abdec6137c77ef46038f43",
+   "sha256": "3aeb6099a6a1b4d54851fee7d8bd7663695b643398cc528f7ec54042f9775b5d",
+   "bytes": 3906,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "Fig. fig:pickplace caption: images logged at 112 px (args.thumb_res); Sec. VIII-A: 36/50 recounted from the session logs"
+  },
+  {
+   "path": "so101_pick_place/robot/logs/eval_20261027_153045/session.json",
+   "revision": "dcb873bc5da3da8ad5abdec6137c77ef46038f43",
+   "sha256": "7c0b2282826912524fdb3acd2543896190335c2059a73ecf66e74b3457ac1159",
+   "bytes": 3845,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "Fig. fig:pickplace caption: images logged at 112 px (args.thumb_res); Sec. VIII-A: 36/50 recounted from the session logs"
+  },
+  {
+   "path": "so101_pick_place/robot/logs/eval_20261027_153943/session.json",
+   "revision": "dcb873bc5da3da8ad5abdec6137c77ef46038f43",
+   "sha256": "a0c42ba3d8e188a4f076750e0aa7e7b58b8e2da7f6054e6d0231df454efb6f9f",
+   "bytes": 3813,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "Fig. fig:pickplace caption: images logged at 112 px (args.thumb_res); Sec. VIII-A: 36/50 recounted from the session logs"
+  },
+  {
+   "path": "so101_pick_place/nrd/c0_s62/run_config.json",
+   "revision": "dcb873bc5da3da8ad5abdec6137c77ef46038f43",
+   "sha256": "e07929cb4a15d009445f01c6eb3881e185140213938f04507f7f833eb7a55338",
+   "bytes": 3348,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "Sec. IV-B: four-state history of the base NRD (model_config.history)"
+  },
+  {
+   "path": "so101_pick_place/nrd/c1_s62/run_config.json",
+   "revision": "dcb873bc5da3da8ad5abdec6137c77ef46038f43",
+   "sha256": "88f32d33b17650adca2726a069afc840b7de54369299f7fbdbef0c85574d0b75",
+   "bytes": 5031,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "Sec. IV-B: four-state history of the policy NRD (model_config.history)"
+  },
+  {
+   "path": "so101_pick_place/robot/logs/eval_20261027_145520/ep_02/episode_live.npz",
+   "revision": "dcb873bc5da3da8ad5abdec6137c77ef46038f43",
+   "sha256": "cb1c8c72d7823109655d4e63ef4f46e1f691137106f84d2e22ca73fa6e15c567",
+   "bytes": 5688204,
+   "groups": [
+    "fig-pickplace"
+   ],
+   "used_by": "Fig. fig:pickplace (a) frames"
+  },
+  {
+   "path": "so101_pick_place/robot/logs/eval_20261027_145520/ep_05/episode_live.npz",
+   "revision": "dcb873bc5da3da8ad5abdec6137c77ef46038f43",
+   "sha256": "773de39e47c5b26a3f320b2e3ac2e7b4c0f2a6ef1a6404a895c0665b3372ac1f",
+   "bytes": 8526892,
+   "groups": [
+    "fig-pickplace"
+   ],
+   "used_by": "Fig. fig:pickplace (b) failed grasp frame"
+  },
+  {
+   "path": "so101_pick_place/robot/logs/eval_20261027_153045/ep_04/episode_live.npz",
+   "revision": "dcb873bc5da3da8ad5abdec6137c77ef46038f43",
+   "sha256": "79fa062d29d7e04c9e7653a04af089d61d8b362720635e1d11510050b30e2306",
+   "bytes": 8414107,
+   "groups": [
+    "fig-pickplace"
+   ],
+   "used_by": "Fig. fig:pickplace (b) short release frame"
+  },
+  {
+   "path": "so101_pick_place/robot/logs/eval_20261027_153943/ep_04/episode_live.npz",
+   "revision": "dcb873bc5da3da8ad5abdec6137c77ef46038f43",
+   "sha256": "a49ac0e2c57e0d299e03c97bb3f6bf417e135ea0a0a7fbbf29889710aceeca9e",
+   "bytes": 13756623,
+   "groups": [
+    "fig-pickplace"
+   ],
+   "used_by": "Fig. fig:pickplace (b) no release frame"
+  },
+  {
+   "path": "so101_pick_place/code/source.tar.gz",
+   "revision": "6039542eea5eb96bd925f64dcdaf94d647d5d67c",
+   "sha256": "2531bc3caf20ae213336f3fac184e5c16a09384e0e1c0246288ea8afefd8746f",
+   "bytes": 619041,
+   "groups": [
+    "t1",
+    "t2-pickplace"
+   ],
+   "used_by": "code overlay (configs for Sec. VIII-A training-chain values; applied over NeDM dacc6496 for T2)"
+  }
+ ]
+}

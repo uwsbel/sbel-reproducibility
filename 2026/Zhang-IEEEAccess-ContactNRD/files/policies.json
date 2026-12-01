@@ -1,0 +1,928 @@
+{
+ "repo": "uwsbel/NeDM",
+ "repo_type": "dataset",
+ "note": "Sec. VII (policies): Table 5 (tab:pusht), Table 6 (tab:g1) and the text. so101_push_rl at 5ea250d5, g1_footstep_rl and the G1 NRD at cba82611 (both unchanged at 3d6517d8); g1_footstep_rl/results/test/ is staged (revision 'pending' until uploaded); course definitions from github uwsbel/NeDM main facaeb67. Groups: t1 = check_tables.py; sim-g1 / sim-pusht = inputs of the MuJoCo / Chrono re-runs in the README (not scripted).",
+ "files": [
+  {
+   "path": "so101_push_rl/results/test_M6_C1f_D2f/score.json",
+   "revision": "5ea250d5b0c1bc5091778df17af3483ff010e508",
+   "sha256": "5add1514103097846fa8b790c50c4ef5fac50926bc0add6633cb83cdc55b73da",
+   "bytes": 1677179,
+   "groups": [
+    "sim-pusht",
+    "t1"
+   ],
+   "used_by": "Table 5 (tab:pusht) and Sec. VII-A text: per-goal outcomes and final errors of the sealed Chrono test"
+  },
+  {
+   "path": "so101_push_rl/rl_inputs/tasks/eval_ids_test.json",
+   "revision": "5ea250d5b0c1bc5091778df17af3483ff010e508",
+   "sha256": "d11ebd0c27fed5a23b367ed7b089e574d40cc74ea5e0469c80082e457fda0018",
+   "bytes": 17789,
+   "groups": [
+    "sim-pusht",
+    "t1"
+   ],
+   "used_by": "Table 5 (tab:pusht): goal types (levels) of the 912 test goals"
+  },
+  {
+   "path": "so101_push_rl/rl_inputs/tasks/rot_tasks_rl_test_rt.json",
+   "revision": "5ea250d5b0c1bc5091778df17af3483ff010e508",
+   "sha256": "f0f4c95ee4a1880012e45d6e0ab5bca5e71f8abf85aa98dea63018f0a7bb4e90",
+   "bytes": 22578,
+   "groups": [
+    "sim-pusht",
+    "t1"
+   ],
+   "used_by": "Table 5 (tab:pusht): goal ranges and horizons of the goal types"
+  },
+  {
+   "path": "so101_push_rl/results/val_C1f_D1_D2/score.json",
+   "revision": "5ea250d5b0c1bc5091778df17af3483ff010e508",
+   "sha256": "60b985725a8521191a312de4d19f62f0d58fd1d0e6fd4a279f19fbee157daa85",
+   "bytes": 1794438,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "Sec. VII-A text: selection 256/272 vs 247/272"
+  },
+  {
+   "path": "so101_push_rl/rl_inputs/tasks/eval_ids_val.json",
+   "revision": "5ea250d5b0c1bc5091778df17af3483ff010e508",
+   "sha256": "3cfa17fa13328aee82bf886c039bc876b0aac4ecbc1beb1d8b1003e387afea2d",
+   "bytes": 18474,
+   "groups": [
+    "sim-pusht",
+    "t1"
+   ],
+   "used_by": "Sec. VII-A text: 928 validation goals, trained-start levels"
+  },
+  {
+   "path": "so101_push_rl/policy/c1f_selected/env_cfg.json",
+   "revision": "5ea250d5b0c1bc5091778df17af3483ff010e508",
+   "sha256": "e6e75779fcd2b344d211064ffbfa0307e17f8bd206d59c02965f1bef3a7610cc",
+   "bytes": 6111,
+   "groups": [
+    "sim-pusht",
+    "t1"
+   ],
+   "used_by": "Sec. VII-A text: 16,384 environments, 0.1 s decisions, 20 ms commands"
+  },
+  {
+   "path": "so101_push_rl/policy/c1f_selected/train_cfg.json",
+   "revision": "5ea250d5b0c1bc5091778df17af3483ff010e508",
+   "sha256": "01d2dd8d0acae14cad0ddf6f6781d91700ff2fcafc51f7d57e277bdf5e8c5485",
+   "bytes": 707,
+   "groups": [
+    "sim-pusht",
+    "t1"
+   ],
+   "used_by": "Sec. VII-A text: 48 decisions per update"
+  },
+  {
+   "path": "so101_push_rl/policy/b1f_fresh_stage12/done.json",
+   "revision": "5ea250d5b0c1bc5091778df17af3483ff010e508",
+   "sha256": "2b6c45a1205e335cb350d9eb5b744724e786cf4ba8e1b8543034ed3b945628c4",
+   "bytes": 71669,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "Sec. VII-A text: 13 stages, 400 updates, NRD steps"
+  },
+  {
+   "path": "so101_push_rl/policy/b1f_fresh_stage12/curriculum.json",
+   "revision": "5ea250d5b0c1bc5091778df17af3483ff010e508",
+   "sha256": "8a6450f2743d89e90fad68241e31744fbd514d725bf4750416240f466796fe94",
+   "bytes": 18030,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "Sec. VII-A text: position tolerance 25 -> 10 mm"
+  },
+  {
+   "path": "so101_push_rl/policy/c1f_selected/done.json",
+   "revision": "5ea250d5b0c1bc5091778df17af3483ff010e508",
+   "sha256": "953f2fb109e8307b051630677540a8221530f228575840ad7aaaba33a5fb7591",
+   "bytes": 27397,
+   "groups": [
+    "sim-pusht",
+    "t1"
+   ],
+   "used_by": "Sec. VII-A text: 250-update continuation, 150 updates, NRD steps"
+  },
+  {
+   "path": "so101_push_rl/policy/d2f_runner_up/done.json",
+   "revision": "5ea250d5b0c1bc5091778df17af3483ff010e508",
+   "sha256": "79b87dd5b690a789b9956d874797ad319e7264dd65ad4432917ee1efef3410d6",
+   "bytes": 16773,
+   "groups": [
+    "sim-pusht",
+    "t1"
+   ],
+   "used_by": "Sec. VII-A text: D2f 150 more updates"
+  },
+  {
+   "path": "so101_push_rl/release_manifest.json",
+   "revision": "5ea250d5b0c1bc5091778df17af3483ff010e508",
+   "sha256": "ec5abd0ad85665fe40b3afdf51147463e3a681743e4a877f9a554e41ef3262fd",
+   "bytes": 98723,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "Sec. VII-A text: training jobs (4.1 h, MI350X)"
+  },
+  {
+   "path": "so101_push_rl/rl_inputs/provenance/starts_manifest_all.json",
+   "revision": "5ea250d5b0c1bc5091778df17af3483ff010e508",
+   "sha256": "ef9f0191c5cb99dd89d44480228016ea9c47ab47ec3ed4bbba16eb8d99f78454",
+   "bytes": 29318,
+   "groups": [
+    "sim-pusht",
+    "t1"
+   ],
+   "used_by": "Sec. VII-A text: 2,048 training starts"
+  },
+  {
+   "path": "g1_footstep_rl/results/test/FS_cmd_s1_test/rows.json",
+   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "sha256": "11ad48894166415f902db2641ba3cc75508ee14f784b948bcaf897b05c9468ff",
+   "bytes": 553063,
+   "groups": [
+    "sim-g1",
+    "t1"
+   ],
+   "used_by": "Table 6 (tab:g1) and Sec. VII-B text: per-course MuJoCo rows of the final test (FS_cmd_s1)"
+  },
+  {
+   "path": "g1_footstep_rl/results/test/FS_cmd_s1_test/steps.json",
+   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "sha256": "25c139d93df04d83585236b7e0f9df7acf98af88d5ab48aac8b1488d77a0a170",
+   "bytes": 2785572,
+   "groups": [
+    "sim-g1",
+    "t1"
+   ],
+   "used_by": "Table 6 (tab:g1) (within 5 cm) and Sec. VII-B text: per-footprint errors (FS_cmd_s1)"
+  },
+  {
+   "path": "g1_footstep_rl/results/test/FS_cmd_s2_test/rows.json",
+   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "sha256": "8ce702bbd8a4e3f2df4a155d7afc8f041f6ef56a336fed2395905b0197241ed9",
+   "bytes": 554670,
+   "groups": [
+    "sim-g1",
+    "t1"
+   ],
+   "used_by": "Table 6 (tab:g1) and Sec. VII-B text: per-course MuJoCo rows of the final test (FS_cmd_s2)"
+  },
+  {
+   "path": "g1_footstep_rl/results/test/FS_cmd_s2_test/steps.json",
+   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "sha256": "835d615df73708e12851c759d0e99718721369ec39a9307999170ff50b5a8ab9",
+   "bytes": 2785024,
+   "groups": [
+    "sim-g1",
+    "t1"
+   ],
+   "used_by": "Table 6 (tab:g1) (within 5 cm) and Sec. VII-B text: per-footprint errors (FS_cmd_s2)"
+  },
+  {
+   "path": "g1_footstep_rl/results/test/HFS_test/rows.json",
+   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "sha256": "b758712fa43ca93da76a42f7d626e2bf204818d216914c32598f86982264ed6c",
+   "bytes": 556838,
+   "groups": [
+    "sim-g1",
+    "t1"
+   ],
+   "used_by": "Table 6 (tab:g1) and Sec. VII-B text: per-course MuJoCo rows of the final test (HFS)"
+  },
+  {
+   "path": "g1_footstep_rl/results/test/HFS_test/steps.json",
+   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "sha256": "92d452725d25dce665a02142f4cc86742c9d86162987ab39683f3589d5489d68",
+   "bytes": 730195,
+   "groups": [
+    "sim-g1",
+    "t1"
+   ],
+   "used_by": "Table 6 (tab:g1) (within 5 cm) and Sec. VII-B text: per-footprint errors (HFS)"
+  },
+  {
+   "path": "g1_footstep_rl/results/test/FS_cmd_s1_test/nrd_rows.json",
+   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "sha256": "bc0a6234a20c94187d84f4fd04718520cffd6cf9de46a1be14d45d5649765223",
+   "bytes": 559282,
+   "groups": [
+    "sim-g1",
+    "t1"
+   ],
+   "used_by": "Sec. VII-B text, NRD as a judge: per-course NRD rows (FS_cmd_s1)"
+  },
+  {
+   "path": "g1_footstep_rl/results/test/FS_cmd_s1_test/nrd_steps.json",
+   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "sha256": "68d297e4db8ff44dd5225c933ad5db30c56676c504ec624b8ca0900d1c42f98a",
+   "bytes": 2353299,
+   "groups": [
+    "sim-g1",
+    "t1"
+   ],
+   "used_by": "Sec. VII-B text, NRD as a judge: per-footprint NRD errors (FS_cmd_s1)"
+  },
+  {
+   "path": "g1_footstep_rl/results/test/FS_cmd_s2_test/nrd_rows.json",
+   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "sha256": "2744bb544780442d7dd928177a6c52a064789044fdc1cdbda45cfa7045f2a653",
+   "bytes": 560536,
+   "groups": [
+    "sim-g1",
+    "t1"
+   ],
+   "used_by": "Sec. VII-B text, NRD as a judge: per-course NRD rows (FS_cmd_s2)"
+  },
+  {
+   "path": "g1_footstep_rl/results/test/FS_cmd_s2_test/nrd_steps.json",
+   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "sha256": "2b812e7924919f997d4bb99705e6435b0da542daad393b33c7b4ee7c52ee7c13",
+   "bytes": 2349482,
+   "groups": [
+    "sim-g1",
+    "t1"
+   ],
+   "used_by": "Sec. VII-B text, NRD as a judge: per-footprint NRD errors (FS_cmd_s2)"
+  },
+  {
+   "path": "g1_footstep_rl/results/test/FS_cmd_s1_test/meta.json",
+   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "sha256": "010b02bb6b66c4bd4b10d7e02c9c78b5baa5370a083fe59b1222f030082a28d7",
+   "bytes": 3804,
+   "groups": [
+    "sim-g1",
+    "t1"
+   ],
+   "used_by": "Sec. VII-B text: evaluation rules (15 cm, 0.5 s, three steps, 1.5 s, 13 s)"
+  },
+  {
+   "path": "g1_footstep_rl/results/dev/FS_cmd_s1_dev/rows.json",
+   "revision": "cba82611210e401dc0155cb78fcf456a385ecef4",
+   "sha256": "a88579610aa37d23c048ce593b77b7a17afc9776863c456fd30d8c12d8f20556",
+   "bytes": 554170,
+   "groups": [
+    "t1",
+    "sim-g1"
+   ],
+   "used_by": "Sec. VII-B text: development completion (FS_cmd_s1)"
+  },
+  {
+   "path": "g1_footstep_rl/results/dev/FS_cmd_s2_dev/rows.json",
+   "revision": "cba82611210e401dc0155cb78fcf456a385ecef4",
+   "sha256": "a30b3289a2f281704473490c1bab6fa820497f7d86e71ee77ff65fc28c509ea6",
+   "bytes": 555347,
+   "groups": [
+    "t1",
+    "sim-g1"
+   ],
+   "used_by": "Sec. VII-B text: development completion (FS_cmd_s2)"
+  },
+  {
+   "path": "g1_footstep_rl/results/dev/HFS_dev/rows.json",
+   "revision": "cba82611210e401dc0155cb78fcf456a385ecef4",
+   "sha256": "17dc7620862b6f0a6841f08de93c75a62934f0cacd2c4da4ec85413c5871bd77",
+   "bytes": 557627,
+   "groups": [
+    "t1",
+    "sim-g1"
+   ],
+   "used_by": "Sec. VII-B text: development completion (HFS)"
+  },
+  {
+   "path": "g1_footstep_rl/results/dev/scatter_dev/scatter.json",
+   "revision": "cba82611210e401dc0155cb78fcf456a385ecef4",
+   "sha256": "5429350958a379a6260d04f59c95b863689032d2f487dada9adde5c91fb8e95c",
+   "bytes": 3037,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "Sec. VII-B text: development rank correlation -0.42"
+  },
+  {
+   "path": "g1_footstep_rl/policy/fs_cmd_s1/env_cfg.json",
+   "revision": "cba82611210e401dc0155cb78fcf456a385ecef4",
+   "sha256": "79d660311220214a17e335a3599fe17e8ff6f6b2c2c22374e86d32a82d5d08e7",
+   "bytes": 3227,
+   "groups": [
+    "t1",
+    "sim-g1"
+   ],
+   "used_by": "Sec. VII-B text: command ranges, NRD rules, 16,384 environments"
+  },
+  {
+   "path": "g1_footstep_rl/policy/fs_cmd_s1/train_cfg.json",
+   "revision": "cba82611210e401dc0155cb78fcf456a385ecef4",
+   "sha256": "e381b008aa4942ee0eb4a5bff69fdefd0f686bd2c825897d5787a206678818ed",
+   "bytes": 849,
+   "groups": [
+    "t1",
+    "sim-g1"
+   ],
+   "used_by": "Sec. VII-B text: steps per update (training steps)"
+  },
+  {
+   "path": "g1_footstep_rl/policy/fs_cmd_s1/policy.pt",
+   "revision": "cba82611210e401dc0155cb78fcf456a385ecef4",
+   "sha256": "8e0796d7e918f524762c98a1bc0a4d8e2bfc6b0369a2f4f61e4c33aaa52009ba",
+   "bytes": 5983733,
+   "groups": [
+    "t1",
+    "sim-g1"
+   ],
+   "used_by": "Sec. VII-B text: 163 observations, MLP 512-256-128 (tensor shapes)"
+  },
+  {
+   "path": "g1_footstep_rl/policy/fs_cmd_s2/env_cfg.json",
+   "revision": "cba82611210e401dc0155cb78fcf456a385ecef4",
+   "sha256": "8e18120e55cb22bbf25eac3950018b336dbd980f650f546f434482352807b0c3",
+   "bytes": 3227,
+   "groups": [
+    "t1",
+    "sim-g1"
+   ],
+   "used_by": "Sec. VII-B text: command ranges, NRD rules, 16,384 environments"
+  },
+  {
+   "path": "g1_footstep_rl/policy/fs_cmd_s2/train_cfg.json",
+   "revision": "cba82611210e401dc0155cb78fcf456a385ecef4",
+   "sha256": "a741dc762682a4a6ddba1523e9ae119c956e2a17a8d4e41cdc05d1b839065fec",
+   "bytes": 849,
+   "groups": [
+    "t1",
+    "sim-g1"
+   ],
+   "used_by": "Sec. VII-B text: steps per update (training steps)"
+  },
+  {
+   "path": "g1_footstep_rl/policy/fs_cmd_s2/policy.pt",
+   "revision": "cba82611210e401dc0155cb78fcf456a385ecef4",
+   "sha256": "b7c9cf491d8360f2103b724764057dfb052b160be7dac41c7898e70d9c3ac325",
+   "bytes": 5983733,
+   "groups": [
+    "t1",
+    "sim-g1"
+   ],
+   "used_by": "Sec. VII-B text: 163 observations, MLP 512-256-128 (tensor shapes)"
+  },
+  {
+   "path": "g1_footstep_rl/policy/fs_cmd_s1/curriculum.json",
+   "revision": "cba82611210e401dc0155cb78fcf456a385ecef4",
+   "sha256": "abc37975328cd1271c2efda17f03279670fd01d1cedac32e182764ff65cfcc16",
+   "bytes": 3598,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "Sec. VII-B text: six stages, gaps up to 13 cm"
+  },
+  {
+   "path": "g1_footstep_rl/release_manifest.json",
+   "revision": "cba82611210e401dc0155cb78fcf456a385ecef4",
+   "sha256": "9ca4dd9b5982d823709cef624021e7c6f320b53de38f85b076d4525acd1f00b0",
+   "bytes": 28815,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "Sec. VII-B text: training jobs (updates, hours, GPU)"
+  },
+  {
+   "path": "g1_footstep_rl/results/hfs_tuning/tune.json",
+   "revision": "cba82611210e401dc0155cb78fcf456a385ecef4",
+   "sha256": "688aae71c4147f69934b8c521c4a80c0cd609c656d8a5c51e2abad71e355ef1a",
+   "bytes": 35720,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "Sec. VII-B text: H-FS four parameters, 36 settings"
+  },
+  {
+   "path": "g1_footstep_rl/policy/fs_cmd_s1/manifest.json",
+   "revision": "cba82611210e401dc0155cb78fcf456a385ecef4",
+   "sha256": "6cd42b5bd083b9e17d18f68bf00f85a4ef7e400ff7dd786882de957429dd036e",
+   "bytes": 1351,
+   "groups": [
+    "sim-g1"
+   ],
+   "used_by": "MuJoCo re-run: run manifest next to the checkpoint"
+  },
+  {
+   "path": "g1_footstep_rl/policy/fs_cmd_s2/manifest.json",
+   "revision": "cba82611210e401dc0155cb78fcf456a385ecef4",
+   "sha256": "6cd42b5bd083b9e17d18f68bf00f85a4ef7e400ff7dd786882de957429dd036e",
+   "bytes": 1351,
+   "groups": [
+    "sim-g1"
+   ],
+   "used_by": "MuJoCo re-run: run manifest next to the checkpoint"
+  },
+  {
+   "path": "contact_nrd/g1_locomotion/models/seed61.pt",
+   "revision": "cba82611210e401dc0155cb78fcf456a385ecef4",
+   "sha256": "04ed134c2f22f416399de2797046dc133538327a0f4b44f068708400efad9ba0",
+   "bytes": 11051523,
+   "groups": [
+    "sim-g1"
+   ],
+   "used_by": "MuJoCo re-run with --nrd: the two G1 NRD members"
+  },
+  {
+   "path": "contact_nrd/g1_locomotion/models/seed62.pt",
+   "revision": "cba82611210e401dc0155cb78fcf456a385ecef4",
+   "sha256": "9706d61b38ad857623c27171bad64c54881a7d5a7d2008a63cac8b868b2e3d11",
+   "bytes": 11051523,
+   "groups": [
+    "sim-g1"
+   ],
+   "used_by": "MuJoCo re-run with --nrd: the two G1 NRD members"
+  },
+  {
+   "path": "g1_footstep_rl/results/test/FS_cmd_s1_test/SUMMARY.md",
+   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "sha256": "fa81ffec31d43bba0f93c0050085c5c56ee21956b4c44d60d83e4af97220dfa6",
+   "bytes": 4445,
+   "groups": [
+    "sim-g1"
+   ],
+   "used_by": "G1 final-test release (staged): records, scripts, provenance"
+  },
+  {
+   "path": "g1_footstep_rl/results/test/FS_cmd_s1_test/snapshots.npz",
+   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "sha256": "bce9394c79f0208a6f8015dcdc8874a6a273061bf6f62586370258c2de4d07f6",
+   "bytes": 9025924,
+   "groups": [
+    "sim-g1"
+   ],
+   "used_by": "G1 final-test release (staged): records, scripts, provenance"
+  },
+  {
+   "path": "g1_footstep_rl/results/test/FS_cmd_s1_test/summary.json",
+   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "sha256": "fea5cd826d5ddad7f48f239c55facf07546a7877d1e7dc2d4c1a9c38557c3ea2",
+   "bytes": 64848,
+   "groups": [
+    "sim-g1"
+   ],
+   "used_by": "G1 final-test release (staged): records, scripts, provenance"
+  },
+  {
+   "path": "g1_footstep_rl/results/test/FS_cmd_s2_test/SUMMARY.md",
+   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "sha256": "ea134db521320e85495b301dd039707816a6735e733e0c5e6e4ebd860f0a44fd",
+   "bytes": 4481,
+   "groups": [
+    "sim-g1"
+   ],
+   "used_by": "G1 final-test release (staged): records, scripts, provenance"
+  },
+  {
+   "path": "g1_footstep_rl/results/test/FS_cmd_s2_test/meta.json",
+   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "sha256": "c5853ee3288f0b982f3a2e832579e90fd6524a1e0400e1d3967b08ef714e79f9",
+   "bytes": 3804,
+   "groups": [
+    "sim-g1"
+   ],
+   "used_by": "G1 final-test release (staged): records, scripts, provenance"
+  },
+  {
+   "path": "g1_footstep_rl/results/test/FS_cmd_s2_test/snapshots.npz",
+   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "sha256": "bce9394c79f0208a6f8015dcdc8874a6a273061bf6f62586370258c2de4d07f6",
+   "bytes": 9025924,
+   "groups": [
+    "sim-g1"
+   ],
+   "used_by": "G1 final-test release (staged): records, scripts, provenance"
+  },
+  {
+   "path": "g1_footstep_rl/results/test/FS_cmd_s2_test/summary.json",
+   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "sha256": "fed78a2a5b41b4de64226011d12ad7c8b5495d20ea655eceef639f470d53f24d",
+   "bytes": 65149,
+   "groups": [
+    "sim-g1"
+   ],
+   "used_by": "G1 final-test release (staged): records, scripts, provenance"
+  },
+  {
+   "path": "g1_footstep_rl/results/test/HFS_test/SUMMARY.md",
+   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "sha256": "aa8c7341358ca137bb8410e8ef269e8685634dd6d3e4ae75ff7d4e700dd97a28",
+   "bytes": 2228,
+   "groups": [
+    "sim-g1"
+   ],
+   "used_by": "G1 final-test release (staged): records, scripts, provenance"
+  },
+  {
+   "path": "g1_footstep_rl/results/test/HFS_test/meta.json",
+   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "sha256": "8a1f05161b6cc6adaffdfd17a2f0e6be247ebf38ab11f79c1e0d682050341206",
+   "bytes": 892,
+   "groups": [
+    "sim-g1"
+   ],
+   "used_by": "G1 final-test release (staged): records, scripts, provenance"
+  },
+  {
+   "path": "g1_footstep_rl/results/test/HFS_test/summary.json",
+   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "sha256": "294e13054ea8125f00e1bc0f75d16328ff23b58808cd21cae907e00badc043a1",
+   "bytes": 16978,
+   "groups": [
+    "sim-g1"
+   ],
+   "used_by": "G1 final-test release (staged): records, scripts, provenance"
+  },
+  {
+   "path": "g1_footstep_rl/results/test/MANIFEST.sha256",
+   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "sha256": "77aa6bc1bd64f783d5c972e1f3e9959e2864ded9ef21bc6dd9e0665a1e76b51c",
+   "bytes": 3001,
+   "groups": [
+    "sim-g1"
+   ],
+   "used_by": "G1 final-test release (staged): records, scripts, provenance"
+  },
+  {
+   "path": "g1_footstep_rl/results/test/README.md",
+   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "sha256": "ba229b391b8c15979af75b40dd6ef1ff79831f96785a28892fda072db88e17e6",
+   "bytes": 6315,
+   "groups": [
+    "sim-g1"
+   ],
+   "used_by": "G1 final-test release (staged): records, scripts, provenance"
+  },
+  {
+   "path": "g1_footstep_rl/results/test/environment.json",
+   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "sha256": "7e10eefb5070d9aa96f8bfffe274b3ac42d414623b49960afbdbcb7dc7c1e7d1",
+   "bytes": 648,
+   "groups": [
+    "sim-g1"
+   ],
+   "used_by": "G1 final-test release (staged): records, scripts, provenance"
+  },
+  {
+   "path": "g1_footstep_rl/results/test/final_test_tables.json",
+   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "sha256": "db99c0119f361440ab72e6acae4d9d55d49100ef548443edb802a02d1d4df494",
+   "bytes": 18034,
+   "groups": [
+    "sim-g1"
+   ],
+   "used_by": "G1 final-test release (staged): records, scripts, provenance"
+  },
+  {
+   "path": "g1_footstep_rl/results/test/final_test_tables.md",
+   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "sha256": "8f5522b5566991cc68674a57201e7280675c3ea3af6e94aed62e9f980719126f",
+   "bytes": 5397,
+   "groups": [
+    "sim-g1"
+   ],
+   "used_by": "G1 final-test release (staged): records, scripts, provenance"
+  },
+  {
+   "path": "g1_footstep_rl/results/test/provenance/frozen_before_test.sha256",
+   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "sha256": "034b394090534a631b284f751abe9376f16a4596e8c8e1f5e04fd9d035ccb1ce",
+   "bytes": 270,
+   "groups": [
+    "sim-g1"
+   ],
+   "used_by": "G1 final-test release (staged): records, scripts, provenance"
+  },
+  {
+   "path": "g1_footstep_rl/results/test/provenance/input_check.json",
+   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "sha256": "4817fad075fcbc671682c0e860aded22900d2cc60eb5278db163e217815634dd",
+   "bytes": 30731,
+   "groups": [
+    "sim-g1"
+   ],
+   "used_by": "G1 final-test release (staged): records, scripts, provenance"
+  },
+  {
+   "path": "g1_footstep_rl/results/test/provenance/test_outputs.sha256",
+   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "sha256": "841e05532a86143fc02eb164d37d2cb710d8f7577a8bb5a3409daacdb68fedcb",
+   "bytes": 825,
+   "groups": [
+    "sim-g1"
+   ],
+   "used_by": "G1 final-test release (staged): records, scripts, provenance"
+  },
+  {
+   "path": "g1_footstep_rl/results/test/scatter_test/scatter.json",
+   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "sha256": "f346d0e8ca99b04b57e0fbede4f898e88c9d19cc24f28d0ec4396196c8e8bfca",
+   "bytes": 3029,
+   "groups": [
+    "sim-g1"
+   ],
+   "used_by": "G1 final-test release (staged): records, scripts, provenance"
+  },
+  {
+   "path": "g1_footstep_rl/results/test/scripts/check_inputs.py",
+   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "sha256": "b448ee1267fe66fa81a9e5c84ab232a3ee6574b07e43a29275521667c24ca868",
+   "bytes": 2328,
+   "groups": [
+    "sim-g1"
+   ],
+   "used_by": "G1 final-test release (staged): records, scripts, provenance"
+  },
+  {
+   "path": "g1_footstep_rl/results/test/scripts/compare_rows.py",
+   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "sha256": "b1b131a5117b5ac35ce9f4e7dab77cd7a630014160ab0c1688a7e445f77ff053",
+   "bytes": 1263,
+   "groups": [
+    "sim-g1"
+   ],
+   "used_by": "G1 final-test release (staged): records, scripts, provenance"
+  },
+  {
+   "path": "g1_footstep_rl/results/test/scripts/run_final_test.sh",
+   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "sha256": "cf8be6b73750ae5040e37ddf7182996c0c041e062ccb7036524b0b43539642fe",
+   "bytes": 3227,
+   "groups": [
+    "sim-g1"
+   ],
+   "used_by": "G1 final-test release (staged): records, scripts, provenance"
+  },
+  {
+   "path": "g1_footstep_rl/results/test/scripts/tabulate.py",
+   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "sha256": "389a42f3dc8903f23b6e2754212c4d4482ccfa8881ad88d1ecf8351ff689a9d2",
+   "bytes": 5530,
+   "groups": [
+    "sim-g1"
+   ],
+   "used_by": "G1 final-test release (staged): records, scripts, provenance"
+  },
+  {
+   "path": "so101_push_rl/policy/c1f_selected/curriculum.json",
+   "revision": "5ea250d5b0c1bc5091778df17af3483ff010e508",
+   "sha256": "645cd2ec970f7de2e78cc3054cb6c9279f41944bf35297cf379f2eac817d6e06",
+   "bytes": 4123,
+   "groups": [
+    "sim-pusht"
+   ],
+   "used_by": "Chrono re-run (so101_push_rl/reproduce.sh eval at NeDM 0e1e2c56): policies and RL inputs"
+  },
+  {
+   "path": "so101_push_rl/policy/c1f_selected/learning_curve.csv",
+   "revision": "5ea250d5b0c1bc5091778df17af3483ff010e508",
+   "sha256": "ca842139bfd4e957be25484a103729546e0333183aeb39f70987bcc8a84c181a",
+   "bytes": 314255,
+   "groups": [
+    "sim-pusht"
+   ],
+   "used_by": "Chrono re-run (so101_push_rl/reproduce.sh eval at NeDM 0e1e2c56): policies and RL inputs"
+  },
+  {
+   "path": "so101_push_rl/policy/c1f_selected/manifest.json",
+   "revision": "5ea250d5b0c1bc5091778df17af3483ff010e508",
+   "sha256": "df7951710163b6495d985ad94a52e6b3dcffac863a88362c961204a6007cdeb6",
+   "bytes": 1203,
+   "groups": [
+    "sim-pusht"
+   ],
+   "used_by": "Chrono re-run (so101_push_rl/reproduce.sh eval at NeDM 0e1e2c56): policies and RL inputs"
+  },
+  {
+   "path": "so101_push_rl/policy/c1f_selected/policy.pt",
+   "revision": "5ea250d5b0c1bc5091778df17af3483ff010e508",
+   "sha256": "ec2eff8a796a324fc7cf9e0d2523dd18149fc8f432be5e82516daa7d6f803384",
+   "bytes": 2467765,
+   "groups": [
+    "sim-pusht"
+   ],
+   "used_by": "Chrono re-run (so101_push_rl/reproduce.sh eval at NeDM 0e1e2c56): policies and RL inputs"
+  },
+  {
+   "path": "so101_push_rl/policy/c1f_selected/val_history.json",
+   "revision": "5ea250d5b0c1bc5091778df17af3483ff010e508",
+   "sha256": "e4207d740d6c89033e18044ab1fa377eca4cae4ab5939384203f1ebf27adb394",
+   "bytes": 21891,
+   "groups": [
+    "sim-pusht"
+   ],
+   "used_by": "Chrono re-run (so101_push_rl/reproduce.sh eval at NeDM 0e1e2c56): policies and RL inputs"
+  },
+  {
+   "path": "so101_push_rl/policy/d2f_runner_up/curriculum.json",
+   "revision": "5ea250d5b0c1bc5091778df17af3483ff010e508",
+   "sha256": "6c44a43caf9c83060eab0e1b42bb0e428f9665bee3403b593424fd7b7c2fc3d2",
+   "bytes": 2490,
+   "groups": [
+    "sim-pusht"
+   ],
+   "used_by": "Chrono re-run (so101_push_rl/reproduce.sh eval at NeDM 0e1e2c56): policies and RL inputs"
+  },
+  {
+   "path": "so101_push_rl/policy/d2f_runner_up/env_cfg.json",
+   "revision": "5ea250d5b0c1bc5091778df17af3483ff010e508",
+   "sha256": "e6e75779fcd2b344d211064ffbfa0307e17f8bd206d59c02965f1bef3a7610cc",
+   "bytes": 6111,
+   "groups": [
+    "sim-pusht"
+   ],
+   "used_by": "Chrono re-run (so101_push_rl/reproduce.sh eval at NeDM 0e1e2c56): policies and RL inputs"
+  },
+  {
+   "path": "so101_push_rl/policy/d2f_runner_up/learning_curve.csv",
+   "revision": "5ea250d5b0c1bc5091778df17af3483ff010e508",
+   "sha256": "6fc128873ee839543975720a76ab590ec57c12feb35be3b03c1ae627471c838b",
+   "bytes": 201744,
+   "groups": [
+    "sim-pusht"
+   ],
+   "used_by": "Chrono re-run (so101_push_rl/reproduce.sh eval at NeDM 0e1e2c56): policies and RL inputs"
+  },
+  {
+   "path": "so101_push_rl/policy/d2f_runner_up/manifest.json",
+   "revision": "5ea250d5b0c1bc5091778df17af3483ff010e508",
+   "sha256": "351b9faba781c4eebf5d18b514c53ebbdefe210e90393ff6d695e7e16fbe71d7",
+   "bytes": 1198,
+   "groups": [
+    "sim-pusht"
+   ],
+   "used_by": "Chrono re-run (so101_push_rl/reproduce.sh eval at NeDM 0e1e2c56): policies and RL inputs"
+  },
+  {
+   "path": "so101_push_rl/policy/d2f_runner_up/policy.pt",
+   "revision": "5ea250d5b0c1bc5091778df17af3483ff010e508",
+   "sha256": "7757ee887210499f07ebe9e01f5416e5bc9f3fad0c007e38009bf78c4beed7a6",
+   "bytes": 2467765,
+   "groups": [
+    "sim-pusht"
+   ],
+   "used_by": "Chrono re-run (so101_push_rl/reproduce.sh eval at NeDM 0e1e2c56): policies and RL inputs"
+  },
+  {
+   "path": "so101_push_rl/policy/d2f_runner_up/train_cfg.json",
+   "revision": "5ea250d5b0c1bc5091778df17af3483ff010e508",
+   "sha256": "01d2dd8d0acae14cad0ddf6f6781d91700ff2fcafc51f7d57e277bdf5e8c5485",
+   "bytes": 707,
+   "groups": [
+    "sim-pusht"
+   ],
+   "used_by": "Chrono re-run (so101_push_rl/reproduce.sh eval at NeDM 0e1e2c56): policies and RL inputs"
+  },
+  {
+   "path": "so101_push_rl/policy/d2f_runner_up/val_history.json",
+   "revision": "5ea250d5b0c1bc5091778df17af3483ff010e508",
+   "sha256": "11047b2f0f029a5928a0c02ee712b7367d27ce40ca08512b43c59359d721a8eb",
+   "bytes": 13713,
+   "groups": [
+    "sim-pusht"
+   ],
+   "used_by": "Chrono re-run (so101_push_rl/reproduce.sh eval at NeDM 0e1e2c56): policies and RL inputs"
+  },
+  {
+   "path": "so101_push_rl/rl_inputs/banks/rl_test.npz",
+   "revision": "5ea250d5b0c1bc5091778df17af3483ff010e508",
+   "sha256": "ad531e1b79decffb2892cab1f482287f32f40ad976e3b5903836e37da61e7714",
+   "bytes": 29133489,
+   "groups": [
+    "sim-pusht"
+   ],
+   "used_by": "Chrono re-run (so101_push_rl/reproduce.sh eval at NeDM 0e1e2c56): policies and RL inputs"
+  },
+  {
+   "path": "so101_push_rl/rl_inputs/provenance/references_v1_manifest.json",
+   "revision": "5ea250d5b0c1bc5091778df17af3483ff010e508",
+   "sha256": "a0195a885b6e0d08546b68569532674c1bfcf48443a1357dd336f167d93acee5",
+   "bytes": 65482,
+   "groups": [
+    "sim-pusht"
+   ],
+   "used_by": "Chrono re-run (so101_push_rl/reproduce.sh eval at NeDM 0e1e2c56): policies and RL inputs"
+  },
+  {
+   "path": "so101_push_rl/rl_inputs/provenance/rot_tasks_summary.json",
+   "revision": "5ea250d5b0c1bc5091778df17af3483ff010e508",
+   "sha256": "38820faacea3c781112d748df5eec9c6e61547014fcdeadc8a83721e95667825",
+   "bytes": 12870,
+   "groups": [
+    "sim-pusht"
+   ],
+   "used_by": "Chrono re-run (so101_push_rl/reproduce.sh eval at NeDM 0e1e2c56): policies and RL inputs"
+  },
+  {
+   "path": "so101_push_rl/rl_inputs/provenance/stats_v1_command.json",
+   "revision": "5ea250d5b0c1bc5091778df17af3483ff010e508",
+   "sha256": "1796fe0f90704e5e7cccb306cfbfe3ac84576173d6a4cd48425c1ce89f138f87",
+   "bytes": 379,
+   "groups": [
+    "sim-pusht"
+   ],
+   "used_by": "Chrono re-run (so101_push_rl/reproduce.sh eval at NeDM 0e1e2c56): policies and RL inputs"
+  },
+  {
+   "path": "so101_push_rl/rl_inputs/provenance/stats_v1_stats.json",
+   "revision": "5ea250d5b0c1bc5091778df17af3483ff010e508",
+   "sha256": "4bee45a4a8461da29dc7d1c675f24b41f83183c27684f5c360d7e9440f7c62c7",
+   "bytes": 2189,
+   "groups": [
+    "sim-pusht"
+   ],
+   "used_by": "Chrono re-run (so101_push_rl/reproduce.sh eval at NeDM 0e1e2c56): policies and RL inputs"
+  },
+  {
+   "path": "so101_push_rl/rl_inputs/starts/starts_rl_test_all.npz",
+   "revision": "5ea250d5b0c1bc5091778df17af3483ff010e508",
+   "sha256": "d3c774b9a117dd6a76f505f46556851af1b2263cf4c05c11fa12073e22756345",
+   "bytes": 1051271,
+   "groups": [
+    "sim-pusht"
+   ],
+   "used_by": "Chrono re-run (so101_push_rl/reproduce.sh eval at NeDM 0e1e2c56): policies and RL inputs"
+  },
+  {
+   "path": "so101_push_rl/rl_inputs/stats/stats.pt",
+   "revision": "5ea250d5b0c1bc5091778df17af3483ff010e508",
+   "sha256": "0e8a931e1282b22893119df89ede9e2b21e009dcb04f9d394213fd3de66e9028",
+   "bytes": 8887,
+   "groups": [
+    "sim-pusht"
+   ],
+   "used_by": "Chrono re-run (so101_push_rl/reproduce.sh eval at NeDM 0e1e2c56): policies and RL inputs"
+  },
+  {
+   "path": "so101_push_rl/rl_inputs/tasks/rot_tasks_rl_test_rt.npz",
+   "revision": "5ea250d5b0c1bc5091778df17af3483ff010e508",
+   "sha256": "5553a85a1e60c68b07378990f2029978b0617f395b047078e53e4d6241fdbaaa",
+   "bytes": 426784,
+   "groups": [
+    "sim-pusht"
+   ],
+   "used_by": "Chrono re-run (so101_push_rl/reproduce.sh eval at NeDM 0e1e2c56): policies and RL inputs"
+  },
+  {
+   "path": "so101_push_rl/rl_inputs/tasks/rot_tasks_rl_train_rt.json",
+   "revision": "5ea250d5b0c1bc5091778df17af3483ff010e508",
+   "sha256": "10fe1a1f933e8c1559092fb7b8456bd7f000a99088bf34c6a6dce9c7237f783a",
+   "bytes": 22133,
+   "groups": [
+    "sim-pusht"
+   ],
+   "used_by": "Chrono re-run (so101_push_rl/reproduce.sh eval at NeDM 0e1e2c56): policies and RL inputs"
+  },
+  {
+   "path": "so101_push_rl/rl_inputs/tasks/rot_tasks_rl_train_rt.npz",
+   "revision": "5ea250d5b0c1bc5091778df17af3483ff010e508",
+   "sha256": "cfc8743b3f2612180f0f709834377c24f5a0fdedf6755955cc1d80ab0e178838",
+   "bytes": 2730976,
+   "groups": [
+    "sim-pusht"
+   ],
+   "used_by": "Chrono re-run (so101_push_rl/reproduce.sh eval at NeDM 0e1e2c56): policies and RL inputs"
+  },
+  {
+   "path": "so101_push_rl/rl_inputs/tasks/rot_tasks_rl_val_rt.json",
+   "revision": "5ea250d5b0c1bc5091778df17af3483ff010e508",
+   "sha256": "f1422532b4060d700a52e937da7258d6ae7b3bdc2f57ae5e10e4dd744ad158ae",
+   "bytes": 31845,
+   "groups": [
+    "sim-pusht"
+   ],
+   "used_by": "Chrono re-run (so101_push_rl/reproduce.sh eval at NeDM 0e1e2c56): policies and RL inputs"
+  },
+  {
+   "path": "so101_push_rl/rl_inputs/tasks/rot_tasks_rl_val_rt.npz",
+   "revision": "5ea250d5b0c1bc5091778df17af3483ff010e508",
+   "sha256": "900c423924a73bdc7c2ba525d18e915d948d08b2bac1d066e7cb7218ee19d73b",
+   "bytes": 259584,
+   "groups": [
+    "sim-pusht"
+   ],
+   "used_by": "Chrono re-run (so101_push_rl/reproduce.sh eval at NeDM 0e1e2c56): policies and RL inputs"
+  },
+  {
+   "path": "src/nedm/g1_footstep_rl/footsteps_task.py",
+   "source": "github",
+   "repo": "uwsbel/NeDM",
+   "revision": "facaeb67352833d0176c7e1b2d3b6bd1d9a854dc",
+   "sha256": "e803a5acea8611436238c44dd66bd2ca90b9911f7b12d271f85c07cc0bb2675b",
+   "bytes": 74098,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "Sec. VII-B text: course cells (F2 step length, plank gaps, ES edge), 20 ms, test/dev seeds"
+  }
+ ]
+}

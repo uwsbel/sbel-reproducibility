@@ -1,0 +1,777 @@
+{
+ "repo": "uwsbel/NeDM",
+ "repo_type": "dataset",
+ "note": "discussion: Table 9 (tab:compute) and the numbers of Sec. IX. Released files at their pinned revisions; GitHub READMEs of uwsbel/NeDM main (times without a released log) and one source file of branch so101-pick-place-study; Discussion records staged for so101_pick_place/discussion/ (revision 'pending' until uploaded).",
+ "files": [
+  {
+   "path": "contact_nrd/g1_locomotion/models/seed61_training/train_log.jsonl",
+   "revision": "cba82611210e401dc0155cb78fcf456a385ecef4",
+   "sha256": "4724395e825501f295af86d48fcead0a9f0ed78d7807690702bdf696febfb052",
+   "bytes": 20798,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/discussion.py: Table 9 G1 NRD training time"
+  },
+  {
+   "path": "contact_nrd/g1_locomotion/models/seed62_training/train_log.jsonl",
+   "revision": "cba82611210e401dc0155cb78fcf456a385ecef4",
+   "sha256": "1d3785a8a2752c7c8ad555bf3ef8b017d5710db1731a5832b1f2648467d6a239",
+   "bytes": 20780,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/discussion.py: Table 9 G1 NRD training time"
+  },
+  {
+   "path": "contact_nrd/g1_locomotion/models/seed61_training/run_config.json",
+   "revision": "cba82611210e401dc0155cb78fcf456a385ecef4",
+   "sha256": "c625827db41b8d637503b05418e4ab4dc50973cac7647963574c89baf8a036eb",
+   "bytes": 2869,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/discussion.py: Sec. IX-C G1 step dt"
+  },
+  {
+   "path": "contact_nrd/g1_locomotion/results/sealed_test_seed61_seed62.json",
+   "revision": "cba82611210e401dc0155cb78fcf456a385ecef4",
+   "sha256": "52a011741206df9900e9eda7ae48217fca538750547942ae6d87e7c71c47b475",
+   "bytes": 13231706,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/discussion.py: Sec. IX-D G1 NRD falls (12 to 23 of 36)"
+  },
+  {
+   "path": "so101_push_rl/policy/b1f_fresh_stage12/done.json",
+   "revision": "5ea250d5b0c1bc5091778df17af3483ff010e508",
+   "sha256": "2b6c45a1205e335cb350d9eb5b744724e786cf4ba8e1b8543034ed3b945628c4",
+   "bytes": 71669,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/discussion.py: Table 9 push-T PPO steps and simulated time"
+  },
+  {
+   "path": "so101_push_rl/policy/b1f_fresh_stage12/env_cfg.json",
+   "revision": "5ea250d5b0c1bc5091778df17af3483ff010e508",
+   "sha256": "e6e75779fcd2b344d211064ffbfa0307e17f8bd206d59c02965f1bef3a7610cc",
+   "bytes": 6111,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/discussion.py: Table 9 push-T PPO steps and simulated time"
+  },
+  {
+   "path": "so101_push_rl/policy/c1f_selected/done.json",
+   "revision": "5ea250d5b0c1bc5091778df17af3483ff010e508",
+   "sha256": "953f2fb109e8307b051630677540a8221530f228575840ad7aaaba33a5fb7591",
+   "bytes": 27397,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/discussion.py: Table 9 push-T PPO steps and simulated time"
+  },
+  {
+   "path": "so101_push_rl/policy/c1f_selected/env_cfg.json",
+   "revision": "5ea250d5b0c1bc5091778df17af3483ff010e508",
+   "sha256": "e6e75779fcd2b344d211064ffbfa0307e17f8bd206d59c02965f1bef3a7610cc",
+   "bytes": 6111,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/discussion.py: Table 9 push-T PPO steps and simulated time"
+  },
+  {
+   "path": "so101_push_rl/release_manifest.json",
+   "revision": "5ea250d5b0c1bc5091778df17af3483ff010e508",
+   "sha256": "ec5abd0ad85665fe40b3afdf51147463e3a681743e4a877f9a554e41ef3262fd",
+   "bytes": 98723,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/discussion.py: Table 9 footnote a (NRD fine-tune chain)"
+  },
+  {
+   "path": "g1_footstep_rl/policy/fs_cmd_s1/done.json",
+   "revision": "cba82611210e401dc0155cb78fcf456a385ecef4",
+   "sha256": "f14d6ebf92810141dd10aba8cdc9af9aa92713a11315229f3f7242fc5af73cf3",
+   "bytes": 472378,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/discussion.py: Table 9 G1 PPO steps"
+  },
+  {
+   "path": "g1_footstep_rl/policy/fs_cmd_s2/done.json",
+   "revision": "cba82611210e401dc0155cb78fcf456a385ecef4",
+   "sha256": "01addd9900c2014ab8eaa68a37e67e826ef012f074323828d3eb1499653bdd07",
+   "bytes": 497526,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/discussion.py: Table 9 G1 PPO steps"
+  },
+  {
+   "path": "so101_pick_place/nrd/c0_s62/train_log.jsonl",
+   "revision": "dcb873bc5da3da8ad5abdec6137c77ef46038f43",
+   "sha256": "e1e0461ab727837931ebe1aba5710aa4e62f02af53544d61ef4d7e90c4b70a6c",
+   "bytes": 23646,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/discussion.py: Table 9 pick-and-place base NRD time"
+  },
+  {
+   "path": "so101_pick_place/nrd/c1_s62/complete.json",
+   "revision": "dcb873bc5da3da8ad5abdec6137c77ef46038f43",
+   "sha256": "b22e7b2038606ec3b40236a8cde2801d3c38c7d34b6bc5dce60e94933e36755d",
+   "bytes": 1952,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/discussion.py: Table 9 pick-and-place policy NRD time"
+  },
+  {
+   "path": "so101_pick_place/nrd/c1_s62/run_config.json",
+   "revision": "dcb873bc5da3da8ad5abdec6137c77ef46038f43",
+   "sha256": "88f32d33b17650adca2726a069afc840b7de54369299f7fbdbef0c85574d0b75",
+   "bytes": 5031,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/discussion.py: Table 9 pick-and-place NRD step dt"
+  },
+  {
+   "path": "so101_pick_place/README.md",
+   "revision": "dcb873bc5da3da8ad5abdec6137c77ef46038f43",
+   "sha256": "b65763a8a38ff0bf0d9d85c3f881a867945ecbb30579cfc6c9433e6c0b394cc8",
+   "bytes": 15533,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/discussion.py: Table 9 pick-and-place GPU types"
+  },
+  {
+   "path": "so101_pick_place/teacher/t0_nC1_s62_b/done.json",
+   "revision": "dcb873bc5da3da8ad5abdec6137c77ef46038f43",
+   "sha256": "77316f4b263968ad6b272d308d3133d1d4a74f4c96ba4b98c32b92297c02af36",
+   "bytes": 1066,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/discussion.py: Table 9 pick-and-place first PPO teacher time and steps"
+  },
+  {
+   "path": "so101_pick_place/nrd_data/policy_v3/manifest.json",
+   "revision": "dcb873bc5da3da8ad5abdec6137c77ef46038f43",
+   "sha256": "c94c62dde473733a38885394376c1cd09e15bbd5b6aec0ae9dd60141b1b20540",
+   "bytes": 25244,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/discussion.py: E1 policies in the policy NRD data; E3 19,231 episodes"
+  },
+  {
+   "path": "so101_pick_place/teacher/t3_jt_b140/learning_curve.csv",
+   "revision": "dcb873bc5da3da8ad5abdec6137c77ef46038f43",
+   "sha256": "f95cb2c78a3931f7d35e08628c4399ed30853502f5472016e64c93ed8f618cab",
+   "bytes": 96453,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/discussion.py: Table 9 pick-and-place joint-target PPO stage times"
+  },
+  {
+   "path": "so101_pick_place/teacher/t4_jt_h110/learning_curve.csv",
+   "revision": "dcb873bc5da3da8ad5abdec6137c77ef46038f43",
+   "sha256": "76448b6377393fa34c3c0459a62032d48717c6aa6096dbe6a9b1e48525c34d3e",
+   "bytes": 43668,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/discussion.py: Table 9 pick-and-place joint-target PPO stage times"
+  },
+  {
+   "path": "so101_pick_place/teacher/t5_tppo_roll_v8_s21/learning_curve.csv",
+   "revision": "dcb873bc5da3da8ad5abdec6137c77ef46038f43",
+   "sha256": "bf1fa2995747a96f028fdecbef9c87cc19367dbeb7fa2b63c65e470096e54baa",
+   "bytes": 72248,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/discussion.py: Table 9 pick-and-place joint-target PPO stage times"
+  },
+  {
+   "path": "so101_pick_place/teacher/t6_tppo_v12_fr10_s122/learning_curve.csv",
+   "revision": "dcb873bc5da3da8ad5abdec6137c77ef46038f43",
+   "sha256": "08ab2cbde1210c8aa5db0d3b4f7b0d720c5c5ddd47f8354306495e34b7aaeab3",
+   "bytes": 72032,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/discussion.py: Table 9 pick-and-place joint-target PPO stage times"
+  },
+  {
+   "path": "so101_pick_place/teacher/t2_bc_all/args.json",
+   "revision": "dcb873bc5da3da8ad5abdec6137c77ef46038f43",
+   "sha256": "aeaed90f1fc32c093784ab5ecedfa96fca2c0981d523a7f1dcd13bdbf04275f3",
+   "bytes": 584,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/discussion.py: Table 9 pick-and-place count of PPO stages"
+  },
+  {
+   "path": "so101_pick_place/teacher/t3_jt_b140/args.json",
+   "revision": "dcb873bc5da3da8ad5abdec6137c77ef46038f43",
+   "sha256": "519a50c9e025ab27a529a5c873d0f9a0c5310f0c2563350fa6f307670e6a2769",
+   "bytes": 877,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/discussion.py: Table 9 pick-and-place count of PPO stages"
+  },
+  {
+   "path": "so101_pick_place/teacher/t4_jt_h110/args.json",
+   "revision": "dcb873bc5da3da8ad5abdec6137c77ef46038f43",
+   "sha256": "a183efca0ad6f2207d45f11d4b80d171853cc783653868e80864ebdcac4bed1f",
+   "bytes": 885,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/discussion.py: Table 9 pick-and-place count of PPO stages"
+  },
+  {
+   "path": "so101_pick_place/teacher/t5_tppo_roll_v8_s21/args.json",
+   "revision": "dcb873bc5da3da8ad5abdec6137c77ef46038f43",
+   "sha256": "d39784de3557c18ad37ac474fdf34653384eb2058cf58b3a0d50775e18753dbb",
+   "bytes": 890,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/discussion.py: Table 9 pick-and-place count of PPO stages"
+  },
+  {
+   "path": "so101_pick_place/teacher/t6_tppo_v12_fr10_s122/args.json",
+   "revision": "dcb873bc5da3da8ad5abdec6137c77ef46038f43",
+   "sha256": "8be75f9e369e6ef726ef3c61ee773a11abe429ce309e727c3dc3bdac49f2fb64",
+   "bytes": 997,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/discussion.py: Table 9 pick-and-place count of PPO stages"
+  },
+  {
+   "path": "so101_pick_place/student/s1_v2_online_s18/curve.csv",
+   "revision": "dcb873bc5da3da8ad5abdec6137c77ef46038f43",
+   "sha256": "98b9d77f11f4202877ef5a274ad68debc95ad6a99bfa338cc8fbab7535e98ca5",
+   "bytes": 11658,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/discussion.py: Table 9 pick-and-place camera student time"
+  },
+  {
+   "path": "so101_pick_place/student/s2_v2_online2_s28/curve.csv",
+   "revision": "dcb873bc5da3da8ad5abdec6137c77ef46038f43",
+   "sha256": "e77165dab958fa88702abef2c8bc43b6990faf398696ea6ecb1dbeedd701d058",
+   "bytes": 11695,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/discussion.py: Table 9 pick-and-place camera student time"
+  },
+  {
+   "path": "so101_pick_place/student/s3_v4_relabel_s63/curve.csv",
+   "revision": "dcb873bc5da3da8ad5abdec6137c77ef46038f43",
+   "sha256": "5f95797f80f6bba93d63ab198b7e60f769c3716166aaf795a15b438512631613",
+   "bytes": 17715,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/discussion.py: Table 9 pick-and-place camera student time"
+  },
+  {
+   "path": "so101_pick_place/student/s4_v8_roll_s801/curve.csv",
+   "revision": "dcb873bc5da3da8ad5abdec6137c77ef46038f43",
+   "sha256": "296f54ac058b5285673278f949814db76e0b62de9709eae23109c8a9334608b7",
+   "bytes": 12949,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/discussion.py: Table 9 pick-and-place camera student time"
+  },
+  {
+   "path": "so101_pick_place/student/s5_v12_tb10_s1210/curve.csv",
+   "revision": "dcb873bc5da3da8ad5abdec6137c77ef46038f43",
+   "sha256": "1aad3b525f6ded507e420dd25d5e52b8c39db6893c142effd016be145b1281af",
+   "bytes": 12068,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/discussion.py: Table 9 pick-and-place camera student time"
+  },
+  {
+   "path": "so101_pick_place/student/s0_v2_start_s2/args.json",
+   "revision": "dcb873bc5da3da8ad5abdec6137c77ef46038f43",
+   "sha256": "1ea8f2aff0f301c7bdb4532325c7cd1f739225258a6c1a5f383c6feb8e3b11d0",
+   "bytes": 1454,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/discussion.py: Table 9 pick-and-place count of online-DAgger stages"
+  },
+  {
+   "path": "so101_pick_place/student/s1_v2_online_s18/args.json",
+   "revision": "dcb873bc5da3da8ad5abdec6137c77ef46038f43",
+   "sha256": "3583b2733796971d7c9fdcca1c7d9aa0b10c305dd639a3b32ed6a9aed7c06c24",
+   "bytes": 1332,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/discussion.py: Table 9 pick-and-place count of online-DAgger stages"
+  },
+  {
+   "path": "so101_pick_place/student/s2_v2_online2_s28/args.json",
+   "revision": "dcb873bc5da3da8ad5abdec6137c77ef46038f43",
+   "sha256": "6dce4b1fc4203f2986b050e1736618126795e30f18680b3bb10c0326b38b1996",
+   "bytes": 1341,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/discussion.py: Table 9 pick-and-place count of online-DAgger stages"
+  },
+  {
+   "path": "so101_pick_place/student/s3_v4_relabel_s63/args.json",
+   "revision": "dcb873bc5da3da8ad5abdec6137c77ef46038f43",
+   "sha256": "c9d5c63eac6c51cc43e151fe8405c934fe8e9052b2d1652415482bdf2a5b8bb1",
+   "bytes": 1371,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/discussion.py: Table 9 pick-and-place count of online-DAgger stages"
+  },
+  {
+   "path": "so101_pick_place/student/s4_v8_roll_s801/args.json",
+   "revision": "dcb873bc5da3da8ad5abdec6137c77ef46038f43",
+   "sha256": "5b30a730f86ca32082cc232162767a3f885a813cc67798f06981b83fa1e0934e",
+   "bytes": 1472,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/discussion.py: Table 9 pick-and-place count of online-DAgger stages"
+  },
+  {
+   "path": "so101_pick_place/student/s5_v12_tb10_s1210/args.json",
+   "revision": "dcb873bc5da3da8ad5abdec6137c77ef46038f43",
+   "sha256": "723cac29a47c7c195cab28d9d48119d50c0e88c27aabe5ea7022f744091e9797",
+   "bytes": 1594,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/discussion.py: Table 9 pick-and-place count of online-DAgger stages"
+  },
+  {
+   "path": "so101_pick_place/release_manifest.json",
+   "revision": "dcb873bc5da3da8ad5abdec6137c77ef46038f43",
+   "sha256": "46d21683fa777bed95ccedfa18c0f45c825bf844f07dd336588951d0076c7add",
+   "bytes": 257036,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/discussion.py: E1 sha256 of the released T0 and policy_v3 policies"
+  },
+  {
+   "path": "go2_sand_finetune/nrd/fresh_b/complete.json",
+   "revision": "ee97b73e395e690659a50b45db8a32bda97a9575",
+   "sha256": "a3bde22c037b306228c081e0e1cd2c2c9df7253b42a119996a974ea17a41affa",
+   "bytes": 27677,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/discussion.py: Table 9 Go2 NRD time"
+  },
+  {
+   "path": "go2_sand_finetune/nrd/fresh_b/gpu_preflight_509956.json",
+   "revision": "ee97b73e395e690659a50b45db8a32bda97a9575",
+   "sha256": "b20e451b18d278f8d3192ae090d7397ac9391e9784e2b4aaad278a29a47779a7",
+   "bytes": 144,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/discussion.py: Table 9 Go2 NRD GPU"
+  },
+  {
+   "path": "go2_sand_finetune/policy/v2n_s81/run/lsp-ppo-nrdv3_114010.out",
+   "revision": "ee97b73e395e690659a50b45db8a32bda97a9575",
+   "sha256": "78495705cafbddf700767cf91ce11132b5aa9007a17d9bd91ddefb1d4c41d747",
+   "bytes": 642,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/discussion.py: Table 9 Go2 PPO GPU"
+  },
+  {
+   "path": "go2_sand_finetune/policy/v2n_s81/run/config.json",
+   "revision": "ee97b73e395e690659a50b45db8a32bda97a9575",
+   "sha256": "87067a83b5b3b477d447c853b35f334564eb074cca3f5e66995f0f13545bacc0",
+   "bytes": 9556,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/discussion.py: Table 9 Go2 PPO envs and steps"
+  },
+  {
+   "path": "go2_sand_finetune/policy/v2n_s81/run/complete.json",
+   "revision": "ee97b73e395e690659a50b45db8a32bda97a9575",
+   "sha256": "aff2effd743033452cb3d633c7582955ae114662dd2718ffbe48558bed206a23",
+   "bytes": 270,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/discussion.py: Table 9 Go2 PPO iterations"
+  },
+  {
+   "source": "github",
+   "repo": "uwsbel/NeDM",
+   "path": "contact_nrd/README.md",
+   "revision": "facaeb67352833d0176c7e1b2d3b6bd1d9a854dc",
+   "sha256": "ded26a08383f8a5157466d5ae4bb8061182c0e0ec043fee635e72eecc16a5714",
+   "bytes": 10521,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/discussion.py: Table 9 ball/pool/push-T NRD times, NRD GPU"
+  },
+  {
+   "source": "github",
+   "repo": "uwsbel/NeDM",
+   "path": "so101_push_rl/README.md",
+   "revision": "facaeb67352833d0176c7e1b2d3b6bd1d9a854dc",
+   "sha256": "9eba7494546d18864437c22bef6a8c6abd186c626241e83a63c8912614bc1720",
+   "bytes": 11636,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/discussion.py: Table 9 push-T PPO time"
+  },
+  {
+   "source": "github",
+   "repo": "uwsbel/NeDM",
+   "path": "g1_footstep_rl/README.md",
+   "revision": "facaeb67352833d0176c7e1b2d3b6bd1d9a854dc",
+   "sha256": "323d80e6f18e5770afc684c009038aaf604d2e2b385c224e0dd8013f665428f5",
+   "bytes": 18679,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/discussion.py: Table 9 G1 PPO times and GPUs"
+  },
+  {
+   "source": "github",
+   "repo": "uwsbel/NeDM",
+   "path": "go2_sand_finetune/README.md",
+   "revision": "facaeb67352833d0176c7e1b2d3b6bd1d9a854dc",
+   "sha256": "ba765d7633dd0050446d281e1fc747c51d7c7638254ada29c057257cbb1dcbd2",
+   "bytes": 22704,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/discussion.py: Table 9 Go2 PPO training s, step 20 ms"
+  },
+  {
+   "source": "github",
+   "repo": "uwsbel/NeDM",
+   "path": "src/nedm/so101_policy/joint_env.py",
+   "revision": "3599103704032ba67cb2736ff0aee501f2e537b9",
+   "sha256": "549c84a5856f293b8a2b95fdfffd761238e5d796250c1f007771ad1a29b0a2e5",
+   "bytes": 125701,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/discussion.py: Sec. IX-B 50 mm goal block (BLOCK_HALF)"
+  },
+  {
+   "path": "so101_pick_place/discussion/e1_mjwarp_comparison/records/state/nC1_s62_a_test200.npz",
+   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "sha256": "88f0e8bd72c81866c91dad83bb1ea566090438e5fbc8e34da883bcc21ab29615",
+   "bytes": 4724245,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/discussion.py: E1 (Sec. IX-C)"
+  },
+  {
+   "path": "so101_pick_place/discussion/e1_mjwarp_comparison/records/state/nC1_s62_b_test200.npz",
+   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "sha256": "4a0a466ce7a4c990dacfcf3440f596297523947777e92c4190fe15ceae0c1b0e",
+   "bytes": 4698339,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/discussion.py: E1 (Sec. IX-C)"
+  },
+  {
+   "path": "so101_pick_place/discussion/e1_mjwarp_comparison/records/state/nC1_s62_c_test200.npz",
+   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "sha256": "9f9d1e0312628b22b50e120e626d53b6e217e6a1c2519b8eb7da761465ce1934",
+   "bytes": 4752243,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/discussion.py: E1 (Sec. IX-C)"
+  },
+  {
+   "path": "so101_pick_place/discussion/e1_mjwarp_comparison/records/state/w5_dc_test200.npz",
+   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "sha256": "162364d0ba03400955ca92790e4330dc81462425c31ad4c6dd95db4062568418",
+   "bytes": 4712125,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/discussion.py: E1 (Sec. IX-C)"
+  },
+  {
+   "path": "so101_pick_place/discussion/e1_mjwarp_comparison/records/state/w5_dc_s2_test200.npz",
+   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "sha256": "84a8c51383b7188af29e2c54b39472bbf4996ae2b25d494dc5196725beecc3c1",
+   "bytes": 4695898,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/discussion.py: E1 (Sec. IX-C)"
+  },
+  {
+   "path": "so101_pick_place/discussion/e1_mjwarp_comparison/records/state/kC_test200.npz",
+   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "sha256": "e38811ffc457d06ea9e77239a5a6c547d6b3878547ea0e5d0ecb78e758015d88",
+   "bytes": 4740374,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/discussion.py: E1 (Sec. IX-C)"
+  },
+  {
+   "path": "so101_pick_place/discussion/e1_mjwarp_comparison/records/state/kC_s2_test200.npz",
+   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "sha256": "d4f9404011fd9ff03f9ebfb854c3157991cb411a52f1b477340fe38f1ea5ab6b",
+   "bytes": 4742197,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/discussion.py: E1 (Sec. IX-C)"
+  },
+  {
+   "path": "so101_pick_place/discussion/e1_mjwarp_comparison/records/state/kC_s3_test200.npz",
+   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "sha256": "79f0fc9f7f67d61f043c894832d7925d12c4e428fe495eb12904238fdb4e7a9d",
+   "bytes": 4750247,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/discussion.py: E1 (Sec. IX-C)"
+  },
+  {
+   "path": "so101_pick_place/discussion/e1_mjwarp_comparison/records/vision/fullnrd_scratch_ps1_test200.npz",
+   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "sha256": "d852a2e98990b0f8dc2f9b5f425882516170f65f307449c232081ab8d504e6e9",
+   "bytes": 5226762,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/discussion.py: E1 (Sec. IX-C)"
+  },
+  {
+   "path": "so101_pick_place/discussion/e1_mjwarp_comparison/records/vision/fullnrd_ps1_test200.npz",
+   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "sha256": "9437f6989b2cc5da73bc44dda2b1634d8a4b8af1f76c23dede512de9140aeca8",
+   "bytes": 5149154,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/discussion.py: E1 (Sec. IX-C)"
+  },
+  {
+   "path": "so101_pick_place/discussion/e1_mjwarp_comparison/records/vision/mj_ps1_test200.npz",
+   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "sha256": "5e4f5d2eb1f205e710b372ad86cc1b4d7bf4da536ca33a56bd0c0bf0db142f7a",
+   "bytes": 5160971,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/discussion.py: E1 (Sec. IX-C)"
+  },
+  {
+   "path": "so101_pick_place/discussion/e1_mjwarp_comparison/records/vision/mj_ps1_s1_test200.npz",
+   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "sha256": "9f540f349bea7fb24f110bdaf8bdf874184035acd1e28fabdb02ba7f62619248",
+   "bytes": 5154369,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/discussion.py: E1 (Sec. IX-C)"
+  },
+  {
+   "path": "so101_pick_place/discussion/e1_mjwarp_comparison/records/vision/mj_ps1_s2_test200.npz",
+   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "sha256": "73d45b9e4cc09e7f976a46be7a06ba92bad47e45ab6642942fd74741e68394b2",
+   "bytes": 5151205,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/discussion.py: E1 (Sec. IX-C)"
+  },
+  {
+   "path": "so101_pick_place/discussion/e2_speed/records/mjwarp_grasp_5090_b.json",
+   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "sha256": "7f4cfb1d6022dc50caf53526a6d4f3b2419993480685d882be5e289e2b56ae29",
+   "bytes": 1074,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/discussion.py: E2 (Sec. IX-C)"
+  },
+  {
+   "path": "so101_pick_place/discussion/e3_no_policy_episodes/records/teacher_dev256/nC1np_s62_a_model_00287_gate2.npz",
+   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "sha256": "031bc2e0afe26413f67cc79fd87c80d21d34c6461c1019ad66726e2aeb04a7aa",
+   "bytes": 5932122,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/discussion.py: E3 (Sec. IX-B)"
+  },
+  {
+   "path": "so101_pick_place/discussion/e3_no_policy_episodes/records/teacher_dev256/nC1np_s62_b_model_00166_gate2.npz",
+   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "sha256": "7001e352e28d341c1fdadb661b3ec12d3804c59de30dedf076ccf37d0e6a2564",
+   "bytes": 5916928,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/discussion.py: E3 (Sec. IX-B)"
+  },
+  {
+   "path": "so101_pick_place/discussion/e3_no_policy_episodes/records/teacher_dev256/nC1np_s62_c_model_00169_gate2.npz",
+   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "sha256": "d6abc5e076af12db8692f3372fb67eded86b3a8a0f1a8ef9e64c2b545ec6d67d",
+   "bytes": 6145632,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/discussion.py: E3 (Sec. IX-B)"
+  },
+  {
+   "path": "so101_pick_place/discussion/e3_no_policy_episodes/records/teacher_dev256/nC1np_s61_a_model_00164_gate2.npz",
+   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "sha256": "d9d02a2c68d6ac7652f0fee6fd02150098b20c993882147818cea716e4f23228",
+   "bytes": 6071718,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/discussion.py: E3 (Sec. IX-B)"
+  },
+  {
+   "path": "so101_pick_place/discussion/e3_no_policy_episodes/records/teacher_dev256/nC1_s62_a_final_gate2.npz",
+   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "sha256": "bf71415da04d43d4081888cf7582be800be8e5b43a6e394fa3f42d807ec72118",
+   "bytes": 6038948,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/discussion.py: E3 (Sec. IX-B)"
+  },
+  {
+   "path": "so101_pick_place/discussion/e3_no_policy_episodes/records/teacher_dev256/nC1_s62_b_final_gate2.npz",
+   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "sha256": "60b0d0ff9ad24ca5ab4d628f764cba8759b74c64e83728bb899226a0d06d1747",
+   "bytes": 6001588,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/discussion.py: E3 (Sec. IX-B)"
+  },
+  {
+   "path": "so101_pick_place/discussion/e3_no_policy_episodes/records/teacher_dev256/nC1_s62_c_final_gate2.npz",
+   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "sha256": "a68fac25fb71dbdfd83a435bda8e374e1bf680c696b0e40b6eaf2bba700300ef",
+   "bytes": 6072662,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/discussion.py: E3 (Sec. IX-B)"
+  },
+  {
+   "path": "so101_pick_place/discussion/e3_no_policy_episodes/records/student/np_o17_o5_jl0_it02000/fresh_mujoco.npz",
+   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "sha256": "2c8c020e5b937562cf0d41db28af2ac405a4fa0c3f0aa57ddc71f0cc677b6a78",
+   "bytes": 1642585,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/discussion.py: E3 (Sec. IX-B)"
+  },
+  {
+   "path": "so101_pick_place/discussion/e3_no_policy_episodes/records/student/np_o17_o5_jl0_it02000/fresh300_mujoco.npz",
+   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "sha256": "bab7cc20dfca80733fc8025c81119e66e57547c5d0ed25994f85586742b21be5",
+   "bytes": 4896359,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/discussion.py: E3 (Sec. IX-B)"
+  },
+  {
+   "path": "so101_pick_place/discussion/e3_no_policy_episodes/records/student/o17_it03000/fresh_mujoco.npz",
+   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "sha256": "3d463d8cc4157edbe947df117e6061e4d3dbeeb4cc52993077ee196e8f83b4d9",
+   "bytes": 1418793,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/discussion.py: E3 (Sec. IX-B)"
+  },
+  {
+   "path": "so101_pick_place/discussion/e3_no_policy_episodes/records/student/o17_it03000/fresh300_mujoco.npz",
+   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "sha256": "baa5c195ca94d22470fcbef8f26a93b709a2f6632e70aae941ce497247d9303a",
+   "bytes": 4290088,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/discussion.py: E3 (Sec. IX-B)"
+  },
+  {
+   "path": "so101_pick_place/discussion/e4_render_benchmark/records/bench_gfx950.jsonl",
+   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "sha256": "ce7b47eabaf089a62d23c578c365ef78af6439906bd76140f57eee49697a2ab3",
+   "bytes": 16134,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/discussion.py: E4 (Sec. IX-C)"
+  },
+  {
+   "path": "so101_pick_place/discussion/e2_speed/rebench_c1_s62/gpu_ratio_c1_s62_5090.json",
+   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "sha256": "2416e58487b56b1de2258100f35a067903aabf3bf2700b73313a671073428776",
+   "bytes": 637,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "Sec. IX-C E2: speed of the released policy NRD c1_s62 (86,200 to 110,200 steps/s)"
+  },
+  {
+   "path": "so101_pick_place/discussion/e2_speed/rebench_c1_s62/bench_c1_s62_5090.json",
+   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "sha256": "8c52da5907b2cd9f5f7107b5520d081da54536ce9ff2964c0f405d7cad86057d",
+   "bytes": 2026,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "Sec. IX-C E2: speed of the released policy NRD c1_s62 (86,200 to 110,200 steps/s)"
+  }
+ ]
+}

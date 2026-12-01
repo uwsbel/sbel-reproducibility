@@ -1,0 +1,587 @@
+{
+ "repo": "uwsbel/NeDM",
+ "repo_type": "dataset",
+ "note": "Architecture study, ball / pool / push-T / G1 (Justin's release): Table 3, Fig. 2 (a)-(d), Sec. VI, Appendix A. contact_nrd/arch_ablation at 3d6517d8 (with the 3M and 1T checkpoints, read for their tensor shapes only); released 3T records at the revisions of the NeDM release manifests (contact_nrd: G1 case cba82611; so101_push_rl: 5ea250d5); contact_nrd/arch_rescore is staged (revision 'pending' until uploaded).",
+ "files": [
+  {
+   "path": "contact_nrd/arch_ablation/bouncing_ball/horizon_errors.json",
+   "revision": "3d6517d81d96cd3945de9c34eac42c5681a462c1",
+   "sha256": "0349e4e2f4df4fb3c3519b2780b1d37f8bcb77a259d64630d96a63bd1c84ddee",
+   "bytes": 120065,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/arch_justin.py; figures/arch_justin/plot_fig2_ad.py"
+  },
+  {
+   "path": "contact_nrd/arch_ablation/pool/horizon_errors.json",
+   "revision": "3d6517d81d96cd3945de9c34eac42c5681a462c1",
+   "sha256": "d1108769b5f0d89d655172eb9aaa0bf9e5262b59f83104a6cb42eaf0ed978f80",
+   "bytes": 144738,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/arch_justin.py; figures/arch_justin/plot_fig2_ad.py"
+  },
+  {
+   "path": "contact_nrd/arch_ablation/so101_push_t/horizon_errors.json",
+   "revision": "3d6517d81d96cd3945de9c34eac42c5681a462c1",
+   "sha256": "038a85704afbcf6b03e9a447ed80807ecd835db6f7520fafde2914af6f8dc5c6",
+   "bytes": 340472,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/arch_justin.py; figures/arch_justin/plot_fig2_ad.py"
+  },
+  {
+   "path": "contact_nrd/arch_ablation/g1_locomotion/horizon_errors.json",
+   "revision": "3d6517d81d96cd3945de9c34eac42c5681a462c1",
+   "sha256": "85f49e0ac224dd23469789455ffab19fc3d1b7da36f505148f08310ce5bdf589",
+   "bytes": 1296948,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/arch_justin.py"
+  },
+  {
+   "path": "contact_nrd/arch_ablation/g1_locomotion/test_scores_g1_locomotion_3m_s61.json",
+   "revision": "3d6517d81d96cd3945de9c34eac42c5681a462c1",
+   "sha256": "3b69452ae4f2665df671e171677bf346f556b383db2bf51a87d8eecb6d205cb8",
+   "bytes": 1371,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/arch_justin.py"
+  },
+  {
+   "path": "contact_nrd/arch_ablation/g1_locomotion/test_scores_g1_locomotion_1t_s61.json",
+   "revision": "3d6517d81d96cd3945de9c34eac42c5681a462c1",
+   "sha256": "afc8931ec0379ba2f1024ea89ed83544953e7ae59e030e6941946f7c418a01ed",
+   "bytes": 1005,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/arch_justin.py"
+  },
+  {
+   "path": "contact_nrd/arch_ablation/g1_locomotion/test_scores_g1_locomotion_1m_s61.json",
+   "revision": "3d6517d81d96cd3945de9c34eac42c5681a462c1",
+   "sha256": "c6929513c40ea82bcaf22fbbb1566661add435774dabf88a8e560b39cc4f5670",
+   "bytes": 1005,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/arch_justin.py"
+  },
+  {
+   "path": "contact_nrd/arch_ablation/g1_locomotion/other_results/test_scores_g1_locomotion_3t_s61.json",
+   "revision": "3d6517d81d96cd3945de9c34eac42c5681a462c1",
+   "sha256": "8c015472706b3bb7b037b1c7da463db69c9f6830b3eaa67dfd44ca9d15bf8669",
+   "bytes": 33082993,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/arch_justin.py"
+  },
+  {
+   "path": "contact_nrd/arch_ablation/bouncing_ball/runs/bouncing_ball_3m_s61/cfg.yaml",
+   "revision": "3d6517d81d96cd3945de9c34eac42c5681a462c1",
+   "sha256": "5386b9e036cfc18d38e66e190559392b74d61a977830d5af68b49027483a3932",
+   "bytes": 2941,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/arch_justin.py"
+  },
+  {
+   "path": "contact_nrd/arch_ablation/bouncing_ball/runs/bouncing_ball_3m_s61/manifest.json",
+   "revision": "3d6517d81d96cd3945de9c34eac42c5681a462c1",
+   "sha256": "f63cf368b74e3e5645c4fa9673ab5a90e179dafd2affbef300502ad3499ffa91",
+   "bytes": 1313,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/arch_justin.py"
+  },
+  {
+   "path": "contact_nrd/arch_ablation/bouncing_ball/runs/bouncing_ball_3m_s61/metrics.jsonl",
+   "revision": "3d6517d81d96cd3945de9c34eac42c5681a462c1",
+   "sha256": "6f67786d7467497fbaa02ca7a4c052fafe0db56c9daa4f9df352cd106a4f6cbf",
+   "bytes": 12868,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/arch_justin.py"
+  },
+  {
+   "path": "contact_nrd/arch_ablation/bouncing_ball/runs/bouncing_ball_1t_s61/cfg.yaml",
+   "revision": "3d6517d81d96cd3945de9c34eac42c5681a462c1",
+   "sha256": "d2bef129874c9158f4bef65b4d9ffd1faf6825f8711adeb7a3870a8b5ea80837",
+   "bytes": 1935,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/arch_justin.py"
+  },
+  {
+   "path": "contact_nrd/arch_ablation/bouncing_ball/runs/bouncing_ball_1t_s61/manifest.json",
+   "revision": "3d6517d81d96cd3945de9c34eac42c5681a462c1",
+   "sha256": "4b6e3c48a9a9f36e87c161c0f9935d427bb3aa72d3b3cfd647466e0d8ce05a20",
+   "bytes": 1044,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/arch_justin.py"
+  },
+  {
+   "path": "contact_nrd/arch_ablation/bouncing_ball/runs/bouncing_ball_1t_s61/metrics.jsonl",
+   "revision": "3d6517d81d96cd3945de9c34eac42c5681a462c1",
+   "sha256": "12d61d855aa7192e21414a89d30437e89750ec5e9ce771a300a3cffa6f35c2b5",
+   "bytes": 13034,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/arch_justin.py"
+  },
+  {
+   "path": "contact_nrd/arch_ablation/bouncing_ball/runs/bouncing_ball_1m_s61/cfg.yaml",
+   "revision": "3d6517d81d96cd3945de9c34eac42c5681a462c1",
+   "sha256": "045be3e5f8e6174095bbef5bc789ec9924d3dced338a12f75a58369780629c82",
+   "bytes": 1935,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/arch_justin.py"
+  },
+  {
+   "path": "contact_nrd/arch_ablation/bouncing_ball/runs/bouncing_ball_1m_s61/manifest.json",
+   "revision": "3d6517d81d96cd3945de9c34eac42c5681a462c1",
+   "sha256": "d45fbde7cf2415e8eb3d90731c0a92819af72a679ab7cb787eca8650726621d2",
+   "bytes": 1039,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/arch_justin.py"
+  },
+  {
+   "path": "contact_nrd/arch_ablation/bouncing_ball/runs/bouncing_ball_1m_s61/metrics.jsonl",
+   "revision": "3d6517d81d96cd3945de9c34eac42c5681a462c1",
+   "sha256": "7b1d8bf16ee58f01e5642a6af0b2cd9239193ca556275fc4521f3a045ae80218",
+   "bytes": 13154,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/arch_justin.py"
+  },
+  {
+   "path": "contact_nrd/arch_ablation/pool/runs/pool_3m_s61/cfg.yaml",
+   "revision": "3d6517d81d96cd3945de9c34eac42c5681a462c1",
+   "sha256": "a0af8c6f02e573881a5c02703c925623002d2b54b09700d835d3557d5e2d6f27",
+   "bytes": 2941,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/arch_justin.py"
+  },
+  {
+   "path": "contact_nrd/arch_ablation/pool/runs/pool_3m_s61/manifest.json",
+   "revision": "3d6517d81d96cd3945de9c34eac42c5681a462c1",
+   "sha256": "3df3f3b271ca1ab31d8c3234e337c5c4c671dbdb68eca9bf6bfa0be57e8f7f97",
+   "bytes": 1295,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/arch_justin.py"
+  },
+  {
+   "path": "contact_nrd/arch_ablation/pool/runs/pool_3m_s61/metrics.jsonl",
+   "revision": "3d6517d81d96cd3945de9c34eac42c5681a462c1",
+   "sha256": "f1a410d30010494fd7efa2ae4e7232e4c07bc3d6e6cd9c9fab8b6c98a054571f",
+   "bytes": 14765,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/arch_justin.py"
+  },
+  {
+   "path": "contact_nrd/arch_ablation/pool/runs/pool_1t_s61/cfg.yaml",
+   "revision": "3d6517d81d96cd3945de9c34eac42c5681a462c1",
+   "sha256": "e0b0c800cf9c92453f6a29e5fafc48dd4eba2d08abde6254d83a969631c6ef0b",
+   "bytes": 1935,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/arch_justin.py"
+  },
+  {
+   "path": "contact_nrd/arch_ablation/pool/runs/pool_1t_s61/manifest.json",
+   "revision": "3d6517d81d96cd3945de9c34eac42c5681a462c1",
+   "sha256": "b6783899b727afd04067465f5836f8ba60ac9ae069da401d8b8a1dd39e9b8a69",
+   "bytes": 1027,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/arch_justin.py"
+  },
+  {
+   "path": "contact_nrd/arch_ablation/pool/runs/pool_1t_s61/metrics.jsonl",
+   "revision": "3d6517d81d96cd3945de9c34eac42c5681a462c1",
+   "sha256": "132271653d3dd5494166d4870bd5a2e16c6c35c78aaaa7788d11314f4cb750d7",
+   "bytes": 14556,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/arch_justin.py"
+  },
+  {
+   "path": "contact_nrd/arch_ablation/pool/runs/pool_1m_s61/cfg.yaml",
+   "revision": "3d6517d81d96cd3945de9c34eac42c5681a462c1",
+   "sha256": "eafb28e2b7a5db715d3f23361148df02bfe5acdcd4d554107b42bc93c9ad40dd",
+   "bytes": 1935,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/arch_justin.py"
+  },
+  {
+   "path": "contact_nrd/arch_ablation/pool/runs/pool_1m_s61/manifest.json",
+   "revision": "3d6517d81d96cd3945de9c34eac42c5681a462c1",
+   "sha256": "35ef3d1c291db826e73f3dd125198e3a65194e26e534704ee89b63ee7c4de43f",
+   "bytes": 1022,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/arch_justin.py"
+  },
+  {
+   "path": "contact_nrd/arch_ablation/pool/runs/pool_1m_s61/metrics.jsonl",
+   "revision": "3d6517d81d96cd3945de9c34eac42c5681a462c1",
+   "sha256": "f38f0ba46886e4f5158412233596996a90309c870e3aa9ba00ad5ef580de1da1",
+   "bytes": 14884,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/arch_justin.py"
+  },
+  {
+   "path": "contact_nrd/arch_ablation/so101_push_t/runs/so101_push_t_3m_s61/cfg.yaml",
+   "revision": "3d6517d81d96cd3945de9c34eac42c5681a462c1",
+   "sha256": "c09f6d1e547b4007cc7acdf4364fd4c07ce94feeddaf0258c4915642e0387f2a",
+   "bytes": 2902,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/arch_justin.py"
+  },
+  {
+   "path": "contact_nrd/arch_ablation/so101_push_t/runs/so101_push_t_3m_s61/manifest.json",
+   "revision": "3d6517d81d96cd3945de9c34eac42c5681a462c1",
+   "sha256": "2d00d5c8eb42be9c9fc036ea8f4fbdd616bb8380e80bc5b8c9935518f0488c05",
+   "bytes": 1230,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/arch_justin.py"
+  },
+  {
+   "path": "contact_nrd/arch_ablation/so101_push_t/runs/so101_push_t_3m_s61/metrics.jsonl",
+   "revision": "3d6517d81d96cd3945de9c34eac42c5681a462c1",
+   "sha256": "a1d643215a4461cb72e7dad12fa802650046cc53e4bc4de6df523316f72ded72",
+   "bytes": 15075,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/arch_justin.py"
+  },
+  {
+   "path": "contact_nrd/arch_ablation/so101_push_t/runs/so101_push_t_1t_s61/cfg.yaml",
+   "revision": "3d6517d81d96cd3945de9c34eac42c5681a462c1",
+   "sha256": "27ea1938b13d59e7e298ebbadcc740550e3fe5b91d1e06699bdc8ce193e93b85",
+   "bytes": 1928,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/arch_justin.py"
+  },
+  {
+   "path": "contact_nrd/arch_ablation/so101_push_t/runs/so101_push_t_1t_s61/manifest.json",
+   "revision": "3d6517d81d96cd3945de9c34eac42c5681a462c1",
+   "sha256": "725ebfe0d38dccd53da3fcbf62dfb68b2f98fffdc2ae3efeff446baca144b3da",
+   "bytes": 990,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/arch_justin.py"
+  },
+  {
+   "path": "contact_nrd/arch_ablation/so101_push_t/runs/so101_push_t_1t_s61/metrics.jsonl",
+   "revision": "3d6517d81d96cd3945de9c34eac42c5681a462c1",
+   "sha256": "68a00cdfc7e8a7f26326cefdf541c898a6de73a5e5f1edacb7ce7ac157fb4b1d",
+   "bytes": 15662,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/arch_justin.py"
+  },
+  {
+   "path": "contact_nrd/arch_ablation/so101_push_t/runs/so101_push_t_1m_s61/cfg.yaml",
+   "revision": "3d6517d81d96cd3945de9c34eac42c5681a462c1",
+   "sha256": "3addb3522448cb5771a5f607355cc2c3bdcebf8f8d362f31529afedcd4abdce7",
+   "bytes": 1928,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/arch_justin.py"
+  },
+  {
+   "path": "contact_nrd/arch_ablation/so101_push_t/runs/so101_push_t_1m_s61/manifest.json",
+   "revision": "3d6517d81d96cd3945de9c34eac42c5681a462c1",
+   "sha256": "dbe43934780d0f81752c643a547f65ae95f983f1785d4fed89e70840b031d48c",
+   "bytes": 985,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/arch_justin.py"
+  },
+  {
+   "path": "contact_nrd/arch_ablation/so101_push_t/runs/so101_push_t_1m_s61/metrics.jsonl",
+   "revision": "3d6517d81d96cd3945de9c34eac42c5681a462c1",
+   "sha256": "347efe3cf4715bd2982bfe730c0ee8bf7d9889baa91f1e37c9eea1ccf436f88a",
+   "bytes": 16133,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/arch_justin.py"
+  },
+  {
+   "path": "contact_nrd/arch_ablation/g1_locomotion/runs/g1_locomotion_3m_s61/cfg.yaml",
+   "revision": "3d6517d81d96cd3945de9c34eac42c5681a462c1",
+   "sha256": "c0889cc8001b518f0fbc29446a979f1a2dbfbaccc22b8708ebdf25ad10585444",
+   "bytes": 2944,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/arch_justin.py"
+  },
+  {
+   "path": "contact_nrd/arch_ablation/g1_locomotion/runs/g1_locomotion_3m_s61/manifest.json",
+   "revision": "3d6517d81d96cd3945de9c34eac42c5681a462c1",
+   "sha256": "3b74ec0a1da5f3084fbd1e501211d414adc67c129728ecbf7c237980aee90327",
+   "bytes": 1344,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/arch_justin.py"
+  },
+  {
+   "path": "contact_nrd/arch_ablation/g1_locomotion/runs/g1_locomotion_3m_s61/metrics.jsonl",
+   "revision": "3d6517d81d96cd3945de9c34eac42c5681a462c1",
+   "sha256": "bbd812af2ad54f14694bc0bf9a0240d0985edc372a28ec3dba5f6fd9c953ad00",
+   "bytes": 22094,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/arch_justin.py"
+  },
+  {
+   "path": "contact_nrd/arch_ablation/g1_locomotion/runs/g1_locomotion_1t_s61/cfg.yaml",
+   "revision": "3d6517d81d96cd3945de9c34eac42c5681a462c1",
+   "sha256": "625915ba3b91d3c8c71ba5694bf492bd7e7ffc268816b31c66b5e8a3efe5917b",
+   "bytes": 1929,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/arch_justin.py"
+  },
+  {
+   "path": "contact_nrd/arch_ablation/g1_locomotion/runs/g1_locomotion_1t_s61/manifest.json",
+   "revision": "3d6517d81d96cd3945de9c34eac42c5681a462c1",
+   "sha256": "114f94abc5f04212dd9e40ca1e9d49d75cab2a23eff28cf6357d6f1d7d924686",
+   "bytes": 1073,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/arch_justin.py"
+  },
+  {
+   "path": "contact_nrd/arch_ablation/g1_locomotion/runs/g1_locomotion_1t_s61/metrics.jsonl",
+   "revision": "3d6517d81d96cd3945de9c34eac42c5681a462c1",
+   "sha256": "1e6b8dd8aac5181cc589a0c8abaeecc2fc6cd0fd7abce8af692b5bfee066aad3",
+   "bytes": 22275,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/arch_justin.py"
+  },
+  {
+   "path": "contact_nrd/arch_ablation/g1_locomotion/runs/g1_locomotion_1m_s61/cfg.yaml",
+   "revision": "3d6517d81d96cd3945de9c34eac42c5681a462c1",
+   "sha256": "a6d6f7fbfce7de6f71650234775873beb13b680a1b855aacc4632e7db8503c14",
+   "bytes": 1929,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/arch_justin.py"
+  },
+  {
+   "path": "contact_nrd/arch_ablation/g1_locomotion/runs/g1_locomotion_1m_s61/manifest.json",
+   "revision": "3d6517d81d96cd3945de9c34eac42c5681a462c1",
+   "sha256": "c08f0fba1ed323ea696ad091b5985bbaf45fbc29e0347652bcadd9b0d719d45b",
+   "bytes": 1068,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/arch_justin.py"
+  },
+  {
+   "path": "contact_nrd/arch_ablation/g1_locomotion/runs/g1_locomotion_1m_s61/metrics.jsonl",
+   "revision": "3d6517d81d96cd3945de9c34eac42c5681a462c1",
+   "sha256": "c9233f393c8c78b0d4f1f7d532e845c1a969206f419035d9cd35651deb2faf90",
+   "bytes": 23722,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/arch_justin.py"
+  },
+  {
+   "path": "contact_nrd/arch_ablation/bouncing_ball/checkpoints/bouncing_ball_3m_s61.pt",
+   "revision": "3d6517d81d96cd3945de9c34eac42c5681a462c1",
+   "sha256": "1fafb3d709271dfdea3644145e105be5fcb7d4fba83c0e86bf7693a25a0e52e7",
+   "bytes": 9640227,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/arch_justin.py"
+  },
+  {
+   "path": "contact_nrd/arch_ablation/bouncing_ball/checkpoints/bouncing_ball_1t_s61.pt",
+   "revision": "3d6517d81d96cd3945de9c34eac42c5681a462c1",
+   "sha256": "c51cd382aebbcc98b5010af9b90eb8a596337a55ddb4914a1993f3ac00655630",
+   "bytes": 9617379,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/arch_justin.py"
+  },
+  {
+   "path": "contact_nrd/arch_ablation/pool/checkpoints/pool_3m_s61.pt",
+   "revision": "3d6517d81d96cd3945de9c34eac42c5681a462c1",
+   "sha256": "2b6a9e957bea657ce9536f4d83555af2c4ec25ca6d56a74af0111ca14b075f04",
+   "bytes": 9697123,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/arch_justin.py"
+  },
+  {
+   "path": "contact_nrd/arch_ablation/pool/checkpoints/pool_1t_s61.pt",
+   "revision": "3d6517d81d96cd3945de9c34eac42c5681a462c1",
+   "sha256": "3e8eedb2dbcf861451830ab5e578684caa33a6ad0c51eb4a7a098948cd075638",
+   "bytes": 9639395,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/arch_justin.py"
+  },
+  {
+   "path": "contact_nrd/arch_ablation/so101_push_t/checkpoints/so101_push_t_3m_s61.pt",
+   "revision": "3d6517d81d96cd3945de9c34eac42c5681a462c1",
+   "sha256": "164e9198aa058e34ccbe324cce455bae4ac7b1f96bfce852e3bcd0a57662175c",
+   "bytes": 9739903,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/arch_justin.py"
+  },
+  {
+   "path": "contact_nrd/arch_ablation/so101_push_t/checkpoints/so101_push_t_1t_s61.pt",
+   "revision": "3d6517d81d96cd3945de9c34eac42c5681a462c1",
+   "sha256": "cb429af8f8f94ef7733161790876ba9449d220b686ed50e26e8ead45a58df10e",
+   "bytes": 9707043,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/arch_justin.py"
+  },
+  {
+   "path": "contact_nrd/arch_ablation/g1_locomotion/checkpoints/g1_locomotion_3m_s61.pt",
+   "revision": "3d6517d81d96cd3945de9c34eac42c5681a462c1",
+   "sha256": "fe9979ef734a7b7e0555e90c44cd419f3090be4350dcda5f4e7454ccdfd9dccc",
+   "bytes": 10431075,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/arch_justin.py"
+  },
+  {
+   "path": "contact_nrd/arch_ablation/g1_locomotion/checkpoints/g1_locomotion_1t_s61.pt",
+   "revision": "3d6517d81d96cd3945de9c34eac42c5681a462c1",
+   "sha256": "df5bd3f5ad32c9892abcfd50026f7cbc69f10be4a6e3c2ede3a4790f75eabb42",
+   "bytes": 10157859,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/arch_justin.py"
+  },
+  {
+   "path": "contact_nrd/g1_locomotion/models/seed61_training/complete.json",
+   "revision": "cba82611210e401dc0155cb78fcf456a385ecef4",
+   "sha256": "cf8b16683858f3ab5d98588c9a4e30d2543dcff563194ddd862a5d3058c57148",
+   "bytes": 894,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/arch_justin.py"
+  },
+  {
+   "path": "contact_nrd/g1_locomotion/models/seed61_training/run_config.json",
+   "revision": "cba82611210e401dc0155cb78fcf456a385ecef4",
+   "sha256": "c625827db41b8d637503b05418e4ab4dc50973cac7647963574c89baf8a036eb",
+   "bytes": 2869,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/arch_justin.py"
+  },
+  {
+   "path": "so101_push_rl/nrd/rot_sc8_s61/best.pt",
+   "revision": "5ea250d5b0c1bc5091778df17af3483ff010e508",
+   "sha256": "425d836a19ed4113a2f18ce1536fa18103999119ada75dd832bd421611f784d7",
+   "bytes": 10248031,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/arch_justin.py"
+  },
+  {
+   "path": "so101_push_rl/nrd/rot_sc8_s61/run_config.json",
+   "revision": "5ea250d5b0c1bc5091778df17af3483ff010e508",
+   "sha256": "03a49741c8bbd3ef5495f36940008608285e5b758b8c3483366041fddc5e803c",
+   "bytes": 6207,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/arch_justin.py"
+  },
+  {
+   "path": "contact_nrd/arch_rescore/ballpool/out/pool_rollouts_local.npz",
+   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "sha256": "9f013ab9fbdcdf847c3a53e1c532c7b93fb7bca6b5588431520520cf4ac42fb0",
+   "bytes": 56205586,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/arch_justin.py"
+  },
+  {
+   "path": "contact_nrd/arch_rescore/pusht_g1/out/horizon_g1.npz",
+   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "sha256": "6f155c76e9ee12e320a4c1cdb5c528c4b5c8579eccd7a0e649e07bb3c02a5b30",
+   "bytes": 62737862,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "checks/arch_justin.py; figures/arch_justin/plot_fig2_ad.py"
+  }
+ ]
+}

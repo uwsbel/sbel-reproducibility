@@ -1,0 +1,266 @@
+{
+ "repo": "uwsbel/NeDM",
+ "repo_type": "dataset",
+ "files": [
+  {
+   "path": "contact_nrd/release_manifest.json",
+   "revision": "cba82611210e401dc0155cb78fcf456a385ecef4",
+   "sha256": "3dd1be55e864866dd124a81a5a6d3a0baa10c2e7eb5246953a269df90d00cfc7",
+   "bytes": 39295,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "Table tab:cases: episode counts, state sizes, test campaign seeds, MuJoCo version (provenance)"
+  },
+  {
+   "path": "contact_nrd/bouncing_ball/test/system.json",
+   "revision": "d68fa3c4d91539bc6a079f4b2f3ff5c27d825101",
+   "sha256": "d55562d0e1933478d74f57e608c4452dd9a56c9846da2fe6bcb9a514366e7135",
+   "bytes": 2239,
+   "groups": [
+    "t1",
+    "t2-dynamics"
+   ],
+   "used_by": "Table tab:cases (physics step, bodies, pairs, action) and Sec. IV-A; T2 test set"
+  },
+  {
+   "path": "contact_nrd/pool/test/system.json",
+   "revision": "d68fa3c4d91539bc6a079f4b2f3ff5c27d825101",
+   "sha256": "a3cabd555ae57edf52584d764e4e61b4dcfafcd65896d91eda9444ff7bb2cc35",
+   "bytes": 2682,
+   "groups": [
+    "t1",
+    "t2-dynamics"
+   ],
+   "used_by": "Table tab:cases (physics step, bodies, pairs, action) and Sec. IV-A; T2 test set"
+  },
+  {
+   "path": "contact_nrd/so101_push_t/test/system.json",
+   "revision": "d68fa3c4d91539bc6a079f4b2f3ff5c27d825101",
+   "sha256": "735beddb52777e4213f07bead56cc29616c387b68371a0f08bea0a8c52eeb874",
+   "bytes": 55732,
+   "groups": [
+    "t1",
+    "t2-dynamics"
+   ],
+   "used_by": "Table tab:cases (physics step, bodies, pairs, action) and Sec. IV-A; T2 test set"
+  },
+  {
+   "path": "contact_nrd/so101_push_t/test/unified_data.npz",
+   "revision": "d68fa3c4d91539bc6a079f4b2f3ff5c27d825101",
+   "sha256": "e076166007083294d14cc4ead6093cd7100c6d5c7935347c2371b7c4fd246f8d",
+   "bytes": 48675238,
+   "groups": [
+    "t1",
+    "t2-dynamics"
+   ],
+   "used_by": "Sec. V-B: episode types of the 181 still episodes and of the largest-error episode (array 'scenario'); T2 test set"
+  },
+  {
+   "path": "contact_nrd/bouncing_ball/test/unified_data.npz",
+   "revision": "d68fa3c4d91539bc6a079f4b2f3ff5c27d825101",
+   "sha256": "2b8824af07221eb851aef932a6782d13f7f62ed1e2a0d34fe050158eb3a34bc3",
+   "bytes": 149440852,
+   "groups": [
+    "t2-dynamics"
+   ],
+   "used_by": "T2 test set"
+  },
+  {
+   "path": "contact_nrd/pool/test/unified_data.npz",
+   "revision": "d68fa3c4d91539bc6a079f4b2f3ff5c27d825101",
+   "sha256": "23e176c897790b97e7bb44483c6585c1f5f065d56d9631912372a264a7aa4780",
+   "bytes": 972500452,
+   "groups": [
+    "t2-dynamics"
+   ],
+   "used_by": "T2 test set"
+  },
+  {
+   "path": "contact_nrd/bouncing_ball/models/seed61.pt",
+   "revision": "d68fa3c4d91539bc6a079f4b2f3ff5c27d825101",
+   "sha256": "b9faad51bdf192143d357b84db5abb2610bf74424f80f127e7064a87009cd71f",
+   "bytes": 9829315,
+   "groups": [
+    "t2-dynamics"
+   ],
+   "used_by": "T2: released NRD (bouncing_ball, seed61)"
+  },
+  {
+   "path": "contact_nrd/bouncing_ball/models/seed62.pt",
+   "revision": "d68fa3c4d91539bc6a079f4b2f3ff5c27d825101",
+   "sha256": "ef5bd0b387059410e27bf1973c8573f581d8e9a58fbbc584bb1b24fef926fcd8",
+   "bytes": 9829315,
+   "groups": [
+    "t2-dynamics"
+   ],
+   "used_by": "T2: released NRD (bouncing_ball, seed62)"
+  },
+  {
+   "path": "contact_nrd/pool/models/seed61.pt",
+   "revision": "d68fa3c4d91539bc6a079f4b2f3ff5c27d825101",
+   "sha256": "96bd2f3b56ebcb4be01d6e59175f535b32b9c65117c953e74cd86e3ec3ba2912",
+   "bytes": 10035651,
+   "groups": [
+    "t2-dynamics"
+   ],
+   "used_by": "T2: released NRD (pool, seed61)"
+  },
+  {
+   "path": "contact_nrd/pool/models/seed62.pt",
+   "revision": "d68fa3c4d91539bc6a079f4b2f3ff5c27d825101",
+   "sha256": "64498fe1b090cebe82fc11c2dd4951c61d66bd07034e264e2a7b640b22a633fb",
+   "bytes": 10035651,
+   "groups": [
+    "t2-dynamics"
+   ],
+   "used_by": "T2: released NRD (pool, seed62)"
+  },
+  {
+   "path": "contact_nrd/so101_push_t/models/seed61.pt",
+   "revision": "d68fa3c4d91539bc6a079f4b2f3ff5c27d825101",
+   "sha256": "161acaa4642086e7004ae2361888f23d416428f9d28e7152e6ae9f0fd5a69eac",
+   "bytes": 10075743,
+   "groups": [
+    "t2-dynamics"
+   ],
+   "used_by": "T2: released NRD (so101_push_t, seed61)"
+  },
+  {
+   "path": "contact_nrd/so101_push_t/models/seed62.pt",
+   "revision": "d68fa3c4d91539bc6a079f4b2f3ff5c27d825101",
+   "sha256": "da5764c1fea9b8be57769d83ddd3f565fae7a651eb21dbc34015a49a6f14b4c9",
+   "bytes": 10075743,
+   "groups": [
+    "t2-dynamics"
+   ],
+   "used_by": "T2: released NRD (so101_push_t, seed62)"
+  },
+  {
+   "path": "contact_nrd/bouncing_ball/results/test_seed61_seed62.json",
+   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "sha256": "ecf73736c05eca68ebfce5fa0c43b851ee548f8c638947f063196abb8d157c17",
+   "bytes": 1656408,
+   "groups": [
+    "t1",
+    "t2-dynamics"
+   ],
+   "used_by": "Table tab:dynamics and Sec. V text: per-episode test record of seed61/seed62; T2 reference"
+  },
+  {
+   "path": "contact_nrd/pool/results/test_seed61_seed62.json",
+   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "sha256": "651eb4381da9f337cae881e44678879483878f98953455b3cb8159b0df14c8b1",
+   "bytes": 5634577,
+   "groups": [
+    "t1",
+    "t2-dynamics"
+   ],
+   "used_by": "Table tab:dynamics and Sec. V text: per-episode test record of seed61/seed62; T2 reference"
+  },
+  {
+   "path": "contact_nrd/so101_push_t/results/test_seed61_seed62.json",
+   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "sha256": "3a4257c3f5433c14fa7e8dd10247f5e62801047a00673f3773447938626cea2e",
+   "bytes": 978705,
+   "groups": [
+    "t1",
+    "t2-dynamics"
+   ],
+   "used_by": "Table tab:dynamics and Sec. V text: per-episode test record of seed61/seed62; T2 reference"
+  },
+  {
+   "path": "contact_nrd/g1_locomotion/test/system.json",
+   "revision": "cba82611210e401dc0155cb78fcf456a385ecef4",
+   "sha256": "52fd1d63a79be9eaafc4d21bb29fe952b88a2bfba8bb706df76fd2ac6443e9f1",
+   "bytes": 19380,
+   "groups": [
+    "t1",
+    "t2-dynamics-g1"
+   ],
+   "used_by": "Table tab:cases G1 row (physics step, state, action, pairs) and Sec. IV-A; T2 G1 test set"
+  },
+  {
+   "path": "contact_nrd/g1_locomotion/results/sealed_test_seed61_seed62.json",
+   "revision": "cba82611210e401dc0155cb78fcf456a385ecef4",
+   "sha256": "52a011741206df9900e9eda7ae48217fca538750547942ae6d87e7c71c47b475",
+   "bytes": 13231706,
+   "groups": [
+    "t1",
+    "t2-dynamics-g1"
+   ],
+   "used_by": "Table tab:dynamics G1 rows and Sec. V-C text; T2 G1 reference"
+  },
+  {
+   "path": "contact_nrd/g1_locomotion/test/unified_data.npz",
+   "revision": "cba82611210e401dc0155cb78fcf456a385ecef4",
+   "sha256": "7aa8c962622fab2720c8b29475fe134a2196f37f9fe7b80a639e994caec77ece",
+   "bytes": 2040268220,
+   "groups": [
+    "t2-dynamics-g1"
+   ],
+   "used_by": "T2 G1 test set (2.04 GB)"
+  },
+  {
+   "path": "contact_nrd/g1_locomotion/models/seed61.pt",
+   "revision": "cba82611210e401dc0155cb78fcf456a385ecef4",
+   "sha256": "04ed134c2f22f416399de2797046dc133538327a0f4b44f068708400efad9ba0",
+   "bytes": 11051523,
+   "groups": [
+    "t2-dynamics-g1"
+   ],
+   "used_by": "T2: released G1 NRD (seed61)"
+  },
+  {
+   "path": "contact_nrd/g1_locomotion/models/seed62.pt",
+   "revision": "cba82611210e401dc0155cb78fcf456a385ecef4",
+   "sha256": "9706d61b38ad857623c27171bad64c54881a7d5a7d2008a63cac8b868b2e3d11",
+   "bytes": 11051523,
+   "groups": [
+    "t2-dynamics-g1"
+   ],
+   "used_by": "T2: released G1 NRD (seed62)"
+  },
+  {
+   "path": "so101_push_rl/release_manifest.json",
+   "revision": "5ea250d5b0c1bc5091778df17af3483ff010e508",
+   "sha256": "ec5abd0ad85665fe40b3afdf51147463e3a681743e4a877f9a554e41ef3262fd",
+   "bytes": 98723,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "Table tab:cases push-T policy NRD 144,112 / 7,828 and Sec. V-B (provenance.nrd_data)"
+  },
+  {
+   "path": "so101_push_rl/results/test_M6_C1f_D2f/summary.json",
+   "revision": "5ea250d5b0c1bc5091778df17af3483ff010e508",
+   "sha256": "1c3bd00b2a47ba8a84d36e89013503c977e7918158256529389da7cfed4eeda9",
+   "bytes": 5033,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "Table tab:cases push-T: 912 sealed goals"
+  },
+  {
+   "path": "so101_push_rl/nrd/rot_sc8_s61/best.pt",
+   "revision": "5ea250d5b0c1bc5091778df17af3483ff010e508",
+   "sha256": "425d836a19ed4113a2f18ce1536fa18103999119ada75dd832bd421611f784d7",
+   "bytes": 10248031,
+   "groups": [
+    "t2-dynamics"
+   ],
+   "used_by": "T2: push-T policy NRD on the scripted-push test set"
+  },
+  {
+   "path": "contact_nrd/arch_ablation/so101_push_t/other_results/test_scores_so101_push_t_3t_s61.json",
+   "revision": "3d6517d81d96cd3945de9c34eac42c5681a462c1",
+   "sha256": "062a736ccbab137cec1f05dc38eaf28be25e06261ef4f08d666534e9dd322887",
+   "bytes": 1957,
+   "groups": [
+    "t1",
+    "t2-dynamics"
+   ],
+   "used_by": "Sec. V-B policy NRD 0.44 / 2.35 mm (key released_3t_s61); T2 reference"
+  }
+ ]
+}
