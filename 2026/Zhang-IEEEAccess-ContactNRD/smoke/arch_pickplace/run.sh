@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# T2 smoke test, pick-and-place architecture study: the open-loop sealed test (3,050 scripted MuJoCo episodes,
+# T2 smoke test, pick-and-place architecture study: the open-loop test (3,050 scripted MuJoCo episodes,
 # 2,000 in the 7 scored families) of the one-Transformer NRD with a trained linear path (label 1tlt, the 1T of
 # Table tab:architecture), rerun on the GPU and compared with its record results/sealed_test_linmap_allsteps_stage2.json.
 #

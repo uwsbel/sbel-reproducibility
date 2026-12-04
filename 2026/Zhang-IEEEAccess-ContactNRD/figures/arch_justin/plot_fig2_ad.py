@@ -7,7 +7,7 @@ Reads only the files that `python fetch.py --group t1` puts in the data folder:
           contacts_s.<pair> (min, median, max over the episodes of the start of a contact)
   (d)     contact_nrd/arch_rescore/pusht_g1/out/horizon_g1.npz
           <key>/pos_m per episode; median over the full-length nominal and difficult (task) episodes
-The 3T curve is seed 61 (the 3T column of Table 3). Panels (e) and (f) (pick-and-place, Go2) are not drawn here.
+The 3T curve is seed 61 (the 3T column of Table 2). Panels (e) and (f) (pick-and-place, Go2) are not drawn here.
 
     python figures/arch_justin/plot_fig2_ad.py --data data --out fig2_ad.pdf
 

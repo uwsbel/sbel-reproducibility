@@ -4,8 +4,8 @@
     python compare.py RERUN.json so101_pick_place/results/nrd/sealed_test.json so101_pick_place/nrd_test/system.json
 
 PASS when the test data and both checkpoints are the released files (SHA-256 in the records), the episode and window
-counts are equal, and each value of the pick-and-place rows of Table tab:dynamics (cube position, median / p95,
-1 s windows and whole 4 s rollouts, selected families) is within 0.005 mm (half a unit of the printed 0.01 mm) of
+counts are equal, and each cube-position value of the selected families (median / p95, 1 s windows and whole 4 s
+rollouts; Sec. V-C prints all but the whole-rollout p95) is within 0.005 mm (half a unit of the printed 0.01 mm) of
 the released record. It also reports how many numbers of the two records are bit-identical (expected: all, on an
 RTX 5090 with torch 2.12 / CUDA 13; other GPUs can differ in the last bits, and a few contact-switching episodes by more).
 """
@@ -14,8 +14,8 @@ import math
 import sys
 
 TOL_MM = 0.005
-PAPER = [("windows", "1.0", "median", "1 s windows, median"), ("windows", "1.0", "p95", "1 s windows, p95"),
-         ("free", "target", "median", "whole 4 s, median"), ("free", "target", "p95", "whole 4 s, p95")]
+PAPER = [("windows", "1.0", "median", "1 s windows, median", True), ("windows", "1.0", "p95", "1 s windows, p95", True),
+         ("free", "target", "median", "whole 4 s, median", True), ("free", "target", "p95", "whole 4 s, p95", False)]
 
 
 def leaves(x, key=""):
@@ -57,13 +57,14 @@ def main(rerun_path, ref_path, system_path):
         ok &= same_ckpt and not bad_counts
         print(f"{m}: checkpoint sha256 {'equal' if same_ckpt else 'DIFFERENT'}; counts "
               + ", ".join(f"{k} {x}" + ("" if x == y else f" (record {y})") for k, x, y in counts))
-        for mode, h, stat, label in PAPER:
+        for mode, h, stat, label, printed in PAPER:
             x = 1000 * a["selected"][mode][h]["cube"]["pos_m"][stat]
             y = 1000 * b["selected"][mode][h]["cube"]["pos_m"][stat]
             good = abs(x - y) <= TOL_MM
             ok &= good
-            print(f"  tab:dynamics cube position, {label}: rerun {x:.6f} mm, record {y:.6f} mm, "
-                  f"|diff| {abs(x - y):.2e} mm {'ok' if good else 'FAIL'} (printed {y:.2f})")
+            print(f"  Sec. V-C cube position, {label}: rerun {x:.6f} mm, record {y:.6f} mm, "
+                  f"|diff| {abs(x - y):.2e} mm {'ok' if good else 'FAIL'} "
+                  + (f"(printed {y:.2f})" if printed else "(not printed)"))
         # per-episode 4 s cube error of the selected families
         ea = [e for e in a["per_episode"] if e["family"] in select]
         eb = [e for e in b["per_episode"] if e["family"] in select]

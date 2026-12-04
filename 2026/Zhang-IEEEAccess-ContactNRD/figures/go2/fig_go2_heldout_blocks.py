@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Redraw panel (b) of Fig. 4 (fig:go2) of the paper: held-out Chrono suite, stuck time of the base policy and of the
-released fine-tuned policy (V2n s81) in each of the nine realistic blocks (cell x repeat), of 136 s planned.
+released fine-tuned policy (3T, role abl3tctl_s81) in each of the nine realistic blocks (cell x repeat), of 136 s planned.
 
     python fetch.py --group t1
     python figures/go2/fig_go2_heldout_blocks.py --data DATA [--out DIR]
 
-Reads DATA/go2_sand_finetune/eval/eval_suite_v2/results/decision_q1.json, compares the 54 plotted values (stuck
+Reads DATA/go2_sand_finetune/arch_ablation/heldout_suite/decision_ablq3t.json, compares the 54 plotted values (stuck
 time, falls and power of both policies in nine blocks) with fig_go2_b_data.json (the values the paper figure
 plotted) and writes fig_go2_heldout_blocks.pdf/.png to DIR (default DATA/figures/go2). Needs matplotlib.
 Panels (a) (Blender render of the Chrono CRM showcase) and (c) (video frames) are images; see notes in the README.
@@ -27,7 +27,7 @@ def blocks(dec):
     out = []
     for cell, name in CELLS:
         for r in range(3):
-            b, f = dec["blocks"][f"r{r}|teacher|{cell}"], dec["blocks"][f"r{r}|V2n_s81|{cell}"]
+            b, f = dec["blocks"][f"r{r}|teacher|{cell}"], dec["blocks"][f"r{r}|abl3tctl_s81|{cell}"]
             out.append({"cell": name, "repeat": r + 1, "base_stuck_s": b["e1"], "finetuned_stuck_s": f["e1"],
                         "base_falls": b["fell"], "finetuned_falls": f["fell"], "base_power_w": b["power"],
                         "finetuned_power_w": f["power"]})
@@ -39,7 +39,7 @@ def main():
     ap.add_argument("--data", required=True, type=Path)
     ap.add_argument("--out", type=Path, default=None)
     a = ap.parse_args()
-    dec = json.loads((a.data / "go2_sand_finetune/eval/eval_suite_v2/results/decision_q1.json").read_text())
+    dec = json.loads((a.data / "go2_sand_finetune/arch_ablation/heldout_suite/decision_ablq3t.json").read_text())
     bl, planned = blocks(dec), dec["planned_e1_s"]
     paper = json.loads((HERE / "fig_go2_b_data.json").read_text())
     n = same = 0

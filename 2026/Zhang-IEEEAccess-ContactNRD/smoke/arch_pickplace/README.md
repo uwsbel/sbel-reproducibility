@@ -1,8 +1,8 @@
-# T2 smoke test: pick-and-place architecture study, sealed NRD test of the 1T
+# T2 smoke test: pick-and-place architecture study, open-loop NRD test of the 1T
 
-This test reruns the open-loop sealed test of one NRD of the architecture study on a GPU. The NRD is the
+This test reruns the open-loop test of one NRD of the architecture study on a GPU. The NRD is the
 one-Transformer model with a trained linear path (label `1tlt`). This model is the 1T of the pick-and-place row of
-Table tab:architecture. The test uses the released sealed test set `so101_pick_place/nrd_test`, which has 3,050
+Table 2. The test uses the released test set `so101_pick_place/nrd_test`, which has 3,050
 scripted MuJoCo episodes in 12 families. Seven of these families are scored, and they hold 2,000 episodes.
 
 `compare.py` compares the new record with the stored record
@@ -13,7 +13,7 @@ scripted MuJoCo episodes in 12 families. Seven of these families are scored, and
 - The SHA-256 values of the test data and of the checkpoint agree with the record.
 - The counts are equal. These are 3,050 episodes, 2,000 selected episodes, 19,887 one-second windows, 6,315 windows
   that start with the cube held, and 2,488,200 parameters.
-- The four values of the 1T column of Table tab:architecture must each be within half a unit of their printed digit
+- The four values of the 1T column of Table 2 must each be within half a unit of their printed digit
   of the record. They are the cube position over 1 s windows (median and p95, 0.31 / 6.35 mm), the held cube angle
   after 1 s (p95, 16.1°) and the held cube position after 1 s (p95, 8.8 mm). If one value is outside this limit,
   the test fails.
@@ -52,7 +52,7 @@ The outputs go to `smoke/work/arch_pickplace/out/`, or to the folder that `OUT` 
 | GPU memory | about 2.3 GB for the process (peak of `nvidia-smi`) |
 | Runtime | 14 s in total on the RTX 5090: the code fetch took about 1 s and the test about 13 s. This excludes the data download |
 | Download | 380 MB: the test set (345 MB, released), the checkpoint (11 MB), the record (20 MB) and the code archive (3.1 MB) |
-| Environment | Python 3.12, torch 2.12.0+cu130, numpy (conda env `nedm` of the study); `git` with network access to GitHub |
+| Environment | Python 3.12, torch 2.12.0+cu130, numpy (conda env `nedm` of the study); `tar` (the code comes from the released archive) |
 | Tolerance | Each value must be within half a unit of its printed digit (0.005 mm, 0.05°, 0.05 mm) |
 | Result here | PASS. All 105,985 numbers of the model record were bit-identical to the record (2026-12-01) |
 

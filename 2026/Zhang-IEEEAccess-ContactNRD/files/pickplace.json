@@ -1,7 +1,7 @@
 {
  "repo": "uwsbel/NeDM",
  "repo_type": "dataset",
- "note": "SO101 pick-and-place (Sec. VIII-A, Appendix B, tab:pickplace, tab:dynamics and tab:cases rows, fig:pickplace). Data at HF revision dcb873bc (the 503-file release); code overlay at 6039542e. sha256 = HF LFS sha256, or for non-LFS files the sha256 of a local copy whose git blob id equals the Hub blob id.",
+ "note": "SO101 pick-and-place (Table 6 tab:pickplace, Sec. VIII-A, Appendix B-A, Fig. 3 fig:pickplace, Table 1 tab:cases row, Sec. IV, Sec. V-C). Data at HF revision dcb873bc (the 503-file release); code overlay at 6039542e. sha256 = HF LFS sha256, or for non-LFS files the sha256 of a local copy whose git blob id equals the Hub blob id.",
  "files": [
   {
    "path": "so101_pick_place/results/robot/results.json",
@@ -12,7 +12,7 @@
     "t1",
     "fig-pickplace"
    ],
-   "used_by": "Table tab:pickplace, Sec. VIII-A text, Appendix B, Fig. fig:pickplace (c) (episodes, sessions, per_student)"
+   "used_by": "Table 6 (tab:pickplace), Sec. VIII-A text, Appendix B-A, Fig. 3 (c), abstract, Sec. I, Sec. X (episodes, sessions, per_student)"
   },
   {
    "path": "so101_pick_place/results/robot/stress_episodes.json",
@@ -32,7 +32,7 @@
    "groups": [
     "t1"
    ],
-   "used_by": "Appendix B: G1 3.5%, G3 +3 mm 94 places, threshold 144.9"
+   "used_by": "Appendix B-A: G1 3.5%, G3 +3 mm 94 places, threshold 144.9"
   },
   {
    "path": "so101_pick_place/results/sim_checks/LAB_PICK_RULE_v13.md",
@@ -42,7 +42,7 @@
    "groups": [
     "t1"
    ],
-   "used_by": "Appendix B: later rule, threshold 90, lower-table exemption"
+   "used_by": "Appendix B-A: later rule, threshold 90, lower-table exemption"
   },
   {
    "path": "so101_pick_place/results/sim_checks/LAB_PLAN_v13.md",
@@ -52,7 +52,7 @@
    "groups": [
     "t1"
    ],
-   "used_by": "Appendix B: optional fifth candidate"
+   "used_by": "Appendix B-A: optional fifth candidate"
   },
   {
    "path": "so101_pick_place/results/nrd/sealed_test.json",
@@ -63,7 +63,7 @@
     "t1",
     "t2-pickplace"
    ],
-   "used_by": "Table tab:dynamics pick-and-place rows and Sec. V text; reference of the T2 rerun"
+   "used_by": "Sec. V-C text (pick-and-place paragraph) and Sec. IV-B; reference of the T2 rerun"
   },
   {
    "path": "so101_pick_place/nrd_test/manifest.json",
@@ -73,7 +73,7 @@
    "groups": [
     "t1"
    ],
-   "used_by": "Table tab:cases: MuJoCo 3.15, 0.5 ms, test 3,050"
+   "used_by": "Table 1 (tab:cases): MuJoCo 3.15, 0.5 ms, test 3,050"
   },
   {
    "path": "so101_pick_place/nrd_test/system.json",
@@ -84,7 +84,7 @@
     "t1",
     "t2-pickplace"
    ],
-   "used_by": "Table tab:cases: state sizes, contact pairs, action size; test data description (T2)"
+   "used_by": "Table 1 (tab:cases): state sizes, contact pairs, action size; test data description (T2)"
   },
   {
    "path": "so101_pick_place/nrd_test/unified_data.npz",
@@ -94,7 +94,7 @@
    "groups": [
     "t2-pickplace"
    ],
-   "used_by": "sealed NRD test episodes (3,050)"
+   "used_by": "NRD test episodes (3,050)"
   },
   {
    "path": "so101_pick_place/nrd_data/production_plus/manifest.json",
@@ -104,7 +104,7 @@
    "groups": [
     "t1"
    ],
-   "used_by": "Table tab:cases: base data 37,500 episodes"
+   "used_by": "Table 1 (tab:cases): base data 37,500 episodes"
   },
   {
    "path": "so101_pick_place/nrd_data/production_plus/production_manifest.json",
@@ -114,7 +114,7 @@
    "groups": [
     "t1"
    ],
-   "used_by": "Table tab:cases / Sec. IV-A / Sec. VIII-A: 12 grasp families, 28,500 episodes"
+   "used_by": "Table 1 (tab:cases) / Sec. IV-A / Sec. VIII-A: 12 grasp families, 28,500 episodes"
   },
   {
    "path": "so101_pick_place/nrd_data/production_plus/extra_manifest.json",
@@ -124,7 +124,7 @@
    "groups": [
     "t1"
    ],
-   "used_by": "Table tab:cases: 9,000 extra scripted episodes"
+   "used_by": "Table 1 (tab:cases): 9,000 extra scripted episodes"
   },
   {
    "path": "so101_pick_place/nrd_data/noisy_v1/manifest.json",
@@ -134,7 +134,7 @@
    "groups": [
     "t1"
    ],
-   "used_by": "Table tab:cases / Sec. VIII-A: 10,000 noisy-command episodes"
+   "used_by": "Table 1 (tab:cases) / Sec. VIII-A: 10,000 noisy-command episodes"
   },
   {
    "path": "so101_pick_place/nrd_data/expert_v2/manifest.json",
@@ -144,7 +144,7 @@
    "groups": [
     "t1"
    ],
-   "used_by": "Table tab:cases / Sec. VIII-A: 26,763 expert episodes"
+   "used_by": "Table 1 (tab:cases) / Sec. VIII-A: 26,763 expert episodes"
   },
   {
    "path": "so101_pick_place/nrd_data/policy_v3/manifest.json",
@@ -154,7 +154,7 @@
    "groups": [
     "t1"
    ],
-   "used_by": "Table tab:cases / Sec. VIII-A: 19,231 policy episodes of 7 PPO policies"
+   "used_by": "Table 1 (tab:cases) / Sec. VIII-A: 19,231 policy episodes of 7 PPO policies"
   },
   {
    "path": "so101_pick_place/nrd/c0_s62/best.pt",
@@ -164,7 +164,7 @@
    "groups": [
     "t2-pickplace"
    ],
-   "used_by": "base NRD (model A of tab:dynamics)"
+   "used_by": "base NRD (Sec. V-C)"
   },
   {
    "path": "so101_pick_place/nrd/c1_s62/best.pt",
@@ -174,7 +174,7 @@
    "groups": [
     "t2-pickplace"
    ],
-   "used_by": "policy NRD (model B of tab:dynamics)"
+   "used_by": "policy NRD (Sec. V-C)"
   },
   {
    "path": "so101_pick_place/release_manifest.json",
@@ -194,7 +194,7 @@
    "groups": [
     "t1"
    ],
-   "used_by": "Fig. fig:pickplace caption: images logged at 112 px (args.thumb_res); Sec. VIII-A: 36/50 recounted from the session logs"
+   "used_by": "Fig. 3 caption: images logged at 112 px (args.thumb_res); Sec. VIII-A: 36/50 recounted from the session logs"
   },
   {
    "path": "so101_pick_place/robot/logs/eval_20261027_150916/session.json",
@@ -204,7 +204,7 @@
    "groups": [
     "t1"
    ],
-   "used_by": "Fig. fig:pickplace caption: images logged at 112 px (args.thumb_res); Sec. VIII-A: 36/50 recounted from the session logs"
+   "used_by": "Fig. 3 caption: images logged at 112 px (args.thumb_res); Sec. VIII-A: 36/50 recounted from the session logs"
   },
   {
    "path": "so101_pick_place/robot/logs/eval_20261027_151136/session.json",
@@ -214,7 +214,7 @@
    "groups": [
     "t1"
    ],
-   "used_by": "Fig. fig:pickplace caption: images logged at 112 px (args.thumb_res); Sec. VIII-A: 36/50 recounted from the session logs"
+   "used_by": "Fig. 3 caption: images logged at 112 px (args.thumb_res); Sec. VIII-A: 36/50 recounted from the session logs"
   },
   {
    "path": "so101_pick_place/robot/logs/eval_20261027_151953/session.json",
@@ -224,7 +224,7 @@
    "groups": [
     "t1"
    ],
-   "used_by": "Fig. fig:pickplace caption: images logged at 112 px (args.thumb_res); Sec. VIII-A: 36/50 recounted from the session logs"
+   "used_by": "Fig. 3 caption: images logged at 112 px (args.thumb_res); Sec. VIII-A: 36/50 recounted from the session logs"
   },
   {
    "path": "so101_pick_place/robot/logs/eval_20261027_153045/session.json",
@@ -234,7 +234,7 @@
    "groups": [
     "t1"
    ],
-   "used_by": "Fig. fig:pickplace caption: images logged at 112 px (args.thumb_res); Sec. VIII-A: 36/50 recounted from the session logs"
+   "used_by": "Fig. 3 caption: images logged at 112 px (args.thumb_res); Sec. VIII-A: 36/50 recounted from the session logs"
   },
   {
    "path": "so101_pick_place/robot/logs/eval_20261027_153943/session.json",
@@ -244,7 +244,7 @@
    "groups": [
     "t1"
    ],
-   "used_by": "Fig. fig:pickplace caption: images logged at 112 px (args.thumb_res); Sec. VIII-A: 36/50 recounted from the session logs"
+   "used_by": "Fig. 3 caption: images logged at 112 px (args.thumb_res); Sec. VIII-A: 36/50 recounted from the session logs"
   },
   {
    "path": "so101_pick_place/nrd/c0_s62/run_config.json",
@@ -274,7 +274,7 @@
    "groups": [
     "fig-pickplace"
    ],
-   "used_by": "Fig. fig:pickplace (a) frames"
+   "used_by": "Fig. 3 (a) frames"
   },
   {
    "path": "so101_pick_place/robot/logs/eval_20261027_145520/ep_05/episode_live.npz",
@@ -284,7 +284,7 @@
    "groups": [
     "fig-pickplace"
    ],
-   "used_by": "Fig. fig:pickplace (b) failed grasp frame"
+   "used_by": "Fig. 3 (b) failed grasp frame"
   },
   {
    "path": "so101_pick_place/robot/logs/eval_20261027_153045/ep_04/episode_live.npz",
@@ -294,7 +294,7 @@
    "groups": [
     "fig-pickplace"
    ],
-   "used_by": "Fig. fig:pickplace (b) short release frame"
+   "used_by": "Fig. 3 (b) short release frame"
   },
   {
    "path": "so101_pick_place/robot/logs/eval_20261027_153943/ep_04/episode_live.npz",
@@ -304,7 +304,7 @@
    "groups": [
     "fig-pickplace"
    ],
-   "used_by": "Fig. fig:pickplace (b) no release frame"
+   "used_by": "Fig. 3 (b) no release frame"
   },
   {
    "path": "so101_pick_place/code/source.tar.gz",

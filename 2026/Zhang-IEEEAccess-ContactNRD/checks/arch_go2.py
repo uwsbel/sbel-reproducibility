@@ -1,14 +1,13 @@
-"""Architecture study, Go2 on sand: Table tab:architecture (Go2 rows and note d), the Go2 simulation rows and note c
-of Table tab:architecture-policies, Fig. fig:architecture (f), and the Go2 values of Secs. VI-A, VI-E, VI-F.
+"""Architecture study, Go2 on sand: Table tab:architecture (Go2 rows and note d), the Chrono column of the Go2 block
+of Table tab:architecture-policies, Fig. fig:architecture (f), and the Go2 values of Secs. VI-A, VI-E, VI-F and App. A.
 
 Records (HF dataset uwsbel/NeDM):
-  go2_sand_finetune/arch_ablation/...                      the Go2 architecture study (rev 8eaa4e05; see its README.md)
+  go2_sand_finetune/arch_ablation/...                      the Go2 architecture study (rev 881735e8; see its README.md)
   go2_sand_finetune/nrd/gates/candidate_runs/FRESH-b/...   released gate record of the 3T seed-62 NRD (ee97b73e)
   go2_sand_finetune/nrd/fresh_b/export/...loader.pt        released 3T seed-62 NRD (ee97b73e), read without torch
-  go2_sand_finetune/policy/v2n_s81/deploy/.../policy.onnx  released V2n s81 policy (ee97b73e), only hashed (note c)
 
-3T = FRESH-a..d (training seeds 61-64), 3M / 1T / 1M = go2_<arch>_s61..s64. Policies: abl3tctl (3T row), abl3m, abl1t,
-abl1m, abl1tc / abl1mc (one network with a contact-label head), abl3t (note c: the set with the released policy).
+3T = FRESH-a..d (training seeds 61-64), 3M / 1T / 1M = go2_<arch>_s61..s64. Policies of Table tab:architecture-policies:
+abl3tctl (3T row; abl3tctl_s81 is the released policy), abl3m, abl1t, abl1m, three PPO runs (seeds 81-83) each.
 """
 import collections
 import hashlib
@@ -24,7 +23,6 @@ A = "go2_sand_finetune/arch_ablation"
 FRESHB_GATE = "go2_sand_finetune/nrd/gates/candidate_runs/FRESH-b/gate_results.json"
 FRESHB_LOADER = "go2_sand_finetune/nrd/fresh_b/export/nrd_v3_FRESH-b_loader.pt"
 FRESHB_COMPLETE = "go2_sand_finetune/nrd/fresh_b/complete.json"
-RELEASED_POLICY = "go2_sand_finetune/policy/v2n_s81/deploy/legged_rl_deploy_package/policy.onnx"   # released V2n s81
 
 ARCHS = ("3T", "3M", "1T", "1M")
 SEEDS = (61, 62, 63, 64)
@@ -32,10 +30,9 @@ NRD = {"3T": [f"FRESH-{x}" for x in "abcd"], **{a: [f"go2_{a.lower()}_s{s}" for 
 POLICY = {"3T": "abl3tctl", "3M": "abl3m", "1T": "abl1t", "1M": "abl1m"}       # Table tab:architecture-policies rows
 PPO_SEEDS = (81, 82, 83)
 REALISTIC = {("medium", "flat"), ("medium", "relief"), ("firm", "relief")}   # medium flat, medium/firm uneven
-EARLY = ("fell", "left_bed", "diverged")
 
-T5 = "Table 3 (tab:architecture), Go2"
-T6 = "Table 4 (tab:architecture-policies), Go2"
+T5 = "Table 2 (tab:architecture), Go2"
+T6 = "Table 3 (tab:architecture-policies), Go2, Chrono CRM"
 FIGF = "Fig. 2 (fig:architecture) (f)"
 
 
@@ -118,20 +115,17 @@ def run(data_dir):
     rows.append(eq("go2.fig_f.windows", f"{FIGF} caption: validation windows of lateral holds", "245",
                    lat["FRESH-b"]["windows"]))
     per_arch = collections.Counter(m["arch"] for m in h["models"].values())
-    rows.append(eq("go2.seeds", f"{T5} note d / Sec. VI-A: training seeds per variant", "4",
-                   min(per_arch[a.lower()] for a in ARCHS)))
+    for where in (f"{T5} note d and Sec. VI-E: mean of four training seeds", "Sec. VI-A: each Go2 variant has four "
+                  "training seeds", f"{FIGF} caption: mean of four training seeds"):
+        rows.append(eq("go2.seeds", where, "4", min(per_arch[a.lower()] for a in ARCHS)))
     med = {a: 1e3 * np.array([lat[n]["position_xy_m"]["median"] for n in NRD[a]]) for a in ARCHS}  # [seed, step] mm
-    printed = {i02: ("0.2 s", ["4.8", "4.7", "4.2", "4.1"], [("4.5", "5.2"), ("4.4", "5.2"), ("4.1", "4.5"), ("3.9", "4.4")]),
-               i2: ("2 s", ["89.9", "85.6", "134.8", "125.1"],
-                    [("85.1", "97.0"), ("75.2", "98.6"), ("119.0", "164.4"), ("114.0", "146.4")])}
+    printed = {i02: ("0.2 s", ["4.8", "4.7", "4.2", "4.1"]), i2: ("2 s", ["89.9", "85.6", "134.8", "125.1"])}
     mean = {}
-    for i, (t, cells, ranges) in printed.items():
-        for a, p, (lo, hi) in zip(ARCHS, cells, ranges):
+    for i, (t, cells) in printed.items():
+        for a, p in zip(ARCHS, cells):
             mean[(a, i)] = med[a][:, i].mean()
             rows.append(num(f"go2.pos_{t.replace(' ', '')}.{a}", f"{T5}, base position after {t}, median (mean of 4 seeds), {a}", p,
                             mean[(a, i)]))
-            rows.append(num(f"go2.range_{t.replace(' ', '')}.{a}.lo", f"{T5} note d, range after {t}, {a}, low", lo, med[a][:, i].min()))
-            rows.append(num(f"go2.range_{t.replace(' ', '')}.{a}.hi", f"{T5} note d, range after {t}, {a}, high", hi, med[a][:, i].max()))
     one = lambda i: [mean[("1T", i)], mean[("1M", i)]]
     three = lambda i: [mean[("3T", i)], mean[("3M", i)]]
     for i, t, (p1lo, p1hi), (p3lo, p3hi) in ((i02, "0.2 s", ("4.1", "4.2"), ("4.7", "4.8")),
@@ -142,17 +136,12 @@ def run(data_dir):
         rows.append(num(f"go2.text_{t.replace(' ', '')}.three.lo", f"{W}, three-network models, low", p3lo, min(three(i))))
         rows.append(num(f"go2.text_{t.replace(' ', '')}.three.hi", f"{W}, three-network models, high", p3hi, max(three(i))))
     flip = max(one(i02)) < min(three(i02)) and min(one(i2)) > max(three(i2))
-    rows.append(claim("go2.order_flip", "Secs. VI intro / VI-E: order of the Go2 variants depends on the horizon",
-                      flip, f"0.2 s one {max(one(i02)):.2f} < three {min(three(i02)):.2f} mm; "
-                            f"2 s one {min(one(i2)):.1f} > three {max(three(i2)):.1f} mm"))
-    rng = {a: (med[a][:, i02].min(), med[a][:, i02].max()) for a in ARCHS}
-    overlap = any(rng[o][1] >= rng[t][0] and rng[t][1] >= rng[o][0] for o in ("1T", "1M") for t in ("3T", "3M"))
-    rows.append(claim("go2.ranges_overlap", "Sec. VI-E text: 0.2 s seed ranges partly overlap", overlap,
-                      ", ".join(f"{a} {lo:.2f}-{hi:.2f}" for a, (lo, hi) in rng.items())))
+    for where in ("Sec. VI-E text", "Sec. I introduction", "Sec. X conclusion"):
+        rows.append(claim("go2.order_flip", f"{where}: order of the Go2 variants changes with the rollout horizon",
+                          flip, f"0.2 s one {max(one(i02)):.2f} < three {min(three(i02)):.2f} mm; "
+                                f"2 s one {min(one(i2)):.1f} > three {max(three(i2)):.1f} mm"))
     rows.append(num("go2.trunk_ratio", "Sec. VI-F text: 3M / 3T median error after 2 s", "0.95",
                     mean[("3M", i2)] / mean[("3T", i2)]))
-    div2 = max(lat[n]["diverged_windows_by_step"][i2] + lat[n]["nonfinite_windows_by_step"][i2] for n in lat)
-    rows.append(eq("go2.fig_f.diverged", f"{FIGF} caption: diverged rollouts at 2 s ('none'), any of 16 NRDs", "0", div2))
 
     # ---- NRD gate records: stalled 4 s windows, seed pick on the validation windows
     g = {n: load_json(d, f"{A}/gates/{n}/gate_results.json") for a in ARCHS for n in NRD[a]}
@@ -173,8 +162,8 @@ def run(data_dir):
         gaps = {n: stalled(n, "g2_val")["abs_gap"] for n in NRD[a]}
         pick = min(gaps, key=gaps.get)
         used = {c["nrd_sha256"] for c in cands if c["name"].rsplit("_s", 1)[0] == POLICY[a]}
-        rows.append(claim(f"go2.nrd_pick.{a}", f"Sec. VI-E text: {a} policies use the seed with the smallest "
-                                               "validation stalled-share gap", used == {g[pick]["checkpoint_sha256"]},
+        rows.append(claim(f"go2.nrd_pick.{a}", f"Sec. VI-E text: {a} PPO runs in the one NRD of the four with the "
+                                               "smallest validation stalled-share gap", used == {g[pick]["checkpoint_sha256"]},
                           f"{pick}, gap {gaps[pick]:.3f}; others " + ", ".join(f"{v:.3f}" for n, v in gaps.items() if n != pick)))
 
     # ---- foot-contact flag agreement of the policy NRDs (seed 62), lateral-hold validation windows, 1 s
@@ -199,10 +188,6 @@ def run(data_dir):
     def episodes(role, realistic):
         return [v for (s, b, r, p, c), v in cells.items() if r == role and (not realistic or (s, b) in REALISTIC)]
 
-    def early(roles, realistic):
-        c = collections.Counter(v["reason"] for r in roles for v in episodes(r, realistic))
-        return c["fell"] + c["left_bed"] + c["diverged"], c["fell"], c["left_bed"]
-
     def ratio(role):
         """Stuck-time ratio = realistic E1 sum of the policy / that of the same-job base policy (stuck_fp_s)."""
         num_, den = 0.0, 0.0
@@ -215,15 +200,12 @@ def run(data_dir):
         return num_ / den
 
     roles = lambda arm: [f"{arm}_s{s}" for s in PPO_SEEDS]
-    n_real, n_all = len(episodes("teacher", True)), len(episodes("teacher", False))
-    rows.append(eq("go2.suite.n_all", "Sec. VI-E text: selection-suite episodes per policy", "72", n_all))
-    rows.append(eq("go2.suite.n_real", "Sec. VI-E text: realistic episodes per policy", "48", n_real))
-    rows.append(eq("go2.suite.commands", "Sec. VI-E text: commands per cell", "8",
+    n_real = len(episodes("teacher", True))
+    rows.append(eq("go2.suite.n_real", "Sec. VI-E text: 48 episodes per policy on the three realistic cells", "48", n_real))
+    rows.append(eq("go2.suite.commands", "Sec. VI-E text: eight commands per cell", "8",
                    len({k[4] for k in cells if (k[0], k[1]) in REALISTIC})))
-    rows.append(eq("go2.suite.repeats", "Sec. VI-E text: repeats of the realistic cells", "2",
+    rows.append(eq("go2.suite.repeats", "Sec. VI-E text: two repeats of the realistic cells", "2",
                    len({k[3] for k in cells if (k[0], k[1]) in REALISTIC})))
-    rows.append(eq("go2.suite.of144", f"{T6} column 'Early, of 144'", "144", 3 * n_real))
-    rows.append(eq("go2.suite.of216", f"{T6} column 'Early, of 216'", "216", 3 * n_all))
     r2 = {(k[0], k[1]) for k in cells if k[3] == "r2"}      # the plan that repeats only the realistic cells
     rows.append(claim("go2.suite.realistic_cells", "Sec. VI-E text: three realistic cells (medium flat, medium uneven, "
                       "firm uneven) = the cells of the repeat plan r2", r2 == REALISTIC,
@@ -233,10 +215,13 @@ def run(data_dir):
         if r != "teacher":
             arm_, s_ = r.rsplit("_s", 1)
             seeds.setdefault(arm_, set()).add(int(s_))
-    rows.append(eq("go2.suite.seeds", "Sec. VI-E text: PPO seeds 81-83 of every variant", "81--83",
-                   "81--83" if all(seeds.get(a) == set(PPO_SEEDS) and all(len(episodes(r, False)) == n_all for r in roles(a))
-                                   for a in POLICY.values()) else f"{ {a: sorted(seeds.get(a, ())) for a in POLICY.values()} }"))
-    # Table 4 caption: the rest of a hold counts as stuck after a fall, not after an exit from the bed (stuck_fp_s).
+    for where in ("Sec. VI-E text: three PPO fine-tuning runs of every variant",
+                  f"{T6} caption: mean [range] of three PPO runs"):
+        rows.append(eq("go2.suite.runs", where, "3",
+                       min(len(seeds.get(a, ())) for a in POLICY.values())
+                       if all(seeds.get(a) == set(PPO_SEEDS) and all(len(episodes(r, True)) == n_real for r in roles(a))
+                              for a in POLICY.values()) else f"{ {a: sorted(seeds.get(a, ())) for a in POLICY.values()} }"))
+    # Sec. VI-E: the rest of a hold counts as stuck after a fall, not after an exit from the bed (stuck_fp_s).
     # Tested on the blocks whose early ends are all falls or all exits; blocks with both are not tested.
     reasons = collections.defaultdict(collections.Counter)
     for k, v in agg["cells"].items():
@@ -252,76 +237,38 @@ def run(data_dir):
         elif rc["left_bed"] and not rc["fell"]:
             n_exit += 1
             n_bad += abs(extra) > 1e-6 or missing <= 0
-    rows.append(claim("go2.suite.stuck_rule", f"{T6} caption: rest of a hold counts as stuck after a fall, not after "
-                      "an exit from the bed", n_bad == 0 and n_fall > 0 and n_exit > 0,
+    rows.append(claim("go2.suite.stuck_rule", "Sec. VI-E text: here the rest of a hold counts as stuck after a fall but "
+                      "not after an exit from the sand bed", n_bad == 0 and n_fall > 0 and n_exit > 0,
                       f"{n_fall} fall-only and {n_exit} exit-only blocks, {n_bad} inconsistent"))
-    fmt = lambda t: f"{t[0]} ({t[1]}+{t[2]})"
-    table = {"3T": ("10 (10+0)", "28 (26+2)", ("0.25", "0.22", "0.28"), "0.885"),
-             "3M": ("13 (6+7)", "22 (11+11)", ("0.28", "0.27", "0.30"), "0.914"),
-             "1T": ("40 (31+9)", "75 (65+10)", ("0.40", "0.35", "0.48"), "0.926"),
-             "1M": ("24 (10+14)", "58 (35+23)", ("0.27", "0.24", "0.31"), "0.943")}
-    rig = load_json(d, f"{A}/selection_suite/rigid_results_ablsel1.json")["per_role"]
-    rigid = lambda arm: np.mean([rig[r]["loss_mean"] / rig["teacher"]["loss_mean"] for r in roles(arm)])
+    table = {"3T": ("0.25", "0.22", "0.28"), "3M": ("0.28", "0.27", "0.30"), "1T": ("0.40", "0.35", "0.48"),
+             "1M": ("0.27", "0.24", "0.31")}
     stuck = {}
-    for a, (pr, pa, (pm, plo, phi), prig) in table.items():
-        arm = POLICY[a]
-        sc = [ratio(r) for r in roles(arm)]
+    for a, (pm, plo, phi) in table.items():
+        sc = [ratio(r) for r in roles(POLICY[a])]
         stuck[a] = sc
-        rows.append(eq(f"go2.early_real.{a}", f"{T6}, {a}, early ends of 144 realistic (falls+exits)", pr,
-                       fmt(early(roles(arm), True))))
-        rows.append(eq(f"go2.early_all.{a}", f"{T6}, {a}, early ends of 216 (falls+exits)", pa, fmt(early(roles(arm), False))))
         rows.append(num(f"go2.stuck.{a}.mean", f"{T6}, {a}, stuck-time ratio, mean", pm, np.mean(sc)))
         rows.append(num(f"go2.stuck.{a}.lo", f"{T6}, {a}, stuck-time ratio, range low", plo, min(sc)))
         rows.append(num(f"go2.stuck.{a}.hi", f"{T6}, {a}, stuck-time ratio, range high", phi, max(sc)))
-        rows.append(num(f"go2.rigid.{a}", f"{T6}, {a}, rigid tracking-loss ratio (MuJoCo, mean of 3)", prig, rigid(arm)))
-    # note c: the set with the released policy, base policy
-    sc3 = [ratio(r) for r in roles("abl3t")]
-    rows.append(eq("go2.notec.early_real", f"{T6} note c: early ends of 144", "7 (6+1)", fmt(early(roles("abl3t"), True))))
-    rows.append(eq("go2.notec.early_all", f"{T6} note c: early ends of 216", "25 (21+4)", fmt(early(roles("abl3t"), False))))
-    rows.append(num("go2.notec.stuck.mean", f"{T6} note c: stuck-time ratio, mean", "0.24", np.mean(sc3)))
-    rows.append(num("go2.notec.stuck.lo", f"{T6} note c: stuck-time ratio, range low", "0.21", min(sc3)))
-    rows.append(num("go2.notec.stuck.hi", f"{T6} note c: stuck-time ratio, range high", "0.29", max(sc3)))
-    rows.append(num("go2.notec.rigid", f"{T6} note c: rigid tracking-loss ratio", "0.887", rigid("abl3t")))
-    rows.append(num("go2.notec.released", f"{T6} note c: stuck-time ratio of the released policy (V2n s81)", "0.21",
-                    ratio("abl3t_s81")))
-    cand = {c["name"]: c for c in cands}
-    rel_onnx, rel_nrd = sha256_file(path(d, RELEASED_POLICY)), sha256_file(path(d, FRESHB_LOADER))
-    rows.append(claim("go2.notec.set", f"{T6} note c: the set contains the released policy (abl3t_s81), in the same 3T "
-                      "NRD as the 3T row (released FRESH-b)",
-                      cand["abl3t_s81"]["expect_sha256"] == rel_onnx
-                      and all(cand[r]["nrd_sha256"] == rel_nrd for r in roles("abl3t") + roles(POLICY["3T"])),
-                      f"released ONNX {rel_onnx[:8]}, abl3t_s81 {cand['abl3t_s81']['expect_sha256'][:8]}; NRD {rel_nrd[:8]}"))
-    b = early(["teacher"], True)
-    rows.append(eq("go2.notec.base_real", f"{T6} note c: base policy early ends, realistic", "2", b[0]))
-    rows.append(eq("go2.notec.base_real_n", f"{T6} note c: base policy realistic episodes", "48", n_real))
-    rows.append(eq("go2.notec.base_all", f"{T6} note c: base policy early ends, all cells", "8", early(["teacher"], False)[0]))
-    rows.append(eq("go2.notec.base_all_n", f"{T6} note c: base policy episodes, all cells", "72", n_all))
+    rows.append(num("go2.stuck.base", f"{T6}, base, stuck-time ratio", "1", ratio("teacher")))
     # Sec. VI-E text values that repeat the table, and the worded comparisons
-    for a, p in (("1T", "0.40"), ("3T", "0.25"), ("3M", "0.28"), ("1M", "0.27")):
-        rows.append(num(f"go2.text.stuck.{a}", f"Sec. VI-E text: stuck-time ratio {a}", p, np.mean(stuck[a])))
+    for a, p in (("1T", "0.40"), ("3T", "0.25")):
+        rows.append(num(f"go2.text.stuck.{a}", f"Sec. VI-E text: stuck-time ratio {a} (mean 0.40 against 0.25)", p,
+                        np.mean(stuck[a])))
     rng3 = (min(stuck["3T"]), max(stuck["3T"]))
     disjoint = lambda a: max(stuck[a]) < rng3[0] or min(stuck[a]) > rng3[1]
-    rows.append(claim("go2.text.only_1t_differs", "Sec. VI-E text: only the 1T stuck-time ratio range is apart from the 3T's",
+    rows.append(claim("go2.text.only_1t_differs", "Sec. VI-E text: only the range of the 1T does not overlap that of the 3T",
                       disjoint("1T") and not disjoint("3M") and not disjoint("1M"),
                       ", ".join(f"{a} {min(v):.3f}-{max(v):.3f}" for a, v in stuck.items())))
-    for a, real, p in (("1T", True, "40"), ("1M", True, "24"), ("3T", True, "10"), ("3M", True, "13"),
-                       ("1T", False, "75"), ("1M", False, "58"), ("3T", False, "28"), ("3M", False, "22")):
-        rows.append(eq(f"go2.text.early.{a}.{'real' if real else 'all'}",
-                       f"Sec. VI-E text: {a} early ends of {'144 realistic' if real else '216 (all cells)'}", p,
-                       early(roles(POLICY[a]), real)[0]))
-    for a, p in (("1T", "falls"), ("1M", "exits")):
-        t, f, x = early(roles(POLICY[a]), True)
-        rows.append(eq(f"go2.text.mode.{a}", f"Sec. VI-E text: {a} early ends mostly through", p,
-                       "falls" if f > x else "exits" if x > f else "tie"))
-    for arm, p in (("abl1tc", "39"), ("abl1mc", "46")):
-        rows.append(eq(f"go2.text.contact_head.{arm}", f"Sec. VI-E text: early ends of 144, one network + contact head "
-                                                       f"({arm[3:5].upper()})", p, early(roles(arm), True)[0]))
-    for a, p in (("3T", "4"), ("3M", "1"), ("1T", "16"), ("1M", "10")):
-        rows.append(eq(f"go2.text.s81.{a}", f"Sec. VI-E robot paragraph: seed-81 {a} early ends of 48 realistic", p,
-                       early([f"{POLICY[a]}_s81"], True)[0]))
-    falls = sum(v["falls"] for r, v in rig.items() if r != "teacher")
-    rows.append(eq("go2.text.rigid_falls", "Sec. VI-E text: falls on rigid ground in MuJoCo, all 21 policies", "0", falls))
-
+    m = {a: np.mean(v) for a, v in stuck.items()}
+    rows.append(claim("go2.text.1m_close", "Sec. VI-E robot paragraph: in Chrono, the 1M had a stuck-time ratio close "
+                      "to those of the three-network policies (between the 3T and 3M means)",
+                      min(m["3T"], m["3M"]) <= m["1M"] <= max(m["3T"], m["3M"]),
+                      ", ".join(f"{a} {v:.3f}" for a, v in m.items())))
+    rig = load_json(d, f"{A}/selection_suite/rigid_results_ablsel1.json")["per_role"]
+    falls = sum(rig[r]["falls"] for a in ARCHS for r in roles(POLICY[a]))
+    rows.append(eq("go2.text.rigid_falls", "Sec. VI-E text: on rigid ground in MuJoCo, no policy fell (the 12 policies "
+                   "of Table 3)", "0", falls))
+    rel_nrd = sha256_file(path(d, FRESHB_LOADER))
     # ---- Sec. VI-A: parameter counts (3T from the released loader, read without torch; variants from their runs)
     n3t, upd = loader_parameters(path(d, FRESHB_LOADER))
     rows.append(claim("go2.params.3t_range", "Sec. VI-A text: 3T has 2.40-2.53 M parameters (Go2 3T inside)",
@@ -361,7 +308,7 @@ def run(data_dir):
     rows.append(claim("go2.last_checkpoint.3T", "Appendix A: Go2 3T (released FRESH-b) loader is the last update",
                       c["complete"] and upd == c["update"] and h["models"]["FRESH-b"]["checkpoint_sha256"] == rel_nrd,
                       f"loader update {upd}, run ended at {c['update']}"))
-    # 3T seeds 61, 63, 64: the gate record names the update stored in the evaluated loader (same SHA-256 as Table 3's)
+    # 3T seeds 61, 63, 64: the gate record names the update stored in the evaluated loader (same SHA-256 as Table 2's)
     ok, det = True, []
     for n in ("FRESH-a", "FRESH-c", "FRESH-d"):
         c = load_json(d, f"{A}/nrd/fresh_{n[-1]}/complete.json")

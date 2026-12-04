@@ -1,12 +1,14 @@
-"""Sec. IX (Discussion) and Table 9 (tab:compute).
+"""Sec. IX (Discussion) and Table 8 (tab:compute).
 
-Covers the numbers printed in sections/discussion.tex: every cell and the footnote of
-Table 9, the Computational Cost text (step and simulated-time ranges, E2 speed, E1 MuJoCo Warp comparison, E4 render
-benchmark), the Data Coverage text (E3, the study without policy episodes) and the G1 falls of the Limitations.
+Covers the numbers printed in sections/discussion.tex: every cell of Table 8 and the count of its footnote (the
+footnote's run times, 5.7 h and 59 to 67 min, have no released record), the Computational Cost text (rate range of
+the PPO runs, E2 speed, E1 MuJoCo Warp comparison, E4 render benchmark), the Data Coverage text (E3, the study
+without policy episodes) and the G1 falls of the Limitations.
 
 Records: released files of uwsbel/NeDM (Hugging Face) at their pinned revisions, the study READMEs on GitHub
 uwsbel/NeDM main (for times that have no released log), and the Discussion records under
-so101_pick_place/discussion/ (revision 8eaa4e05, tag nrd-access-2026).
+so101_pick_place/discussion/ and the Go2 PPO run go2_sand_finetune/arch_ablation/ppo/go2ppo_3t_ctl_s81/ (revision
+881735e8, tag nrd-access-2026).
 """
 import csv
 import io
@@ -20,7 +22,7 @@ from checks.common import eq, num, path
 PP = "so101_pick_place"
 D = "so101_pick_place/discussion"
 GH = "github/uwsbel/NeDM"
-T9 = "Table 9 (tab:compute)"
+T8 = "Table 8 (tab:compute)"
 WORDS = ("zero", "one", "two", "three", "four", "five", "six", "seven", "eight")
 CC = "Sec. IX-C text (Computational Cost)"
 DC = "Sec. IX-B text (Data Coverage)"
@@ -86,130 +88,140 @@ def run(data):
     rows = []
     add = rows.append
 
-    # ---------------- Table 9: README-only times (no released training log) ----------------
+    # ---------------- Table 8: README-only times (no released training log) ----------------
     cnrd = _text(data, f"{GH}/contact_nrd/README.md")
     (gpu_cnrd,) = _grep(cnrd, r"Training time, one (MI\d+X)")
     for cid, name, printed in (("ball", "Bouncing ball", "4.5"), ("pool", "Pool", "5.0"),
                                ("pusht", "SO101 push-T", "5.9")):
         (h,) = _grep(cnrd, rf"^\|\s*{re.escape(name)}\s*\|[^|]*\|\s*about ([\d.]+) h\s*\|")
-        add(num(f"t9_{cid}_nrd_h", f"{T9}, {name}, NRD training h (contact_nrd README; run logs not released)",
+        add(num(f"t8_{cid}_nrd_h", f"{T8}, {name}, NRD training h (contact_nrd README; run logs not released)",
                 printed, float(h)))
-        add(eq(f"t9_{cid}_nrd_gpu", f"{T9}, {name}, NRD training GPU (contact_nrd README)", "MI350X", gpu_cnrd))
+        add(eq(f"t8_{cid}_nrd_gpu", f"{T8}, {name}, NRD training GPU (contact_nrd README)", "MI350X", gpu_cnrd))
 
     # G1 NRD: released training logs of both seeds, same rule as the pick-and-place base NRD
     g1h = [_segments_s(_jsonl(data, f"contact_nrd/g1_locomotion/models/seed{s}_training/train_log.jsonl")) / 3600
            for s in (61, 62)]
-    add(num("t9_g1_nrd_h", f"{T9}, G1 walking, NRD training h (train_log.jsonl of seeds 61 and 62, mean; "
+    add(num("t8_g1_nrd_h", f"{T8}, G1 walking, NRD training h (train_log.jsonl of seeds 61 and 62, mean; "
                            "resume-repeated work excluded)", "4.9", sum(g1h) / 2))
-    add(eq("t9_g1_nrd_gpu", f"{T9}, G1 walking, NRD training GPU (contact_nrd README)", "MI350X", gpu_cnrd))
+    add(eq("t8_g1_nrd_gpu", f"{T8}, G1 walking, NRD training GPU (contact_nrd README)", "MI350X", gpu_cnrd))
 
-    # ---------------- Table 9: push-T PPO ----------------
+    # ---------------- Table 8: push-T PPO ----------------
     prl = _text(data, f"{GH}/so101_push_rl/README.md")
     b1 = _grep(prl, r"^\|\s*B1, 400 updates\s*\|\s*(\d+) h (\d+) min\s*\|\s*one AMD (MI\d+X)")
     c1 = _grep(prl, r"^\|\s*C1, 250 updates\s*\|\s*(\d+) h (\d+) min\s*\|\s*one AMD (MI\d+X)")
     pt_done = [_json(data, f"so101_push_rl/policy/{r}/done.json") for r in ("b1f_fresh_stage12", "c1f_selected")]
     pt_train_s = sum(_segments_s(d["history"], "wall_s") for d in pt_done)
     pt_job_h = _hm(b1[0], b1[1]) + _hm(c1[0], c1[1])
-    add(num("t9_pusht_ppo_h", f"{T9}, SO101 push-T, PPO h (done.json history wall_s of B1 + C1, the rule of the "
+    add(num("t8_pusht_ppo_h", f"{T8}, SO101 push-T, PPO h (done.json history wall_s of B1 + C1, the rule of the "
                               f"pick-and-place T0 row; the README job times give {pt_job_h:.2f} h)", "4.0",
             pt_train_s / 3600))
-    add(eq("t9_pusht_ppo_gpu", f"{T9}, SO101 push-T, PPO GPU (README)", "MI350X", b1[2] if b1[2] == c1[2] else "mixed"))
+    add(eq("t8_pusht_ppo_gpu", f"{T8}, SO101 push-T, PPO GPU (README)", "MI350X", b1[2] if b1[2] == c1[2] else "mixed"))
     pt_dec = sum(d["transitions"] for d in pt_done)
     dec_cfg = _json(data, "so101_push_rl/policy/c1f_selected/env_cfg.json")["decoder"]
     dec_cfg_b = _json(data, "so101_push_rl/policy/b1f_fresh_stage12/env_cfg.json")["decoder"]
     assert (dec_cfg["decision_steps"], dec_cfg["ctrl"]) == (dec_cfg_b["decision_steps"], dec_cfg_b["ctrl"])
     pt_steps = pt_dec * dec_cfg["decision_steps"]
     pt_sim = pt_steps * dec_cfg["ctrl"]
-    add(num("t9_pusht_steps", f"{T9}, SO101 push-T, B NRD steps (done.json transitions x decision_steps)", "2.56",
+    add(num("t8_pusht_steps", f"{T8}, SO101 push-T, B NRD steps (done.json transitions x decision_steps)", "2.56",
             pt_steps / 1e9))
-    add(num("t9_pusht_sim", f"{T9}, SO101 push-T, M simulated s (x 20 ms)", "51.1", pt_sim / 1e6))
+    add(num("t8_pusht_sim", f"{T8}, SO101 push-T, M simulated s (x 20 ms)", "51.1", pt_sim / 1e6))
 
-    # ---------------- Table 9: G1 PPO ----------------
+    # ---------------- Table 8: G1 PPO ----------------
     g1r = _text(data, f"{GH}/g1_footstep_rl/README.md")
     s1 = _grep(g1r, r"^\|\s*s1 \(`fs_cmd_s1`\)\s*\|[^|]*\|[^|]*\|\s*[\d.]+ h "
                     r"\((\d+) h (\d+) min, then a resume of (\d+) min\)\s*\|\s*AMD (MI\d+X)")
     s2 = _grep(g1r, r"^\|\s*s2 \(`fs_cmd_s2`\)\s*\|[^|]*\|[^|]*\|\s*([\d.]+) h\s*\|\s*AMD (MI\d+X)")
     g1_done = [_json(data, f"g1_footstep_rl/policy/fs_cmd_s{s}/done.json") for s in (1, 2)]
     g1_s1_s, g1_s2_s = (_segments_s(d["history"], "wall_s") for d in g1_done)
-    add(num("t9_g1_ppo_s1_h", f"{T9}, G1 walking, PPO s1 h (done.json history wall_s, job + resume)", "4.2",
-            g1_s1_s / 3600))
-    add(eq("t9_g1_ppo_s1_gpu", f"{T9}, G1 walking, PPO s1 GPU (README)", "MI300X", s1[3]))
-    add(num("t9_g1_ppo_s2_h", f"{T9}, G1 walking, PPO s2 h (done.json history wall_s)", "3.1", g1_s2_s / 3600))
-    add(eq("t9_g1_ppo_s2_gpu", f"{T9}, G1 walking, PPO s2 GPU (README)", "MI350X", s2[1]))
+    add(num("t8_g1_ppo_s1_h", f"{T8}, G1 walking, PPO, first of the two seeds (fs_cmd_s1) h (done.json history "
+                              "wall_s, job + resume)", "4.2", g1_s1_s / 3600))
+    add(eq("t8_g1_ppo_s1_gpu", f"{T8}, G1 walking, PPO, first seed GPU (README)", "MI300X", s1[3]))
+    add(num("t8_g1_ppo_s2_h", f"{T8}, G1 walking, PPO, second seed (fs_cmd_s2) h (done.json history wall_s)", "3.1",
+            g1_s2_s / 3600))
+    add(eq("t8_g1_ppo_s2_gpu", f"{T8}, G1 walking, PPO, second seed GPU (README)", "MI350X", s2[1]))
     g1_steps = [d["transitions"] for d in g1_done]
     g1_dt = _json(data, "contact_nrd/g1_locomotion/models/seed61_training/run_config.json")["dt_s"]
-    add(num("t9_g1_steps_s1", f"{T9}, G1 walking, B steps s1 (done.json transitions)", "1.25", g1_steps[0] / 1e9))
-    add(num("t9_g1_steps_s2", f"{T9}, G1 walking, B steps s2 (done.json transitions)", "1.32", g1_steps[1] / 1e9))
+    add(num("t8_g1_steps_s1", f"{T8}, G1 walking, B steps, first seed (done.json transitions)", "1.25",
+            g1_steps[0] / 1e9))
+    add(num("t8_g1_steps_s2", f"{T8}, G1 walking, B steps, second seed (done.json transitions)", "1.32",
+            g1_steps[1] / 1e9))
 
-    # ---------------- Table 9: pick-and-place ----------------
+    # ---------------- Table 8: pick-and-place ----------------
     base_s = _segments_s(_jsonl(data, f"{PP}/nrd/c0_s62/train_log.jsonl"))
-    add(num("t9_pp_base_nrd_h", f"{T9}, SO101 pick-and-place, base NRD h (train_log.jsonl segments)", "8.5",
+    add(num("t8_pp_base_nrd_h", f"{T8}, SO101 pick-and-place, base NRD h (train_log.jsonl segments)", "8.5",
             base_s / 3600))
     pol_s = _json(data, f"{PP}/nrd/c1_s62/complete.json")["total_elapsed_s"]
-    add(num("t9_pp_policy_nrd_h", f"{T9}, SO101 pick-and-place, policy NRD h (complete.json)", "1.6", pol_s / 3600))
+    add(num("t8_pp_policy_nrd_h", f"{T8}, SO101 pick-and-place, policy NRD h (complete.json)", "1.6", pol_s / 3600))
     pp_readme = _text(data, f"{PP}/README.md")
     pp_gpu, pp_alt_stage, pp_alt_gpu = _grep(pp_readme, r"GPU: one AMD (MI\d+X) \(S(\d): (MI\d+X)\) per job")
-    add(eq("t9_pp_nrd_gpu", f"{T9}, SO101 pick-and-place, NRD GPU (HF README)", "MI350X", pp_gpu))
+    add(eq("t8_pp_nrd_gpu", f"{T8}, SO101 pick-and-place, NRD GPU (HF README)", "MI350X", pp_gpu))
     t0 = _json(data, f"{PP}/teacher/t0_nC1_s62_b/done.json")
-    add(num("t9_pp_t0_h", f"{T9}, SO101 pick-and-place, first PPO teacher h (done.json wall_s)", "3.1",
+    add(num("t8_pp_t0_h", f"{T8}, SO101 pick-and-place, first PPO teacher h (done.json wall_s)", "3.1",
             t0["wall_s"] / 3600))
     jt = []
     for rel, it in (("t3_jt_b140", 140), ("t4_jt_h110", 110), ("t5_tppo_roll_v8_s21", 200),
                     ("t6_tppo_v12_fr10_s122", 200)):
         r = next(x for x in _csv(data, f"{PP}/teacher/{rel}/learning_curve.csv") if int(x["iteration"]) == it)
         jt.append((float(r["wall_s"]), int(r["world_steps"])))
-    add(num("t9_pp_jt_h", f"{T9}, SO101 pick-and-place, joint-target teacher PPO stages h (learning_curve.csv "
+    add(num("t8_pp_jt_h", f"{T8}, SO101 pick-and-place, joint-target teacher PPO stages h (learning_curve.csv "
                           "wall_s at the used checkpoint)", "2.1", sum(w for w, _ in jt) / 3600))
     n_ppo = sum(_json(data, f"{PP}/teacher/{t}/args.json").get("cmd") == "ppo"
                 for t in ("t2_bc_all", "t3_jt_b140", "t4_jt_h110", "t5_tppo_roll_v8_s21", "t6_tppo_v12_fr10_s122"))
-    add(eq("t9_pp_jt_n", f"{T9}, SO101 pick-and-place, 'four PPO stages' (teacher args.json cmd == ppo after T0)",
+    add(eq("t8_pp_jt_n", f"{T8}, SO101 pick-and-place, 'four PPO stages' (teacher args.json cmd == ppo after T0)",
            "four", WORDS[n_ppo]))
     st_min = 0.0
     for rel, it in (("s1_v2_online_s18", 3000), ("s2_v2_online2_s28", 3000), ("s3_v4_relabel_s63", 2000),
                     ("s4_v8_roll_s801", 2000), ("s5_v12_tb10_s1210", 1000)):
         r = next(x for x in _csv(data, f"{PP}/student/{rel}/curve.csv") if int(x["it"]) == it)
         st_min += float(r["wall_min"])
-    add(num("t9_pp_student_h", f"{T9}, SO101 pick-and-place, camera student h (curve.csv wall_min at the used "
+    add(num("t8_pp_student_h", f"{T8}, SO101 pick-and-place, camera student h (curve.csv wall_min at the used "
                                "checkpoint, S1-S5)", "3.5", st_min / 60))
     n_online = sum(_json(data, f"{PP}/student/{s}/args.json").get("cmd") == "online"
                    for s in ("s0_v2_start_s2", "s1_v2_online_s18", "s2_v2_online2_s28", "s3_v4_relabel_s63",
                              "s4_v8_roll_s801", "s5_v12_tb10_s1210"))
-    add(eq("t9_pp_student_n", f"{T9}, SO101 pick-and-place, 'five stages of online DAgger' (student args.json cmd "
+    add(eq("t8_pp_student_n", f"{T8}, SO101 pick-and-place, 'five stages of online DAgger' (student args.json cmd "
                               "== online)", "five", WORDS[n_online]))
-    add(eq("t9_pp_policy_gpu", f"{T9}, SO101 pick-and-place, policy GPU (HF README)", "MI350X", pp_gpu))
-    add(eq("t9_pp_policy_gpu_alt", f"{T9}, SO101 pick-and-place, 'one student stage on an MI300X' (HF README: S"
+    add(eq("t8_pp_policy_gpu", f"{T8}, SO101 pick-and-place, policy GPU (HF README)", "MI350X", pp_gpu))
+    add(eq("t8_pp_policy_gpu_alt", f"{T8}, SO101 pick-and-place, 'one student stage on an MI300X' (HF README: S"
                                    f"{pp_alt_stage})", "MI300X", pp_alt_gpu))
 
-    # ---------------- Table 9: Go2 ----------------
+    # ---------------- Table 8: Go2 ----------------
     go2c = _json(data, "go2_sand_finetune/nrd/fresh_b/complete.json")
-    add(num("t9_go2_nrd_h", f"{T9}, Go2 on sand, NRD training h (complete.json elapsed_total_s)", "2.4",
+    add(num("t8_go2_nrd_h", f"{T8}, Go2 on sand, NRD training h (complete.json elapsed_total_s)", "2.4",
             go2c["elapsed_total_s"] / 3600))
     dev = _json(data, "go2_sand_finetune/nrd/fresh_b/gpu_preflight_509956.json")["device"]
-    add(eq("t9_go2_nrd_gpu", f"{T9}, Go2 on sand, NRD GPU (gpu_preflight)", "MI350X",
+    add(eq("t8_go2_nrd_gpu", f"{T8}, Go2 on sand, NRD GPU (gpu_preflight)", "MI350X",
            "MI350X" if dev.endswith("MI350X") else dev))
-    go2r = _text(data, f"{GH}/go2_sand_finetune/README.md")
-    (go2_train_s,) = _grep(go2r, r"^\| 7 PPO \|.*training (\d+) s\)")
-    (go2_dt_ms,) = _grep(go2r, r"^\| 7 PPO \|.*?\d+ steps of (\d+) ms")
-    go2_train_s = float(go2_train_s)
-    add(num("t9_go2_ppo_min", f"{T9}, Go2 on sand, PPO min (README training s)", "10", go2_train_s / 60))
-    out = _text(data, "go2_sand_finetune/policy/v2n_s81/run/lsp-ppo-nrdv3_114010.out")
-    add(eq("t9_go2_ppo_gpu", f"{T9}, Go2 on sand, PPO GPU (job output)", "RTX A4500",
-           "RTX A4500" if "NVIDIA RTX A4500" in out else "other"))
-    go2_cfg = _json(data, "go2_sand_finetune/policy/v2n_s81/run/config.json")
-    go2_it = _json(data, "go2_sand_finetune/policy/v2n_s81/run/complete.json")["iterations"]
+    go2_run = "go2_sand_finetune/arch_ablation/ppo/go2ppo_3t_ctl_s81"     # PPO run of the released policy (3T, seed 81)
+    met = _jsonl(data, f"{go2_run}/metrics.jsonl")
+    go2_start = _json(data, f"{go2_run}/start.json")
+    # training time as defined for this row: the iteration loop ('time' is stamped at the end of each iteration, so
+    # the loop starts collect_s + learn_s before the first stamp) plus the environment build
+    go2_loop_s = met[-1]["time"] - (met[0]["time"] - met[0]["collect_s"] - met[0]["learn_s"])
+    go2_train_s = go2_loop_s + go2_start["env_build_s"]
+    add(num("t8_go2_ppo_min", f"{T8}, Go2 on sand, PPO min (metrics.jsonl iteration loop {go2_loop_s:.1f} s + "
+                              f"start.json env build {go2_start['env_build_s']:.1f} s)", "8.5", go2_train_s / 60))
+    gpu = _json(data, f"{go2_run}/recipe.json")["gpu"]
+    add(eq("t8_go2_ppo_gpu", f"{T8}, Go2 on sand, PPO GPU (recipe.json)", "A100", "A100" if "A100" in gpu else gpu))
+    go2_cfg = _json(data, f"{go2_run}/config.json")
+    go2_it = _json(data, f"{go2_run}/complete.json")["iterations"]
+    assert go2_it == len(met) and go2_cfg["rewards"]["scale_by_dt"]
     go2_steps = go2_it * go2_cfg["env"]["num_envs"] * go2_cfg["runner"]["num_steps_per_env"]
-    go2_sim = go2_steps * float(go2_dt_ms) / 1000
-    add(num("t9_go2_steps", f"{T9}, Go2 on sand, M steps (iterations x envs x steps)", "7.4", go2_steps / 1e6))
-    add(num("t9_go2_sim", f"{T9}, Go2 on sand, M simulated s (x 20 ms, README)", "0.15", go2_sim / 1e6))
+    tl = go2_start["rewards"]["track_linear_velocity"]                  # per-step scale = weight x policy step
+    go2_dt = tl["per_step_scale"] / tl["weight"]
+    go2_sim = go2_steps * go2_dt
+    add(num("t8_go2_steps", f"{T8}, Go2 on sand, M steps (iterations x envs x steps)", "7.4", go2_steps / 1e6))
+    add(num("t8_go2_sim", f"{T8}, Go2 on sand, M simulated s (x {1000 * go2_dt:.0f} ms, start.json reward scale)",
+            "0.15", go2_sim / 1e6))
 
-    # ---------------- Table 9 footnote a ----------------
+    # ---------------- Table 8 footnote a ----------------
     chain = _json(data, "so101_push_rl/release_manifest.json")["provenance"]["nrd"]["fine_tune_chain"]
     n_warm = sum(1 for c in chain if c.get("init_from"))
-    add(eq("t9_fn_warm_n", f"{T9}, footnote a, 'seven warm-started runs' (push_rl manifest fine_tune_chain)", "seven",
+    add(eq("t8_fn_warm_n", f"{T8}, footnote a, 'seven warm-started runs' (push_rl manifest fine_tune_chain)", "seven",
            WORDS[n_warm]
            if n_warm == len(chain) - 1 else f"{n_warm} of {len(chain)}"))
 
-    # ---------------- Sec. IX-C text: budgets of the PPO runs of Table 9 ----------------
+    # ---------------- Sec. IX-C text: budgets of the PPO runs of Table 8 ----------------
     pp_dt = _json(data, f"{PP}/nrd/c1_s62/run_config.json")["dt_s"]
     runs = [  # (name, NRD steps, simulated s, training s)
         ("push-T B1+C1", pt_steps, pt_sim, pt_train_s),
@@ -218,17 +230,10 @@ def run(data):
         ("pick-and-place T0", t0["world_steps"], t0["world_steps"] * pp_dt, t0["wall_s"]),
         ("Go2", go2_steps, go2_sim, go2_train_s),
     ] + [(f"pick-and-place JT stage {k + 3}", s, s * pp_dt, w) for k, (w, s) in enumerate(jt)]
-    steps = [r[1] for r in runs]
-    sims = [r[2] for r in runs]
     rates = [r[2] / r[3] for r in runs]
-    add(num("cc_steps_min", f"{CC}, '7.4 million' NRD steps (fewest of the PPO runs of Table 9)", "7.4",
-            min(steps) / 1e6))
-    add(num("cc_steps_max", f"{CC}, '2.56 billion' NRD steps (most)", "2.56", max(steps) / 1e9))
-    add(num("cc_sim_min", f"{CC}, '0.15 million' simulated s (least)", "0.15", min(sims) / 1e6))
-    add(num("cc_sim_max", f"{CC}, '51 million' simulated s (most)", "51", max(sims) / 1e6))
     slow, fast = runs[rates.index(min(rates))][0], runs[rates.index(max(rates))][0]
-    add(num_u("cc_rate_min", f"{CC}, 245 simulated s per s (slowest PPO run: {slow})", "245", min(rates)))
-    add(num_u("cc_rate_max", f"{CC}, 3,520 simulated s per s (fastest PPO run: {fast}; training time as in Table 9 "
+    add(num_u("cc_rate_min", f"{CC}, 288 simulated s per s (slowest PPO run: {slow})", "288", min(rates)))
+    add(num_u("cc_rate_max", f"{CC}, 3,520 simulated s per s (fastest PPO run: {fast}; training time as in Table 8 "
                              "rows)", "3,520", max(rates)))
 
     # ---------------- E4: render benchmark (MI350X, 1,024 worlds, tiled 8x8, shadows on) ----------------

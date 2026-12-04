@@ -1,15 +1,15 @@
-### Go2 on sand, architecture study (Table 3 Go2 rows, Table 4 Go2 simulation rows, Fig. 2(f), Secs. VI-A/E/F, App. A)
+### Go2 on sand, architecture study (Table 2 Go2 rows, Table 3 Go2 Chrono column, Fig. 2(f), Secs. VI-A/E/F, App. A)
 
-Records: HF dataset uwsbel/NeDM, `go2_sand_finetune/arch_ablation/` (revision `8eaa4e05`, tag `nrd-access-2026`) and, from the Go2 release
+Records: HF dataset uwsbel/NeDM, `go2_sand_finetune/arch_ablation/` (revision `881735e8`, tag `nrd-access-2026`) and, from the Go2 release
 at revision `ee97b73e395e690659a50b45db8a32bda97a9575`, `go2_sand_finetune/nrd/fresh_b/export/nrd_v3_FRESH-b_loader.pt`,
 `go2_sand_finetune/nrd/fresh_b/complete.json`, `go2_sand_finetune/nrd/gates/candidate_runs/FRESH-b/gate_results.json`
 and the lateral data `go2_sand_finetune/data/lateral_crm_v2_{hip,cuda}/unified_data.npz`.
 
 | Result | Files | Command |
 |---|---|---|
-| Table 3 Go2 rows and note d; Sec. VI-E 4.1-4.2 / 4.7-4.8 mm, 125-135 / 86-90 mm; Sec. VI-F 0.95; Fig. 2(f) caption | `arch_ablation/horizon4s/horizon4s_errors.json` | `python fetch.py --group t1 && python check_tables.py --only arch_go2` |
+| Table 2 Go2 rows and note d (means of four training seeds); Sec. VI-E 4.1-4.2 / 4.7-4.8 mm, 125-135 / 86-90 mm and the order change with the horizon; Sec. VI-F 0.95; Fig. 2(f) caption | `arch_ablation/horizon4s/horizon4s_errors.json` | `python fetch.py --group t1 && python check_tables.py --only arch_go2` |
 | Sec. VI-E stalled share 25-29 % vs 54.2 %, NRD seed pick, flag agreement 0.86 / 0.96 | `arch_ablation/gates/<NRD>/gate_results.json`, `arch_ablation/gates/flag_agreement/*.json`, `arch_ablation/selection_suite/candidates_abl.json`, `nrd/gates/candidate_runs/FRESH-b/gate_results.json` @ ee97b73e | same |
-| Table 4 Go2 rows, note c, base policy; Sec. VI-E early ends (40/24 vs 10/13, 75/58 vs 28/22, 39/46, seed 81: 4/1/16/10), no rigid fall | `arch_ablation/selection_suite/{aggregate_ablsel1,rigid_results_ablsel1,candidates_abl}.json`; note c identity: `policy/v2n_s81/deploy/legged_rl_deploy_package/policy.onnx` and `nrd/fresh_b/export/nrd_v3_FRESH-b_loader.pt` @ ee97b73e | same |
+| Table 3 Go2 block, Chrono CRM column (stuck-time ratio, mean [range] of three PPO runs; base 1); Sec. VI-E selection suite (48 episodes, eight commands, two repeats; stuck after a fall, not after a bed exit), 0.40 against 0.25, only the 1T range apart from the 3T, 1M close to the three-network policies, no fall on rigid ground | `arch_ablation/selection_suite/{aggregate_ablsel1,rigid_results_ablsel1}.json` | same |
 | Sec. VI-A Go2 sizes and seeds; App. A last checkpoint | `arch_ablation/nrd/<NRD>/{complete,export}.json`, `arch_ablation/nrd/fresh_{a,c,d}/complete.json`, `arch_ablation/gates/<NRD>/gate_results.json`, `nrd/fresh_b/{export/nrd_v3_FRESH-b_loader.pt,complete.json}` @ ee97b73e | same |
 | Fig. 2(f) | `arch_ablation/horizon4s/horizon4s_errors.json` | `python fetch.py --group fig-arch_go2 && python figures/arch_go2/fig_architecture_f.py --data data --out fig_architecture_f.pdf` |
 | T2: open-loop rollouts of FRESH-b and the 1T seed 62 on the 245 lateral validation windows (bit-identical on an RTX 5090) | `nrd/fresh_b/export/nrd_v3_FRESH-b_loader.pt`, `data/lateral_crm_v2_{hip,cuda}/unified_data.npz` @ ee97b73e; `arch_ablation/nrd/go2_1t_s62/`, `arch_ablation/horizon4s/`, `arch_ablation/code/go2nrd_abl-go2-arch_564680b.tar.gz` | `python fetch.py --group t2-arch_go2 && PYTHON=<torch 2.12 CUDA python> bash smoke/arch_go2/run.sh data` (361 MB, about 15 s) |
@@ -47,6 +47,8 @@ Each submitted AMD job: `sbatch --parsable [--export=ALL,LAT_EXTRA='--loop-cnt0 
 -t 03:00:00 <code>/cluster/amd_eval.sbatch <code> <root>/eval_C/jobs/ablsel1_<plan>_<soil>_<bed>_<half>.jobs 4`. The suite
 code is the released archive `go2_sand_finetune/code/eval_chrono_suite_v1_p2nrd_699bc991a430.tar.gz` (suite_v1.json
 SHA-256 e6482ca2...), with path constants changed (`ppo/judge/PATCHES.diff` in `abl/go2-ppo`). Chrono: AMD HIP CRM
-builds named in the records only as `chrono-crm-unknown:5d9b51e0:{c07e343e,87a50932,b98d7bc3}:...`; the Chrono commit is
-an open question. Chrono CRM runs are not bit-deterministic (one policy moved 0.197-0.221 across job sets), so a
-rerun reproduces the table only within that spread.
+builds named in the records only as `chrono-crm-unknown:5d9b51e0:{c07e343e,87a50932,b98d7bc3}:...`; the held-out suite
+ran with the same binary (`chrono-build-fsi-parsers`, which the study code names as github.com/harryzhang1018/chrono
+`f54254fa9f81`, see docs/go2.md). Chrono CRM runs are not bit-deterministic: the base policy, run again in the held-out
+suite, differs from its earlier job set by up to 3.0 s of stuck time per realistic block and 5.8 s on soft sand
+(`heldout_suite/decision_ablq3t.json`, `teacher_vs_baseline`), so a rerun reproduces the table only within such a spread.

@@ -1,97 +1,97 @@
 {
- "note": "Values plotted in Fig. 4 (b) of the paper (key 'suite' of figures/data/fig_go2_sand.json of the paper sources), from go2_sand_finetune/eval/eval_suite_v2/results/decision_q1.json @ ee97b73e (blocks r<k>|teacher|<cell> and r<k>|V2n_s81|<cell>, k = repeat - 1).",
+ "note": "Values plotted in Fig. 4 (b) of the paper (key 'suite' of figures/data/fig_go2_sand.json of the paper sources), from go2_sand_finetune/arch_ablation/heldout_suite/decision_ablq3t.json (blocks r<k>|teacher|<cell> and r<k>|abl3tctl_s81|<cell>, k = repeat - 1).",
  "planned_s": 136.0,
- "ratio": 0.21370322530893945,
+ "ratio": 0.2127345561880666,
  "blocks": [
   {
    "cell": "Medium sand, flat",
    "repeat": 1,
    "base_stuck_s": 113.64,
-   "finetuned_stuck_s": 10.879999999999999,
+   "finetuned_stuck_s": 11.22,
    "base_falls": 0,
    "finetuned_falls": 0,
    "base_power_w": 23.636141759245717,
-   "finetuned_power_w": 36.86797767913798
+   "finetuned_power_w": 36.777693110140966
   },
   {
    "cell": "Medium sand, flat",
    "repeat": 2,
    "base_stuck_s": 112.97999999999999,
-   "finetuned_stuck_s": 3.7,
+   "finetuned_stuck_s": 17.22,
    "base_falls": 0,
    "finetuned_falls": 0,
    "base_power_w": 24.119853345675924,
-   "finetuned_power_w": 36.586247462547135
+   "finetuned_power_w": 36.37387826303171
   },
   {
    "cell": "Medium sand, flat",
    "repeat": 3,
    "base_stuck_s": 134.06,
-   "finetuned_stuck_s": 24.18,
+   "finetuned_stuck_s": 16.1,
    "base_falls": 0,
    "finetuned_falls": 0,
    "base_power_w": 23.319537058561778,
-   "finetuned_power_w": 36.52308205095248
+   "finetuned_power_w": 35.99891165718641
   },
   {
    "cell": "Medium sand, uneven",
    "repeat": 1,
    "base_stuck_s": 130.92000000000002,
-   "finetuned_stuck_s": 32.019999999999996,
+   "finetuned_stuck_s": 45.300000000000004,
    "base_falls": 0,
-   "finetuned_falls": 2,
-   "base_power_w": 23.888180650447993,
-   "finetuned_power_w": 43.155153965979764
+   "finetuned_falls": 1,
+   "base_power_w": 23.87395283623433,
+   "finetuned_power_w": 40.55053043240654
   },
   {
    "cell": "Medium sand, uneven",
    "repeat": 2,
    "base_stuck_s": 130.26,
-   "finetuned_stuck_s": 54.480000000000004,
+   "finetuned_stuck_s": 55.85999999999999,
    "base_falls": 0,
    "finetuned_falls": 2,
-   "base_power_w": 22.593650529138348,
-   "finetuned_power_w": 43.19566532795375
+   "base_power_w": 22.592526233494468,
+   "finetuned_power_w": 41.66347506078148
   },
   {
    "cell": "Medium sand, uneven",
    "repeat": 3,
    "base_stuck_s": 130.84,
-   "finetuned_stuck_s": 51.099999999999994,
+   "finetuned_stuck_s": 34.84,
    "base_falls": 0,
-   "finetuned_falls": 1,
+   "finetuned_falls": 2,
    "base_power_w": 23.17606986109282,
-   "finetuned_power_w": 43.04974833725933
+   "finetuned_power_w": 42.244408558156415
   },
   {
    "cell": "Firm sand, uneven",
    "repeat": 1,
-   "base_stuck_s": 92.9,
-   "finetuned_stuck_s": 22.400000000000002,
+   "base_stuck_s": 96.84000000000002,
+   "finetuned_stuck_s": 12.559999999999999,
    "base_falls": 0,
    "finetuned_falls": 0,
-   "base_power_w": 22.095255562218533,
-   "finetuned_power_w": 34.638316358782376
+   "base_power_w": 21.597326036544573,
+   "finetuned_power_w": 35.36367599077687
   },
   {
    "cell": "Firm sand, uneven",
    "repeat": 2,
    "base_stuck_s": 100.06,
-   "finetuned_stuck_s": 17.72,
+   "finetuned_stuck_s": 16.66,
    "base_falls": 0,
-   "finetuned_falls": 0,
+   "finetuned_falls": 1,
    "base_power_w": 22.018856502209204,
-   "finetuned_power_w": 35.519485011613924
+   "finetuned_power_w": 36.260490451283005
   },
   {
    "cell": "Firm sand, uneven",
    "repeat": 3,
-   "base_stuck_s": 91.76000000000002,
-   "finetuned_stuck_s": 5.22,
+   "base_stuck_s": 93.86000000000001,
+   "finetuned_stuck_s": 12.220000000000002,
    "base_falls": 0,
    "finetuned_falls": 0,
-   "base_power_w": 22.5629676912617,
-   "finetuned_power_w": 35.0697711908839
+   "base_power_w": 22.49596114505485,
+   "finetuned_power_w": 34.203719983133475
   }
  ]
 }

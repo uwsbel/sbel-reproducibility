@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compare a rerun of the pick-and-place sealed test of one architecture-study NRD with its stored record.
+"""Compare a rerun of the pick-and-place open-loop test of one architecture-study NRD with its stored record.
 
     python compare.py NEW.json REFERENCE.json MODEL
 

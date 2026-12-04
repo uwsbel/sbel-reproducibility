@@ -1,6 +1,6 @@
 # T2 smoke test: dynamics of the ball, pool, push-T and G1 NRDs
 
-Re-runs the open-loop test of the released NRDs (Table 2, ball, pool, push-T and G1 rows; Sec. V) with
+Re-runs the open-loop test of the released NRDs (Sec. V, ball, pool, push-T and G1 values) with
 `nedm.contact_nrd.test` of NeDM `main` at `facaeb67352833d0176c7e1b2d3b6bd1d9a854dc` and compares every value with the
 test records.
 
@@ -16,7 +16,7 @@ Counts, flags, labels, NaN or infinite values, and the SHA-256 of the test data 
 must be equal. The
 `data` and `checkpoint` fields (local paths) are not compared. The policy NRD reference was written by the scorer of
 the architecture study, not by `nedm.contact_nrd.test`; the re-run agrees with it to about 1e-5 relative (0.44 / 2.35
-mm of Sec. V-B). The ball, pool and push-T records are at revision `8eaa4e05` (tag `nrd-access-2026`).
+mm of Sec. V-B). The ball, pool and push-T records are at revision `881735e8` (tag `nrd-access-2026`).
 
 ## Run
 

@@ -16,11 +16,11 @@ recomputes the printed values from them.
 
 | What | Where |
 |---|---|
-| Data sets, NRD checkpoints, policy checkpoints, evaluation records, robot records | Hugging Face dataset [`uwsbel/NeDM`](https://huggingface.co/datasets/uwsbel/NeDM). Files first released for this paper are at tag `nrd-access-2026` (commit `8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43`). Earlier study releases keep their own pins (below). |
+| Data sets, NRD checkpoints, policy checkpoints, evaluation records, robot records | Hugging Face dataset [`uwsbel/NeDM`](https://huggingface.co/datasets/uwsbel/NeDM). Files released for this paper are at tag `nrd-access-2026` (commit `881735e859493b7176ab6b409e01fc24ae9e9cdb`). Earlier study releases keep their own pins (below). |
 | Training and evaluation code | GitHub [`uwsbel/NeDM`](https://github.com/uwsbel/NeDM), tag `nrd-access-2026` (= `main` at `facaeb67352833d0176c7e1b2d3b6bd1d9a854dc`); tag `nrd-access-2026-pusht-eval` (`0e1e2c5674f6993c02767d51f5b443111b2814e8`, push-T Chrono evaluation); tag `nrd-access-2026-pickplace-study` (`3599103704032ba67cb2736ff0aee501f2e537b9`, Discussion E1-E4 code) |
 | Code that is not on GitHub | as `git archive` tarballs on Hugging Face: pick-and-place overlay `so101_pick_place/code/source.tar.gz`; Go2 study `go2_sand_finetune/code/`; architecture studies `so101_pick_place/arch_ablation/code/`, `go2_sand_finetune/arch_ablation/code/` |
-| Go2 robot policies (ONNX) | GitHub [`harryzhang1018/legged_rl_deploy`](https://github.com/harryzhang1018/legged_rl_deploy) at `4797c1b0fc984467056cb2328fc12adcce55bca7` |
-| File list with SHA-256 and revision | `files/*.json` in this folder (398 files) |
+| Go2 robot policies (ONNX) | GitHub [`harryzhang1018/legged_rl_deploy`](https://github.com/harryzhang1018/legged_rl_deploy) at `4797c1b0fc984467056cb2328fc12adcce55bca7`; the released Go2 policy of the paper is `nrd_finetune_lateral_arch3t_seed81` (ONNX `3aea21c1`, the 3T policy of the architecture study) |
+| File list with SHA-256 and revision | `files/*.json` in this folder (403 files; group `media-go2` holds the six Go2 robot videos) |
 
 Pinned revisions of the Hugging Face files:
 
@@ -32,7 +32,7 @@ Pinned revisions of the Hugging Face files:
 | `so101_pick_place/` | `dcb873bc5da3da8ad5abdec6137c77ef46038f43` (code overlay `6039542eea5eb96bd925f64dcdaf94d647d5d67c`) |
 | `go2_sand_finetune/` | `ee97b73e395e690659a50b45db8a32bda97a9575` |
 | `contact_nrd/arch_ablation/` (3M, 1T, 1M models of ball, pool, push-T, G1) | `3d6517d81d96cd3945de9c34eac42c5681a462c1` |
-| New for this paper: `contact_nrd/*/results/`, `contact_nrd/arch_rescore/`, `g1_footstep_rl/results/test/`, `go2_sand_finetune/robot_20261124/`, `go2_sand_finetune/arch_ablation/`, `so101_pick_place/arch_ablation/`, `so101_pick_place/discussion/` | `8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43` (tag `nrd-access-2026`) |
+| New for this paper: `contact_nrd/{bouncing_ball,pool,so101_push_t}/results/`, `contact_nrd/arch_rescore/`, `g1_footstep_rl/results/test/`, `go2_sand_finetune/arch_ablation/` (with `heldout_suite/`, the held-out Chrono suite of the released Go2 policy, and `deploy_rigid/`), `go2_sand_finetune/robot_20261124/`, `go2_sand_finetune/robot_rigid/`, `so101_pick_place/arch_ablation/`, `so101_pick_place/discussion/` | `881735e859493b7176ab6b409e01fc24ae9e9cdb` (tag `nrd-access-2026`) |
 
 Each new folder on Hugging Face has a `README.md` (what each file is, how it was made) and a `MANIFEST.sha256`.
 
@@ -41,7 +41,7 @@ Each new folder on Hugging Face has a `README.md` (what each file is, how it was
 | Level | What it does | Needs | Size, time |
 |---|---|---|---|
 | T0 | `fetch.py` downloads the pinned files and checks the SHA-256 of each | Python, `huggingface_hub` | as below |
-| T1 | `check_tables.py` recomputes 1,444 printed values of the paper from the released records and prints PASS or FAIL. No simulation. | Python, numpy | 315 files, 0.62 GB; about 1 min after the download |
+| T1 | `check_tables.py` recomputes 1,178 printed values of the paper from the released records and prints PASS or FAIL. No simulation. | Python, numpy | 307 files, 0.59 GB; about 1 min after the download |
 | T2 | `smoke/<part>/run.sh` runs the test of released NRDs again on a GPU and compares every number with the stored record | NVIDIA GPU, torch with CUDA | 0.08 to 3.3 GB and 15 s to 5 min per part |
 
 Policy runs in MuJoCo and Chrono are not scripted here. `docs/<part>.md` gives the exact commands that were tested,
@@ -52,8 +52,8 @@ with their run times and how close a rerun came.
 ```bash
 python -m venv .venv && source .venv/bin/activate
 python -m pip install -r requirements.txt
-python fetch.py --group t1          # 315 files, 0.62 GB, into ./data
-python check_tables.py              # ends with "1444 of 1444 values match" and PASS
+python fetch.py --group t1          # 307 files, 0.59 GB, into ./data
+python check_tables.py              # ends with "1178 of 1178 values match" and PASS
 ```
 
 `python fetch.py --list` lists all groups and their sizes. `--fragment <part>` restricts a download to the files of
@@ -66,10 +66,10 @@ must be equal.
 
 | Part | What runs | Download | Time on an RTX 5090 | Result there |
 |---|---|---|---|---|
-| `smoke/dynamics` | open-loop test of the released ball, pool and push-T NRDs (both seeds) and of the push-T policy NRD; `--with-g1` adds G1 | 1.25 GB (+2.08 GB for G1) | about 1.5 min (+3 min for G1) | bit-identical to the records |
-| `smoke/pickplace` | sealed test of the released base NRD and policy NRD on 3,050 episodes | 0.38 GB | about 70 s | bit-identical |
+| `smoke/dynamics` | open-loop test of the released ball, pool and push-T NRDs (both seeds) and of the push-T policy NRD; `--with-g1` adds G1 | 1.25 GB (+2.08 GB for G1) | about 2 min (5 min with G1) | bit-identical to the records |
+| `smoke/pickplace` | open-loop test of the released base NRD and policy NRD on 3,050 episodes | 0.38 GB | about 70 s | bit-identical |
 | `smoke/go2` | acceptance gate of the released Go2 NRD with the base policy in the loop (262 windows) | 0.08 GB | about 25 s | bit-identical |
-| `smoke/arch_pickplace` | sealed test of the pick-and-place one-Transformer NRD (architecture study) | 0.38 GB | about 15 s | bit-identical |
+| `smoke/arch_pickplace` | open-loop test (3,050 episodes) of the pick-and-place one-Transformer NRD (architecture study) | 0.38 GB | about 15 s | bit-identical |
 | `smoke/arch_go2` | 4 s open-loop rollouts of the Go2 3T and 1T NRDs on 245 lateral windows | 0.36 GB | about 15 s | bit-identical |
 
 ```bash
@@ -85,14 +85,14 @@ comparison then reports the largest relative difference.
 
 | Paper item | Part (`checks/`, `docs/`, `smoke/`) |
 |---|---|
-| Table 1 (study cases) | `dynamics`, `pickplace`, `go2` |
-| Table 2 (open-loop errors), Sec. V | `dynamics`, `pickplace`, `go2` |
-| Table 3 and Fig. 2 (architecture study), Sec. VI, Appendix A | `arch_justin` (ball, pool, push-T, G1), `arch_pickplace`, `arch_go2` |
-| Table 4 (policies of the architecture variants) | `arch_pickplace`, `arch_go2`; robot rows: `go2` |
-| Tables 5 and 6, Sec. VII (push-T and G1 policies) | `policies` |
-| Table 7, Fig. 3, Sec. VIII-A, Appendix B-A (pick-and-place) | `pickplace` |
-| Table 8, Figs. 4(b) and 5, Sec. VIII-B, Appendix B-B and B-C (Go2) | `go2` |
-| Table 9 and Sec. IX (compute, E1-E4) | `discussion` |
+| Table 1 (study cases) | `dynamics`, `pickplace`, `go2`, `policies` |
+| Sec. V (open-loop errors on the test episodes) | `dynamics` (ball, pool, push-T, G1), `pickplace` (pick-and-place), `go2` (Go2) |
+| Table 2 and Fig. 2 (architecture study), Sec. VI, Appendix A | `arch_justin` (ball, pool, push-T, G1), `arch_pickplace`, `arch_go2` |
+| Table 3 (policies of the architecture variants) | `arch_pickplace`, `arch_go2`; robot rows: `go2` |
+| Tables 4 and 5, Sec. VII (push-T and G1 policies) | `policies` |
+| Table 6, Fig. 3, Sec. VIII-A, Appendix B-A (pick-and-place) | `pickplace` |
+| Table 7, Figs. 4(b) and 5, Sec. VIII-B, Appendix B-B and B-C (Go2) | `go2` |
+| Table 8 and Sec. IX (compute, E1-E4) | `discussion` |
 
 Plot scripts for Figs. 2, 3, 4(b) and 5 are in `figures/<part>/` (they need matplotlib; Fig. 3 also pillow). The
 commands are in `docs/<part>.md`.
@@ -101,12 +101,13 @@ commands are in `docs/<part>.md`.
 
 | Results | Simulator |
 |---|---|
-| Ball, pool, push-T data; push-T policy test (Table 5) | PyChrono 10.0.0 (conda channel `projectchrono`) |
-| Pick-and-place Chrono column of Table 4 | PyChrono 10.0.0, conda build `py312h98ab86c_1187` (the Chrono git commit of the build is not recorded) |
-| Go2 held-out Chrono CRM suite (Table 8) | Chrono built for AMD HIP from github.com/harryzhang1018/chrono `f54254fa9f81cfe00f4f9581607d0c11594d2cbd` (FSI, VEHICLE, ROBOT_MODELS, PARSERS, PYTHON); the binary is not archived |
-| Go2 Chrono selection suite (Table 4) | AMD HIP CRM builds that the records name only as `chrono-crm-unknown:5d9b51e0:{c07e343e,87a50932,b98d7bc3}` |
+| Ball, pool, push-T data; push-T policy test (Table 4) | PyChrono 10.0.0 (conda channel `projectchrono`) |
+| Pick-and-place Chrono column of Table 3 | PyChrono 10.0.0, conda build `py312h98ab86c_1187` (the Chrono git commit of the build is not recorded) |
+| Go2 held-out Chrono CRM suite (Table 7) | Chrono built for AMD HIP from github.com/harryzhang1018/chrono `f54254fa9f81cfe00f4f9581607d0c11594d2cbd` (FSI, VEHICLE, ROBOT_MODELS, PARSERS, PYTHON); the binary is not archived |
+| Go2 Chrono selection suite (Table 3) | the same AMD HIP Chrono build as the held-out suite (same job script); the records name it only as `chrono-crm-unknown:5d9b51e0:<digest>`, where the last digest changes with the soil |
 | G1 data and policy tests; pick-and-place data and MuJoCo columns | MuJoCo 3.15 |
 | Go2 rigid-ground data and checks; E1, E2 | MuJoCo Warp 3.15.0 |
+| Go2 C++ deployment stack on rigid ground (Sec. VIII-B) | `unitree_mujoco` with the C++ node of `legged_rl_deploy` (`deploy_rigid/*/run_info.json`) |
 
 Chrono contact results are not bit-identical across machines and builds. A rerun of a Chrono column matches the paper
 only within the spread stated in `docs/<part>.md`.
@@ -116,7 +117,7 @@ only within the spread stated in `docs/<part>.md`.
 - The 3M, 1T and 1M models of the ball, pool, push-T and G1 systems were trained and scored with NRDLab, a code base
   that is not public. T1 checks their rows from the released score and error-against-time files; there is no GPU
   rerun of these models.
-- The cross-machine check of 28 push-T episodes in Sec. VII-A is a note of the study, not a released record.
+- The cross-machine check of 28 push-T episodes (docs/policies.md) is a note of the study, not a released record.
 - Fig. 1 and the images in Figs. 4(a) and 4(c) are illustrations; they are not regenerated here.
 - The cube and plate positions of the pick-and-place robot test (`stress_episodes.json`) were estimated from images
   and joint readings; the estimation script is not released.

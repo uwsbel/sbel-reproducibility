@@ -7,7 +7,7 @@ median over the windows; band = range of the 4 seed medians (as in the paper's f
     python figures/arch_go2/fig_architecture_f.py --data data [--out fig_architecture_f.pdf] [--csv values.csv]
 
 Input: go2_sand_finetune/arch_ablation/horizon4s/horizon4s_errors.json (models.<NRD>.domains.lat_val.position_xy_m).
-Needs numpy and matplotlib. The CSV gives the plotted values at 0.2, 2 and 4 s (Table 3 uses 0.2 s and 2 s).
+Needs numpy and matplotlib. The CSV gives the plotted values at 0.2, 2 and 4 s (Table 2 uses 0.2 s and 2 s).
 """
 import argparse
 import csv

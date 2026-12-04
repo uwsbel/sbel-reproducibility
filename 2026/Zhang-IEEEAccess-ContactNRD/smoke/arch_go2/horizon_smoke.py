@@ -4,7 +4,7 @@
 Same rollout, truth and statistics as go2_sand_finetune/arch_ablation/horizon4s/horizon4s.py (the tool that wrote
 horizon4s_errors.json): it imports that file and calls its run_domain() and stats(), with the study code
 (branch abl/go2-arch of the Go2 NRD repository, released as code/go2nrd_abl-go2-arch_564680b.tar.gz) on the path.
-Only the lat_val domain is run (the paper's Table 3 Go2 rows and Fig. 2(f) use it).
+Only the lat_val domain is run (the paper's Table 2 Go2 rows and Fig. 2(f) use it).
 
     python -I horizon_smoke.py --data DATA --code CODE_DIR --out OUT.json [--labels FRESH-b go2_1t_s62]
 """

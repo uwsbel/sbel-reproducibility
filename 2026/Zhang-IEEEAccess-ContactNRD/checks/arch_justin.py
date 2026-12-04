@@ -1,11 +1,14 @@
-"""Architecture study, ball / pool / push-T / G1 (Sec. VI, Table 3, Fig. 2 (a)-(d), Appendix A).
+"""Architecture study, ball / pool / push-T / G1 (Sec. VI, Table 2, Fig. 2 (a)-(d), Appendix A; the same values in
+the abstract, Sec. I and Sec. X).
 
 Sources (repo paths of the Hugging Face dataset uwsbel/NeDM):
   contact_nrd/arch_ablation/          the 3M, 1T, 1M runs and the error-against-horizon files (rev 3d6517d8)
   contact_nrd/g1_locomotion/models/   training record of the released G1 3T (rev cba82611)
+  contact_nrd/so101_push_t/           push-T test set (contact labels, rev d68fa3c4) and the test record of the
+                                      two scripted-push 3T (rev 881735e8)
   so101_push_rl/nrd/rot_sc8_s61/      the push-T 3T (the model used for PPO, rev 5ea250d5)
   contact_nrd/arch_rescore/           local rescoring of the release: per-shot pool rollouts and per-episode
-                                      G1 whole-episode errors (rev 8eaa4e05, tag nrd-access-2026)
+                                      G1 whole-episode errors (rev 881735e8, tag nrd-access-2026)
 
 Every value is recomputed from these records with numpy and the standard library. Checkpoints are read with a
 restricted unpickler (no torch): the push-T 3T only for its stored per-episode validation errors, the 3M and 1T
@@ -23,7 +26,7 @@ from .common import eq, load_json, num, path
 
 A = "contact_nrd/arch_ablation"
 R = "contact_nrd/arch_rescore"
-T3 = "Table 3 (tab:architecture)"
+T2 = "Table 2 (tab:architecture)"
 F2 = "Fig. 2 (fig:architecture) caption"
 VA, VB, VC, VE, VF = (f"Sec. VI-{s} text" for s in "ABCEF")
 APP = "Appendix A text"
@@ -121,7 +124,7 @@ def run(data_dir):
     K = {c: hkeys(H[c]) for c in CASES[:3]}
     mm = 1e3
 
-    # ---------------- Table 3: ball, pool, push-T (median / p95 at the target time) ----------------
+    # ---------------- Table 2: ball, pool, push-T (median / p95 at the target time) ----------------
     table_t = {"bouncing_ball": 1.7, "pool": 2.0, "so101_push_t": 4.0}
     printed = {"bouncing_ball": ["0.90 / 2.09", "1.77 / 4.46", "7.37 / 18.12", "8.83 / 23.20"],
                "pool": ["0.69 / 2.41", "1.20 / 4.15", "3.11 / 9.44", "5.37 / 15.40"],
@@ -129,22 +132,22 @@ def run(data_dir):
     name = {"bouncing_ball": "ball, position at 1.7 s", "pool": "pool, ball B at 2 s", "so101_push_t": "push-T, T at 4 s"}
     for c, count in [("bouncing_ball", "1,800"), ("pool", "4,800"), ("so101_push_t", "1,000")]:
         h = H[c]
-        rows.append(eq(f"{c}_shots", f"{T3}, {name[c]}: test episodes", count, h["shots"]))
+        rows.append(eq(f"{c}_shots", f"{T2}, {name[c]}: test episodes", count, h["shots"]))
         for lab, p in zip(LAB, printed[c]):
             pm, pp = p.split(" / ")
             k = K[c][lab]
-            rows.append(num(f"{c}_{lab}_med", f"{T3}, {name[c]}, {lab}, median (mm)", pm, at(h, k, table_t[c]), mm))
-            rows.append(num(f"{c}_{lab}_p95", f"{T3}, {name[c]}, {lab}, p95 (mm)", pp, at(h, k, table_t[c], "p95"), mm))
+            rows.append(num(f"{c}_{lab}_med", f"{T2}, {name[c]}, {lab}, median (mm)", pm, at(h, k, table_t[c]), mm))
+            rows.append(num(f"{c}_{lab}_p95", f"{T2}, {name[c]}, {lab}, p95 (mm)", pp, at(h, k, table_t[c], "p95"), mm))
 
     # rest rows (median at the last model step before the earliest contact)
     for c, t_p, printed_r, what in [("pool", "0.20", ["0.0004", "0.0004", "0.05", "0.39"], "pool, ball B at rest"),
                                     ("so101_push_t", "0.72", ["0.0013", "0.0023", "0.07", "0.30"], "push-T, T at rest")]:
         h = H[c]
         t0 = rest_time(h)
-        rows.append(num(f"{c}_rest_t", f"{T3}, {what}: time of the last model step before the earliest contact (s)",
+        rows.append(num(f"{c}_rest_t", f"{T2}, {what}: time of the last model step before the earliest contact (s)",
                         t_p, t0))
         for lab, p in zip(LAB, printed_r):
-            rows.append(num(f"{c}_rest_{lab}", f"{T3}, {what}, {lab}, median (mm)", p, at(h, K[c][lab], t0), mm))
+            rows.append(num(f"{c}_rest_{lab}", f"{T2}, {what}, {lab}, median (mm)", p, at(h, K[c][lab], t0), mm))
 
     # pool: share of shots shifted toward the coming impact side (per-shot rollouts of the local rescoring)
     z = np.load(path(d, f"{R}/ballpool/out/pool_rollouts_local.npz"), allow_pickle=False)
@@ -163,37 +166,32 @@ def run(data_dir):
         shift[lab] = mm * np.median(np.abs(dy))
         signs[lab] = len(set(np.sign(dy).tolist()))
     for lab, p in zip(LAB, ["50", "50", "84", "83"]):
-        rows.append(num(f"pool_share_{lab}", f"{T3}, pool, shots shifted toward the impact side at 0.20 s, {lab} (%)",
+        rows.append(num(f"pool_share_{lab}", f"{T2}, pool, shots shifted toward the impact side at 0.20 s, {lab} (%)",
                         p, share[lab]))
     for lab in ["3T", "3M"]:
-        rows.append(eq(f"pool_onesign_{lab}", f"{T3} note b, pool, {lab}: drift has one sign in all shots",
+        rows.append(eq(f"pool_onesign_{lab}", f"{T2} note b, pool, {lab}: drift has one sign in all shots",
                        "one sign", "one sign" if signs[lab] == 1 else f"{signs[lab]} signs"))
-    per_side = {int((side > 0).sum()), int((side < 0).sum())}
-    rows.append(eq("pool_per_side", f"{T3} note b: test shots to each side", "2,400",
-                   per_side.pop() if len(per_side) == 1 else str(sorted(per_side))))
 
     # ---------------- G1 ----------------
     g3 = load_json(d, f"{A}/g1_locomotion/other_results/test_scores_g1_locomotion_3t_s61.json")
     stat = "windows/1.0/robot/pos_m/p95"
     rep = g3["released_3t_seed61"]["motion_report"]
     scale = {t["stat"]: (t["scale"], t["weight"]) for t in rep["score_terms"]}
-    g1 = {"3T": rep["score_terms"][[t["stat"] for t in rep["score_terms"]].index(stat)]["value"],
-          "3T s62": next(t["value"] for t in g3["released_3t_seed62"]["motion_report"]["score_terms"]
-                         if t["stat"] == stat)}
+    g1 = {"3T": rep["score_terms"][[t["stat"] for t in rep["score_terms"]].index(stat)]["value"]}
     test_motion = {"3T": g3["released_3t_seed61"]["motion_score"]}
     for lab in ["3M", "1T", "1M"]:
         r = next(iter(load_json(d, f"{A}/g1_locomotion/test_scores_g1_locomotion_{lab.lower()}_s61.json")["runs"].values()))
         g1[lab] = r["motion_terms"][stat] * scale[stat][0]             # stored as value / scale
         test_motion[lab] = r["motion_score"]
-    rows.append(eq("g1_episodes", f"{T3}, G1: all test episodes", "3,608", rep["episodes"]))
+    rows.append(eq("g1_episodes", f"{T2}, G1: all test episodes", "3,608", rep["episodes"]))
     for lab, p in zip(LAB, ["61.8", "101.1", "38.7", "47.8"]):
-        rows.append(num(f"g1_1s_{lab}", f"{T3}, G1, root position, 1 s windows, p95, {lab} (mm)", p, g1[lab], mm))
+        rows.append(num(f"g1_1s_{lab}", f"{T2}, G1, root position, 1 s windows, p95, {lab} (mm)", p, g1[lab], mm))
 
     zg = np.load(path(d, f"{R}/pusht_g1/out/horizon_g1.npz"), allow_pickle=False)
     hs = zg["horizons_s"]
     fams = [str(f) for f in zg["families"]]
     task = [fams.index("nominal"), fams.index("difficult")]
-    gk = {"3T": "3t_seed61", "3T s62": "3t_seed62", "3M": "3m_seed61", "1T": "1t_seed61", "1M": "1m_seed61"}
+    gk = {"3T": "3t_seed61", "3M": "3m_seed61", "1T": "1t_seed61", "1M": "1m_seed61"}
     curve, n_full, n_task = {}, set(), set()
     for lab, k in gk.items():
         fam, full = zg[f"{k}/family"], zg[f"{k}/full"].astype(bool)
@@ -205,20 +203,10 @@ def run(data_dir):
     full_len = sorted({float(zg["length_s"][i]) for i in task})
     n_full = n_full.pop() if len(n_full) == 1 else str(sorted(n_full))
     n_task = n_task.pop() if len(n_task) == 1 else str(sorted(n_task))
-    rows.append(eq("g1_full_n", f"{T3}, G1 whole-episode rollouts: full-length task episodes", "1,929", n_full))
+    rows.append(eq("g1_full_n", f"{T2}, G1 whole-episode rollouts: full-length task episodes", "1,929", n_full))
     for lab, p in zip(LAB, ["90.5", "243.0", "60.2", "72.3"]):
-        rows.append(num(f"g1_10s_{lab}", f"{T3}, G1, whole-episode root position after 10 s, median, {lab} (mm)",
+        rows.append(num(f"g1_10s_{lab}", f"{T2}, G1, whole-episode root position after 10 s, median, {lab} (mm)",
                         p, curve[lab][ti[10.0]], mm))
-
-    # caption: 3T seed 62
-    for c, p in [("bouncing_ball", "0.90 / 2.09"), ("pool", "0.64 / 2.52")]:
-        pm, pp = p.split(" / ")
-        rows.append(num(f"{c}_s62_med", f"{T3} caption, 3T seed 62, {c}, median (mm)", pm,
-                        at(H[c], "3t_seed62", table_t[c]), mm))
-        rows.append(num(f"{c}_s62_p95", f"{T3} caption, 3T seed 62, {c}, p95 (mm)", pp,
-                        at(H[c], "3t_seed62", table_t[c], "p95"), mm))
-    rows.append(num("g1_1s_s62", f"{T3} caption, 3T seed 62, G1 after 1 s (mm)", "63.3", g1["3T s62"], mm))
-    rows.append(num("g1_10s_s62", f"{T3} caption, 3T seed 62, G1 after 10 s (mm)", "92.3", curve["3T s62"][ti[10.0]], mm))
 
     # ---------------- Fig. 2 caption, panels (a)-(d) ----------------
     cb = H["bouncing_ball"]["contacts_s"]
@@ -228,10 +216,19 @@ def run(data_dir):
     hp = H["so101_push_t"]
     rows.append(eq("fig_c_contact_n", f"{F2} (c): episodes with a recorded arm-T contact", "824", hp["contacts_s"]["pair0"]["shots"]))
     rows.append(eq("fig_c_episodes", f"{F2} (c): test episodes", "1,000", hp["shots"]))
-    med3 = np.array(hp["models"][K["so101_push_t"]["3T"]]["pos_m"]["median"])
-    jump = int(np.argmax(med3[1:] / med3[:-1])) + 1                  # largest step-up of the 3T median curve
-    rows.append(num("fig_c_step", f"{F2} (c): time at which the median error steps (3T, largest step-up) (s)",
-                    "1.54", (jump + 1) * hp["dt"]))
+    for lab in ["3T", "3M"]:
+        med = np.array(hp["models"][K["so101_push_t"][lab]]["pos_m"]["median"])
+        jump = int(np.argmax(med[1:] / med[:-1])) + 1                # largest step-up of the median curve
+        rows.append(num(f"fig_c_step{'' if lab == '3T' else '_3M'}",
+                        f"{F2} (c): time at which the median error steps ({lab}, largest step-up) (s)",
+                        "1.54", (jump + 1) * hp["dt"]))
+    # arm-T contact start of each test episode from the contact labels of the test set (record step of system.json)
+    arm_t = np.load(path(d, "contact_nrd/so101_push_t/test/unified_data.npz"), allow_pickle=False)["contacts"][:, :, 0]
+    rec = load_json(d, "contact_nrd/so101_push_t/test/system.json")["record_step_s"]
+    start = np.where(arm_t.any(axis=1), arm_t.argmax(axis=1) * rec, np.inf)
+    half = next(k * hp["dt"] for k in range(1, 10 ** 4) if 2 * np.sum(start < k * hp["dt"] - 1e-9) >= len(start))
+    rows.append(num("fig_c_half", f"{F2} (c): first model step at which half of all test episodes have had the "
+                    "arm-T contact (s)", "1.54", half))
     rows.append(eq("fig_d_full", f"{F2} (d): full-length task episodes", "1,929", n_full))
     rows.append(eq("fig_d_task", f"{F2} (d): task episodes", "2,000", n_task))
     rows.append(num("fig_d_len", f"{F2} (d): full length of a task episode (s)", "10", full_len[0] if len(full_len) == 1 else -1))
@@ -269,12 +266,19 @@ def run(data_dir):
     rc3 = load_json(d, "contact_nrd/g1_locomotion/models/seed61_training/run_config.json")["config"]
     rows.append(eq("updates_3t_run", f"{VA}: length of one 3T run (released G1 3T, seed 61: collision + cotrain "
                    "updates)", "150,000", rc3["collision"]["updates"] + rc3["cotrain"]["updates"]))
+    rows.append(eq("updates_3t_collision", f"{VA}: collision updates of one 3T run (released G1 3T, seed 61)", "30,000",
+                   rc3["collision"]["updates"]))
+    rows.append(eq("updates_3t_cotrain", f"{VA}: co-training updates of one 3T run (released G1 3T, seed 61)",
+                   "120,000", rc3["cotrain"]["updates"]))
     short = {"bouncing_ball": "ball", "pool": "pool", "so101_push_t": "push-T", "g1_locomotion": "G1"}
-    two = [short[c] for c in CASES if sum(1 for k in allh[c]["models"] if k.startswith("3t")) == 2]
+    n3t = {c: sum(1 for k in allh[c]["models"] if k.startswith("3t")) for c in CASES}
+    # push-T: the scripted-push 3T of Sec. V (the 3T of Table 2 is the model used for PPO, note c)
+    n3t["so101_push_t"] = len(load_json(d, "contact_nrd/so101_push_t/results/test_seed61_seed62.json")["models"])
+    two = [short[c] for c in CASES if n3t[c] == 2]
     one = all(sum(1 for k in allh[c]["models"] if k.startswith(lab.lower())) == 1
               for c in CASES for lab in ["3M", "1T", "1M"])
-    rows.append(eq("seeds", f"{VA}: training seeds (ball, pool, push-T, G1): systems whose 3T has two; 3M, 1T, 1M",
-                   "3T two in ball, pool, G1; others one",
+    rows.append(eq("seeds", f"{VA}: training seeds (ball, pool, push-T, G1): systems whose 3T has two (push-T: the "
+                   "scripted-push NRDs of Sec. V); 3M, 1T, 1M", "3T two in ball, pool, push-T, G1; others one",
                    f"3T two in {', '.join(two)}; others {'one' if one else 'not one'}"))
 
     # trunk shapes and linear paths, from the tensor shapes of the released checkpoints
@@ -299,7 +303,7 @@ def run(data_dir):
     rows.append(eq("layers_1t", f"{VA}: 1T, Transformer layers (ball, pool, push-T, G1)", "six layers",
                    f"{words[layers1t.pop()]} layers" if len(layers1t) == 1 else str(sorted(layers1t))))
     lin1m = {bool(load_json(d, run_dir(c, "1M") + "/manifest.json")["sizes"].get("linear")) for c in CASES}
-    rows.append(eq("note_a_marks", f"{T3} note a marks (ball, pool, push-T, G1 rows): linear path in the 1M, "
+    rows.append(eq("note_a_marks", f"{T2} note a marks (ball, pool, push-T, G1 rows): linear path in the 1M, "
                    "none in the 1T", "1M yes, 1T no",
                    f"1M {'yes' if lin1m == {True} else lin1m}, 1T {'no' if lin1t == {False} else lin1t}"))
 
@@ -321,12 +325,9 @@ def run(data_dir):
     rows.append(num("txt_pool_s0", f"{VB}: pool, the same step from the per-shot rollouts (s)", "0.20",
                     s0 * float(z["dt"])))
     hpt = H["so101_push_t"]
-    rows.append(num("txt_pusht_rest_t", f"{VB}: push-T, last model step before the earliest arm-T contact (s)", "0.72",
-                    rest_time(hpt)))
-    rows.append(eq("txt_pusht_episodes", f"{VB}: push-T test episodes", "1,000", hpt["shots"]))
-    for lab, p in [("3T", "0.0013"), ("3M", "0.0023"), ("1T", "0.07"), ("1M", "0.30")]:
-        rows.append(num(f"txt_pusht_rest_{lab}", f"{VB}: push-T, T at 0.72 s, median, {lab} (mm)", p,
-                        at(hpt, K["so101_push_t"][lab], rest_time(hpt)), mm))
+    rest = {lab: at(hpt, K["so101_push_t"][lab], rest_time(hpt)) for lab in LAB}
+    rows.append(eq("txt_pusht_rest_same", f"{VB}: push-T, T at rest: the same difference (3T and 3M below 1T and 1M)",
+                   "same", "same" if max(rest["3T"], rest["3M"]) < min(rest["1T"], rest["1M"]) else "differs"))
 
     # ---------------- Sec. VI-C text ----------------
     val = {c: {lab: (at(H[c], K[c][lab], table_t[c]), at(H[c], K[c][lab], table_t[c], "p95")) for lab in LAB}
@@ -334,71 +335,82 @@ def run(data_dir):
     for c in table_t:
         for j, s in enumerate(["median", "p95"]):
             o = sorted(LAB, key=lambda lab: val[c][lab][j])
-            rows.append(eq(f"rank1_{c}_{s}", f"{VC} (and Sec. VI intro): lowest {s} error, {c}", "3T", o[0]))
+            rows.append(eq(f"rank1_{c}_{s}", f"{VC}: lowest {s} error, {c}", "3T", o[0]))
             if c != "so101_push_t":
                 rows.append(eq(f"rank2_{c}_{s}", f"{VC}: second lowest {s} error, {c}", "3M", o[1]))
-    for cid, p, c, lab, j in [("ball_3T", "0.90", "bouncing_ball", "3T", 0), ("ball_1T", "7.37", "bouncing_ball", "1T", 0),
-                              ("ball_3M", "1.77", "bouncing_ball", "3M", 0), ("ball_1M", "8.83", "bouncing_ball", "1M", 0),
-                              ("pool_3T", "0.69", "pool", "3T", 0), ("pool_1T", "3.11", "pool", "1T", 0),
-                              ("pool_3M", "1.20", "pool", "3M", 0), ("pool_1M", "5.37", "pool", "1M", 0)]:
+    for cid, p, c, lab, j in [("ball_3T", "0.90", "bouncing_ball", "3T", 0), ("ball_1T", "7.37", "bouncing_ball", "1T", 0)]:
         rows.append(num(f"txt_{cid}", f"{VC}: {c}, median, {lab} (mm)", p, val[c][lab][j], mm))
-    rows.append(num("txt_pool_3T_s62", f"{VC}: pool, median, 3T second seed (mm)", "0.64",
-                    at(H["pool"], "3t_seed62", 2.0), mm))
+    rows.append(num("txt_pool_ratio_1T", f"{VC}: pool, ball B at 2 s, 1T median / 3T median", "4.5",
+                    val["pool"]["1T"][0] / val["pool"]["3T"][0]))
     pt = val["so101_push_t"]
     r_med = sorted(pt[lab][0] / pt["3T"][0] for lab in ["1T", "1M"])
     r_p95 = {lab: pt[lab][1] / pt["3T"][1] for lab in ["1T", "1M"]}
     rows.append(num("txt_pusht_ratio_med_lo", f"{VC}: push-T, one-network median / 3T median, lower", "2.4", r_med[0]))
     rows.append(num("txt_pusht_ratio_med_hi", f"{VC}: push-T, one-network median / 3T median, higher", "2.5", r_med[1]))
-    rows.append(num("txt_pusht_1M_med", f"{VC}: push-T, median, 1M (lower end of 1.06-1.09; mm)", "1.06", pt["1M"][0], mm))
-    rows.append(num("txt_pusht_1T_med", f"{VC}: push-T, median, 1T (upper end of 1.06-1.09; mm)", "1.09", pt["1T"][0], mm))
-    rows.append(num("txt_pusht_3T_med", f"{VC}: push-T, median, 3T (mm)", "0.44", pt["3T"][0], mm))
     for lab in ["1T", "1M"]:
         rows.append(num(f"txt_pusht_ratio_p95_{lab}", f"{VC}: push-T, p95 / 3T p95, {lab}", "1.3", r_p95[lab]))
-    rows.append(num("txt_pusht_1T_p95", f"{VC}: push-T, p95, 1T (lower end of 3.04-3.08; mm)", "3.04", pt["1T"][1], mm))
-    rows.append(num("txt_pusht_1M_p95", f"{VC}: push-T, p95, 1M (upper end of 3.04-3.08; mm)", "3.08", pt["1M"][1], mm))
-    rows.append(num("txt_pusht_3T_p95", f"{VC}: push-T, p95, 3T (mm)", "2.35", pt["3T"][1], mm))
     for j, s in enumerate(["median", "p95"]):
         rows.append(eq(f"txt_pusht_largest_{s}", f"{VC}: push-T, largest {s} error of the four", "3M",
                        max(LAB, key=lambda lab: pt[lab][j])))
-    rows.append(num("txt_pusht_3M_med", f"{VC}: push-T, median, 3M (mm)", "4.68", pt["3M"][0], mm))
-    rows.append(num("txt_pusht_3M_p95", f"{VC}: push-T, p95, 3M (mm)", "42.62", pt["3M"][1], mm))
 
     # ---------------- Sec. VI-E text (G1) ----------------
     rows.append(eq("txt_g1_episodes", f"{VE}: G1, all test episodes", "3,608", rep["episodes"]))
-    rows.append(eq("txt_g1_task", f"{VE}: G1 task episodes (Table 2 set)", "2,000",
+    rows.append(eq("txt_g1_task", f"{VE}: G1 task episodes (used in Sec. V-C)", "2,000",
                    int(rep["families"]["nominal"]["episodes"] + rep["families"]["difficult"]["episodes"])))
-    for lab, p in [("3T", "61.8"), ("3T s62", "63.3"), ("1T", "38.7"), ("1M", "47.8")]:
-        rows.append(num(f"txt_g1_1s_{lab.replace(' ', '_')}", f"{VE}: G1, p95 root error after 1 s, {lab} (mm)", p, g1[lab], mm))
-    rows.append(eq("txt_g1_lowest_1s", f"{VE} (and Sec. VI intro): G1, lowest 1 s p95 of the four", "1T",
-                   min(LAB, key=lambda lab: g1[lab])))
-    rows.append(eq("txt_g1_lowest_10s", f"{VE} (and Sec. VI intro): G1, lowest whole-episode median after 10 s", "1T",
-                   min(LAB, key=lambda lab: curve[lab][ti[10.0]])))
-    lo = np.minimum(curve["3T"], curve["3T s62"])
+    for lab, p in [("3T", "61.8"), ("1T", "38.7")]:
+        rows.append(num(f"txt_g1_1s_{lab}", f"{VE}: G1, p95 root error after 1 s, {lab} (mm)", p, g1[lab], mm))
+    rows.append(eq("txt_g1_lower_1s", f"{VE}: G1, lower 1 s p95 of the 3T and the 1T", "1T",
+                   min(["3T", "1T"], key=lambda lab: g1[lab])))
+    rows.append(eq("txt_g1_lower_10s", f"{VE}: G1, lower whole-episode median after 10 s of the 3T and the 1T", "1T",
+                   min(["3T", "1T"], key=lambda lab: curve[lab][ti[10.0]])))
     after = hs >= 0.2 - 1e-9
-    rows.append(num("txt_g1_1T_excess", f"{VE}: G1, 1T median above the lower 3T seed from 0.2 s on, at most (%)", "3",
-                    100 * (np.max(curve["1T"][after] / lo[after]) - 1)))
-    below = curve["1T"] < lo
-    j = len(below)
-    while j > 0 and below[j - 1]:
-        j -= 1
-    rows.append(num("txt_g1_1T_below", f"{VE}: G1, 1T below both 3T seeds at every horizon from (s)", "0.76",
-                    hs[j] if j < len(hs) else -1))
+    above = hs[after][curve["1T"][after] >= curve["3T"][after]]
+    rows.append(eq("txt_g1_1T_below", f"{VE}: G1, 1T median below the 3T median at every horizon from 0.2 s on",
+                   "below", "below" if len(above) == 0 else f"not below at {above[0]:.2f} s"))
     for t, p in [(2.0, "0.55"), (5.0, "0.59"), (10.0, "0.67")]:
         rows.append(num(f"txt_g1_ratio_{t:g}", f"{VE}: G1, 1T / 3T whole-episode median after {t:g} s", p,
                         curve["1T"][ti[t]] / curve["3T"][ti[t]]))
-    rows.append(num("txt_g1_10s_1T", f"{VE}: G1, whole-episode median after 10 s, 1T (mm)", "60.2", curve["1T"][ti[10.0]], mm))
-    rows.append(num("txt_g1_10s_3T", f"{VE}: G1, whole-episode median after 10 s, 3T (mm)", "90.5", curve["3T"][ti[10.0]], mm))
 
-    # ---------------- Sec. VI-F text (trunk ratios, 3M / 3T) ----------------
-    for cid, p, v in [("ball", "1.97", val["bouncing_ball"]["3M"][0] / val["bouncing_ball"]["3T"][0]),
-                      ("pool", "1.74", val["pool"]["3M"][0] / val["pool"]["3T"][0]),
-                      ("pusht_med", "10.6", pt["3M"][0] / pt["3T"][0]),
-                      ("pusht_p95", "18.1", pt["3M"][1] / pt["3T"][1]),
-                      ("g1_1s_p95", "1.6", g1["3M"] / g1["3T"]),
-                      ("g1_whole_1s", "4.4", curve["3M"][ti[1.0]] / curve["3T"][ti[1.0]]),
+    # ---------------- Sec. VI-F text (trunks: 3M against 3T) ----------------
+    # every error of the system's main Table 2 row(s): ball, pool, push-T median and p95; G1 1 s p95 and 10 s median
+    errs = {c: {lab: val[c][lab] for lab in ["3T", "3M"]} for c in table_t}
+    errs["g1_locomotion"] = {lab: (g1[lab], curve[lab][ti[10.0]]) for lab in ["3T", "3M"]}
+    what = {c: "median and p95" for c in table_t}
+    what["g1_locomotion"] = "1 s p95 and 10 s median"
+    for c, e in errs.items():
+        rows.append(eq(f"trunk_less_{c}", f"{VF}: {short[c]}, 3M less accurate than the 3T (Table 2, {what[c]})",
+                       "less accurate",
+                       "less accurate" if all(a > b for a, b in zip(e["3M"], e["3T"])) else "not in every error"))
+    for cid, p, v in [("g1_whole_1s", "4.4", curve["3M"][ti[1.0]] / curve["3T"][ti[1.0]]),
                       ("g1_whole_5s", "2.8", curve["3M"][ti[5.0]] / curve["3T"][ti[5.0]]),
                       ("g1_whole_10s", "2.7", curve["3M"][ti[10.0]] / curve["3T"][ti[10.0]])]:
         rows.append(num(f"trunk_{cid}", f"{VF}: 3M / 3T, {cid.replace('_', ' ')}", p, v))
+
+    # ---------------- Abstract, Sec. I, Sec. X: the same pool, ball, and G1 values ----------------
+    intro = "Sec. I text"
+    for wid, where in [("abs", "Abstract"), ("intro", intro), ("concl", "Sec. X (conclusion) text")]:
+        rows.append(num(f"{wid}_pool_share_lo", f"{where}: pool, one-network share toward the impact side, lower (%)",
+                        "83", min(share["1T"], share["1M"])))
+        rows.append(num(f"{wid}_pool_share_hi", f"{where}: pool, one-network share toward the impact side, higher (%)",
+                        "84", max(share["1T"], share["1M"])))
+        lab50 = ("share for the three-network models (3T and 3M; %)" if wid == "intro" else
+                 "50% chance level, equal to the share of the three-network models (3T and 3M; %)")
+        rows.append(num(f"{wid}_pool_share_3", f"{where}: pool, {lab50}", "50",
+                        share["3T"] if abs(share["3T"] - share["3M"]) < 1e-9 else -1))
+        for lab in ["3T", "3M"]:
+            rows.append(num(f"{wid}_pool_rest_{lab}", f"{where}: pool, ball B at rest, median, three networks, {lab} (mm)",
+                            "0.0004", at(hpool, K["pool"][lab], rest_time(hpool)), mm))
+    rows.append(eq("intro_pool_shots", f"{intro}: pool test shots", "4,800", n))
+    rows.append(num("intro_pool_shift_lo", f"{intro}: pool, one-network sideways shift at the median, lower (mm)", "0.04",
+                    min(shift["1T"], shift["1M"])))
+    rows.append(num("intro_pool_shift_hi", f"{intro}: pool, one-network sideways shift at the median, higher (mm)", "0.18",
+                    max(shift["1T"], shift["1M"])))
+    for lab, p in [("3T", "0.90"), ("1T", "7.37")]:
+        rows.append(num(f"intro_ball_{lab}", f"{intro}: ball at 1.7 s, median, {lab} (mm)", p, val["bouncing_ball"][lab][0], mm))
+    for lab, p in [("1T", "38.7"), ("3T", "61.8")]:
+        rows.append(num(f"intro_g1_1s_{lab}", f"{intro}: G1, p95 root error after 1 s, {lab} (mm)", p, g1[lab], mm))
+    rows.append(eq("concl_ball_lower", "Sec. X (conclusion) text: ball at the end of the shot, lower median error of the "
+                   "3T and the 1T", "3T", min(["3T", "1T"], key=lambda lab: val["bouncing_ball"][lab][0])))
 
     # ---------------- Appendix A ----------------
     rc = load_json(d, "so101_push_rl/nrd/rot_sc8_s61/run_config.json")
@@ -425,7 +437,7 @@ def run(data_dir):
     rows.append(num("app_pusht_val_med_3T", f"{APP}: push-T validation median at 4 s, 3T (mm)", "1.53", np.median(e3), mm))
     val_p95 = {**{lab: pv[lab][1] for lab in pv}, "3T": 1e3 * np.percentile(e3, 95)}
     test_p95 = {lab: pt[lab][1] for lab in LAB}
-    rows.append(eq("app_pusht_order", f"{APP}: push-T, order of the p95 errors at 4 s, validation against test",
+    rows.append(eq("app_pusht_order", f"{APP} (and {VC}): push-T, order of the p95 errors at 4 s, validation against test",
                    "differs", "differs" if order(val_p95) != order(test_p95) else "same"))
     # G1: validation scores of the stored checkpoints (score without contact-event terms, the test scores' terms)
     cpl = load_json(d, "contact_nrd/g1_locomotion/models/seed61_training/complete.json")

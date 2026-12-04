@@ -1,20 +1,25 @@
 """Go2 on sand: printed values recomputed from the released records.
 
 Scope: Sec. VIII-B (results_hardware.tex, Go2 subsection) with Table tab:go2 and the captions of Figs. fig:go2 and
-fig:go2-real; Appendix B (app:sel-go2, app:sel-tracker); the Go2 rows of Tables tab:dynamics and tab:cases and their
-text; the robot block of Table tab:architecture-policies and the robot paragraph of Sec. VI; and the robot crossing
-times in the abstract, the introduction, the conclusion, the discussion and the Fig. 1 label.
+fig:go2-real; Appendix B (app:sel-go2, app:sel-tracker); the Go2 text of Sec. V-C; the Go2 row of Table tab:cases;
+the robot block of Table tab:architecture-policies and the robot paragraph of Sec. VI-E; and the robot crossing times
+in the abstract, the introduction, the conclusion, the discussion and the Fig. 1 label.
 
 Records (HF uwsbel/NeDM, go2_sand_finetune/):
-  eval/eval_suite_v2/      held-out Chrono suite (suite_v2.json, results/decision_q1.json, results/episodes_q1.json)
-  eval/selection/          selection rules v1-v3 and their results
+  arch_ablation/heldout_suite/   held-out Chrono suite run 'ablq3t' of the released policy (abl3tctl_s81 = 3T, PPO
+                                 seed 81): decision_ablq3t.json, episodes_ablq3t.json, RELEASE.json, logs/
+  eval/eval_suite_v2/suite_v2.json   held-out suite design (commands, repeats, thresholds, uneven-bed recipe)
+  arch_ablation/selection_suite/ MuJoCo rigid check (rigid_results_ablsel1.json), candidates_abl.json
+  arch_ablation/deploy_rigid/    C++ deployment-stack runs in MuJoCo of the released policy
+  arch_ablation/ppo/             PPO runs of the four variants (seed 81): config.json, recipe.json, training log
   nrd/gates/, nrd/reports/ NRD acceptance gate (gate_results.json, gate_verdict.json of four seeds, waiver)
-  nrd/fresh_b/, policy/v2n_s81/run/, data/   NRD and PPO run records, split manifest, plan statistics, system.json
-  eval/mechanism/, eval/rigid_check/          failure mechanism, rigid-ground and C++ deploy checks
+  nrd/fresh_b/, data/      NRD run records, split manifest, plan statistics, system.json
+  eval/mechanism/          failure mechanism
   robot_20261124/          robot session of 2026-11-24 (tracker CSVs, processing script, processed outputs, session.json)
 GitHub harryzhang1018/legged_rl_deploy @ 4797c1b0: deploy ONNX and config.yaml of the five robot policies.
 """
 import csv
+import datetime
 import hashlib
 import json
 import re
@@ -28,11 +33,14 @@ from .common import eq, load_json, num, path
 
 G = "go2_sand_finetune/"
 ROBOT = G + "robot_20261124/"
+HO = G + "arch_ablation/heldout_suite/"
 DEPLOY = "github/harryzhang1018/legged_rl_deploy/policies/go2/"
 PACKAGES = {"Base": "unitree_rl_mjlab", "1M": "nrd_finetune_lateral_arch1m_seed81",
             "1T": "nrd_finetune_lateral_arch1t_seed81", "3M": "nrd_finetune_lateral_arch3m_seed81",
             "3T": "nrd_finetune_lateral_arch3t_seed81"}
 FT = ("1M", "1T", "3M", "3T")                     # fine-tuned robot policies
+REL = "abl3tctl_s81"                               # the released policy: 3T, first PPO run (seed 81)
+PPO_RUNS = {"3T": "go2ppo_3t_ctl_s81", "3M": "go2ppo_3m_s81", "1T": "go2ppo_1t_s81", "1M": "go2ppo_1m_s81"}
 REAL = (("medium", "flat"), ("medium", "relief"), ("firm", "relief"))
 CELL = {("medium", "flat"): "medium flat", ("medium", "relief"): "medium uneven", ("firm", "relief"): "firm uneven"}
 
@@ -48,42 +56,57 @@ def near(cid, where, printed, value, step):
             "ok": float(printed) == r}
 
 
+def claim(cid, where, ok, detail):
+    """A worded claim checked from the records: printed 'yes', recomputed 'yes'/'no' plus the numbers behind it."""
+    r = eq(cid, where, "yes", "yes" if ok else "no")
+    r["recomputed"] = f"{r['recomputed']} ({detail})"
+    return r
+
+
+def released_onnx(d):
+    return next(r["onnx_sha256"] for r in load_json(d, HO + "RELEASE.json")["released"] if r["name"] == REL)
+
+
 # ----------------------------------------------------------------------------------------- held-out Chrono suite
 def heldout(d):
     rows = []
-    dec = load_json(d, G + "eval/eval_suite_v2/results/decision_q1.json")
-    eps = load_json(d, G + "eval/eval_suite_v2/results/episodes_q1.json")["episodes"]
+    dec = load_json(d, HO + "decision_ablq3t.json")
+    eps = load_json(d, HO + "episodes_ablq3t.json")["episodes"]
     suite = load_json(d, G + "eval/eval_suite_v2/suite_v2.json")
     B, P = dec["blocks"], dec["planned_e1_s"]
-    T, W = "Table 8 (tab:go2)", "Sec. VIII-B held-out text"
+    T, W = "Table 7 (tab:go2)", "Sec. VIII-B held-out text"
 
     def blk(role, cell, r):
         return B[f"r{r}|{role}|{cell[0]}|{cell[1]}"]
 
-    printed = {("medium", "flat"): ("120.2", "12.9", "0.11"), ("medium", "relief"): ("130.7", "45.9", "0.35"),
-               ("firm", "relief"): ("94.9", "15.1", "0.16")}
+    sha = _sha(path(d, G + "eval/eval_suite_v2/suite_v2.json"))
+    rows.append(claim("heldout.suite_file", f"{W}: the run used the suite of suite_v2.json (SHA-256 in the decision "
+                      "and episode records)", dec["suite_sha256"] == sha and {e["record_suite_sha256"] for e in eps} == {sha},
+                      f"suite_v2.json {sha[:8]}, decision {dec['suite_sha256'][:8]}"))
+    printed = {("medium", "flat"): ("120.2", "14.8", "0.12"), ("medium", "relief"): ("130.7", "45.3", "0.35"),
+               ("firm", "relief"): ("96.9", "13.8", "0.14")}
     for c in REAL:
         b = statistics.fmean(blk("teacher", c, r)["e1"] for r in range(3))
-        f = statistics.fmean(blk("V2n_s81", c, r)["e1"] for r in range(3))
+        f = statistics.fmean(blk(REL, c, r)["e1"] for r in range(3))
         pb, pf, pr = printed[c]
         rows += [num(f"heldout.{c[0]}_{c[1]}.base", f"{T}, {CELL[c]}, base (s)", pb, b),
                  num(f"heldout.{c[0]}_{c[1]}.ft", f"{T}, {CELL[c]}, fine-tuned (s)", pf, f),
                  num(f"heldout.{c[0]}_{c[1]}.ratio", f"{T}, {CELL[c]}, ratio", pr, f / b)]
-    pairs = [(blk("teacher", c, r), blk("V2n_s81", c, r)) for c in REAL for r in range(3)]
+    pairs = [(blk("teacher", c, r), blk(REL, c, r)) for c in REAL for r in range(3)]
     ratio = sum(f["e1"] for _, f in pairs) / sum(b["e1"] for b, _ in pairs)
     better = sum(f["e1"] < b["e1"] for b, f in pairs)
-    for where in (f"{T}, realistic cells", f"{W} (0.214 of the base value)", "Sec. I introduction (0.214)"):
-        rows.append(num("heldout.ratio_realistic", where, "0.214", ratio))
-    rows += [eq("heldout.blocks_better", f"{T}, 9 of 9 blocks better", 9, better),
-             eq("heldout.blocks_total", f"{T}, 9 of 9 blocks (total)", 9, len(pairs)),
-             eq("heldout.blocks_better.text", f"{W}, less stuck time in each of the nine blocks", 9, better)]
+    for where in (f"{T}, realistic cells", f"{W} (0.213 of the base value)", "Sec. I introduction (0.213)"):
+        rows.append(num("heldout.ratio_realistic", where, "0.213", ratio))
+    rows += [eq("heldout.blocks_better.text", f"{W}, less stuck time in each of the nine realistic blocks", 9, better),
+             eq("heldout.blocks_total", "Fig. 4 (fig:go2) caption (b), nine realistic blocks", 9, len(pairs))]
     plus = sum(f["e1_plus"] for _, f in pairs) / sum(b["e1_plus"] for b, _ in pairs)
     minus = sum(f["e1_minus"] for _, f in pairs) / sum(b["e1_minus"] for b, _ in pairs)
-    rows += [num("heldout.ratio_plus_y", f"{W}, ratio toward +y", "0.31", plus),
-             num("heldout.ratio_minus_y", f"{W}, ratio toward -y", "0.11", minus)]
+    rows += [num("heldout.ratio_plus_y", f"{W}, ratio toward +y", "0.30", plus),
+             num("heldout.ratio_minus_y", f"{W}, ratio toward -y", "0.12", minus)]
     # lateral progress per unit command, from the segments of the episode records (realistic cells)
     prim = [e for e in eps if (e["soil"], e["bed"]) in REAL]
-    for role, pp, pm in (("teacher", "0.17", "0.21"), ("V2n_s81", "0.67", "0.94")):
+    prog = {}
+    for role, pp, pm in (("teacher", "0.17", "0.20"), (REL, "0.68", "0.94")):
         acc = {1: [0.0, 0.0], -1: [0.0, 0.0]}
         for e in prim:
             if e["role"] != role:
@@ -92,48 +115,60 @@ def heldout(d):
                 if s["axis"] == "lateral":
                     acc[int(s["sign"])][0] += s["progress_m"]
                     acc[int(s["sign"])][1] += s["commanded_m"]
+        prog[role] = (acc[1][0] / acc[1][1], acc[-1][0] / acc[-1][1])
         lab = "base" if role == "teacher" else "fine-tuned"
-        rows += [num(f"heldout.progress_plus.{role}", f"{T}, progress/command +y, {lab}", pp, acc[1][0] / acc[1][1]),
-                 num(f"heldout.progress_minus.{role}", f"{T}, progress/command -y, {lab}", pm, acc[-1][0] / acc[-1][1]),
-                 num(f"heldout.progress_plus.{role}.text", f"{W}, progress/command, {lab} (+y end of the range)", pp,
-                     acc[1][0] / acc[1][1]),
-                 num(f"heldout.progress_minus.{role}.text", f"{W}, progress/command, {lab} (-y end of the range)", pm,
-                     acc[-1][0] / acc[-1][1])]
+        rows += [num(f"heldout.progress_plus.{role}", f"{T}, progress/command +y, {lab}", pp, prog[role][0]),
+                 num(f"heldout.progress_minus.{role}", f"{T}, progress/command -y, {lab}", pm, prog[role][1])]
+    rows.append(claim("heldout.progress_rose", f"{W}, lateral progress per unit command rose in both directions",
+                      prog[REL][0] > prog["teacher"][0] and prog[REL][1] > prog["teacher"][1],
+                      f"+y {prog['teacher'][0]:.3f} -> {prog[REL][0]:.3f}, -y {prog['teacher'][1]:.3f} -> {prog[REL][1]:.3f}"))
     # soft stress cells: wrong-way segments toward -y and early stops
     soft = [e for e in eps if e["soil"] == "soft"]
-    for role, pw in (("teacher", 0), ("V2n_s81", 8)):
+    for role, pw in (("teacher", 0), (REL, 4)):
         segs = [s for e in soft if e["role"] == role for s in e["segments"] if s["axis"] == "lateral" and s["sign"] < 0]
         ww = sum(bool(s["wrong_way"]) for s in segs)
         lab = "base" if role == "teacher" else "fine-tuned"
         rows.append(eq(f"heldout.wrong_way_soft_minus.{role}", f"{T}, wrong-way segments, soft -y, {lab}", pw, ww))
-        if role == "V2n_s81":
+        if role == REL:
             rows += [eq("heldout.wrong_way_soft_minus.segments", f"{T}, wrong-way segments (of 16)", 16, len(segs)),
-                     eq("heldout.wrong_way_soft_minus.text", f"{W}, wrong way in 8 of 16 segments toward -y", 8, ww)]
-    early = {r: sum(e["early_termination"] for e in soft if e["role"] == r) for r in ("teacher", "V2n_s81")}
-    nsoft = sum(e["role"] == "V2n_s81" for e in soft)
-    rows += [eq("heldout.soft_early.ft", f"{W}, stopped early in 21 of 32 (fine-tuned)", 21, early["V2n_s81"]),
+                     eq("heldout.wrong_way_soft_minus.text", f"{W}, wrong way in 4 of 16 segments toward -y", 4, ww),
+                     eq("heldout.wrong_way_soft_minus.text_n", f"{W}, of 16 segments toward -y", 16, len(segs))]
+    early = {r: sum(e["early_termination"] for e in soft if e["role"] == r) for r in ("teacher", REL)}
+    nsoft = sum(e["role"] == REL for e in soft)
+    rows += [eq("heldout.soft_early.ft", f"{W}, stopped early in 15 of 32 (fine-tuned)", 15, early[REL]),
              eq("heldout.soft_early.n", f"{W}, of 32 soft episodes", 32, nsoft),
              eq("heldout.soft_early.base", f"{W}, base policy 16", 16, early["teacher"])]
     # power and action rate, means over the realistic episodes
-    pw = {r: statistics.fmean(e["mech_power_w"] for e in prim if e["role"] == r) for r in ("teacher", "V2n_s81")}
-    ar = {r: statistics.fmean(e["action_rate_rms"] for e in prim if e["role"] == r) for r in ("teacher", "V2n_s81")}
-    for where in (f"{T}, power (relative)", f"{W}, power 1.66 times"):
-        rows.append(num("heldout.power_ratio", where, "1.66", pw["V2n_s81"] / pw["teacher"]))
-    for where in (f"{T}, action rate (relative)", f"{W}, action rate 1.46 times"):
-        rows.append(num("heldout.action_rate_ratio", where, "1.46", ar["V2n_s81"] / ar["teacher"]))
+    pw = {r: statistics.fmean(e["mech_power_w"] for e in prim if e["role"] == r) for r in ("teacher", REL)}
+    ar = {r: statistics.fmean(e["action_rate_rms"] for e in prim if e["role"] == r) for r in ("teacher", REL)}
+    for where in (f"{T}, power (relative)", f"{W}, cost limit exceeded (1.64, power)"):
+        rows.append(num("heldout.power_ratio", where, "1.64", pw[REL] / pw["teacher"]))
+    for where in (f"{T}, action rate (relative)", f"{W}, cost limit exceeded (1.44, action rate)"):
+        rows.append(num("heldout.action_rate_ratio", where, "1.44", ar[REL] / ar["teacher"]))
     rows += [num("heldout.power_base", f"{T}, power, base (relative)", "1.00", pw["teacher"] / pw["teacher"]),
              num("heldout.action_rate_base", f"{T}, action rate, base (relative)", "1.00", ar["teacher"] / ar["teacher"])]
     # falls in the realistic cells
-    n_ft = sum(e["role"] == "V2n_s81" for e in prim)
-    falls = [e for e in prim if e["role"] == "V2n_s81" and e["fell"]]
-    rows += [eq("heldout.falls_ft", f"{W}, fell in 5 of the 72 realistic episodes", 5, len(falls)),
+    n_ft = sum(e["role"] == REL for e in prim)
+    falls = [e for e in prim if e["role"] == REL and e["fell"]]
+    by_cell = [sum((e["soil"], e["bed"]) == c for e in falls) for c in (("medium", "relief"), ("firm", "relief"))]
+    rows += [eq("heldout.falls_ft", f"{W}, fell in 6 of the 72 realistic episodes", 6, len(falls)),
              eq("heldout.episodes_ft", f"{W}, of the 72 realistic episodes", 72, n_ft),
-             eq("heldout.falls_cell", f"{W}, all falls on medium uneven sand", "medium uneven",
-                "/".join(sorted({CELL[(e['soil'], e['bed'])] for e in falls}))),
+             eq("heldout.falls_cell", f"{W}, five on medium uneven sand and one on firm uneven sand", "5,1",
+                ",".join(str(n) for n in by_cell)),
+             claim("heldout.falls_uneven", f"{W}, all six falls occurred on the uneven beds",
+                   all(e["bed"] == "relief" for e in falls), ", ".join(sorted(CELL[(e['soil'], e['bed'])] for e in falls))),
              eq("heldout.falls_base", f"{W}, base policy fell in none", 0,
                 sum(bool(e["fell"]) for e in prim if e["role"] == "teacher"))]
+    # uneven beds: berms across the path and mounds and dips (suite_v2.json relief recipe)
+    rec = suite["beds"]["relief"]["recipe"]
+    bumps = rec["mound_height_m"] + rec["dip_height_m"]
+    rows += [num("suite.berm_lo", f"{W}, berms 3-5 cm high (low end)", "3", min(rec["berm_heights_m"]), 100),
+             num("suite.berm_hi", f"{W}, berms 3-5 cm high (high end)", "5", max(rec["berm_heights_m"]), 100),
+             num("suite.berm_every", f"{W}, berms every 1.1 m", "1.1", rec["berm_every_m"]),
+             num("suite.bump_lo", f"{W}, mounds and dips of 2-4 cm (low end)", "2", min(bumps), 100),
+             num("suite.bump_hi", f"{W}, mounds and dips of 2-4 cm (high end)", "4", max(bumps), 100)]
     # gates and verdict
-    g = dec["gates"]["V2n_s81"]
+    g = dec["gates"][REL]
     th = suite["thresholds"]
     rows += [eq("heldout.G1", f"{W}, stuck-time gate passed", True, bool(g["G1"].get("pass", g["G1"]["ratio"] <= th["G1"]["ratio_max"]))),
              eq("heldout.failed_gates", f"{W}, wrong-way (G2) and early-termination (G3) gates failed, cost limit (S1) exceeded",
@@ -142,8 +177,8 @@ def heldout(d):
              num("heldout.cost_limit", f"{W}, cost limit 1.25", "1.25", th["S1"]["power_ratio_max"]),
              num("heldout.cost_limit_ar", f"{W}, cost limit 1.25 (action rate)", "1.25", th["S1"]["action_rate_ratio_max"])]
     # base stuck share of the planned lateral time
-    rows.append(num("heldout.base_stuck_share", "Sec. VIII-B 'The failure', base stuck for 0.848 of the planned lateral time",
-                    "0.848", sum(b["e1"] for b, _ in pairs) / (len(pairs) * P)))
+    rows.append(num("heldout.base_stuck_share", "Sec. VIII-B 'The failure', base stuck for 0.85 of the planned lateral time",
+                    "0.85", sum(b["e1"] for b, _ in pairs) / (len(pairs) * P)))
     # suite design
     e1_cases = [k for k, v in suite["commands"].items() if k in suite["endpoints"]["E1"]]
     lat = [abs(s[3]) for k in e1_cases for s in suite["commands"][k]["segments"]]
@@ -158,7 +193,8 @@ def heldout(d):
              eq("suite.repeats", f"{W}, three repeats", 3, len(suite["cohorts"]["primary"]["repeats"])),
              eq("suite.cells", f"{W}, three realistic cells", 3, len(suite["cohorts"]["primary"]["cells"])),
              eq("suite.episodes", f"{W}, 72 episodes per policy (3 x 8 x 3)", 72,
-                len(suite["cohorts"]["primary"]["cells"]) * len(suite["commands"]) * len(suite["cohorts"]["primary"]["repeats"]))]
+                len(suite["cohorts"]["primary"]["cells"]) * len(suite["commands"]) * len(suite["cohorts"]["primary"]["repeats"])),
+             eq("suite.repeats.caption", f"{T} caption, mean over three repeats", 3, len({k.split('|')[0] for k in B}))]
     shifts = sorted(suite["repeats"][r]["loop_cnt0"] * suite["evaluator"]["protocol"]["ll_dt"] * 1000
                     for r in suite["cohorts"]["primary"]["repeats"])
     for p, v in zip(("0", "5", "15"), shifts):
@@ -177,20 +213,17 @@ def nrd(d):
     rows = []
     gr = load_json(d, G + "nrd/gates/candidate_runs/FRESH-b/gate_results.json")
     s = gr["g2_test"]["4s"]["teacher_recorded_noise"]["all"]["stalled"]
-    D = "Table 2 (tab:dynamics), Go2 row"
-    for where in (D, "Sec. V 'Go2 on sand' text"):
-        rows += [num("gate.stalled_nrd", f"{where}, stalled 4 s windows, NRD (%)", "33.2", s["pred"], 100),
-                 num("gate.stalled_chrono", f"{where}, stalled 4 s windows, Chrono (%)", "54.2", s["true"], 100)]
-    rows.append(num("gate.stalled_chrono.arch", "Sec. VI 'Go2 on sand' text, 54.2% in Chrono", "54.2", s["true"], 100))
+    V = "Sec. V-C 'Go2 on sand' text"
+    rows += [num("gate.stalled_nrd", f"{V}, stalled 4 s windows, NRD (%)", "33.2", s["pred"], 100),
+             num("gate.stalled_chrono", f"{V}, stalled 4 s windows, Chrono (%)", "54.2", s["true"], 100),
+             num("gate.stalled_chrono.arch", "Sec. VI-E 'Go2 on sand' text, 54.2% in Chrono", "54.2", s["true"], 100)]
     splits = load_json(d, G + "data/splits/splits_lateral_v2.json")
     test = splits["heldout_test"]["crm_lat_v2_test_hip"]["source"]
-    for where in (f"{D}, 60 lateral gate episodes", "Sec. V text, 60 lateral episodes of its acceptance gate",
-                  "Sec. VIII-B 'The NRD', 60 lateral episodes", "App. B sel-go2, 60 lateral episodes",
-                  "Sec. IV-B text, the 60 Go2 lateral episodes"):
-        rows.append(eq("gate.episodes", where, 60, test["raw_manifest_entries"]))
-    rows.append(num("gate.hours", "Table 1 (tab:cases), Go2 row, lateral gate set 0.27 h", "0.27", test["summary"]["hours"]))
+    rows += [eq("gate.episodes", f"{V}, 60 lateral episodes of its acceptance gate", 60, test["raw_manifest_entries"]),
+             num("gate.hours", "Table 1 (tab:cases), Go2 row, lateral gate set 0.27 h", "0.27", test["summary"]["hours"])]
     # gate limit, four seeds, rigid rules
-    A = "App. B (app:sel-go2)"
+    A = "App. B-B (app:sel-go2)"
+    R = "Sec. VIII-B 'The NRD'"
     v = {k: load_json(d, p) for k, p in (("a", G + "nrd/gates/candidate_runs/FRESH-a/gate_verdict.json"),
                                           ("b", G + "nrd/gates/candidate_runs/FRESH-b/gate_verdict.json"),
                                           ("c", G + "nrd/reports/replicate/gate_runs/FRESH-c/gate_verdict.json"),
@@ -198,57 +231,54 @@ def nrd(d):
     rows += [num("gate.gap", f"{A}, gap 0.210", "0.210", s["abs_gap"]),
              num("gate.gap.verdict", f"{A}, gap 0.210 (verdict record)", "0.210", v["b"]["primary"]["new"]),
              num("gate.limit", f"{A}, limit 0.239", "0.239", v["b"]["primary"]["threshold"]),
-             eq("gate.seeds_passing", f"{A} and Sec. VIII-B, only one of four seeds met the limit", 1,
+             eq("gate.seeds_passing", f"{R}, the only one of four training seeds to meet the gate", 1,
                 sum(x["primary"]["status"] == "pass" for x in v.values())),
-             eq("gate.seeds", f"{A}, four training seeds", 4, len(v)),
-             eq("gate.passing_seed_is_fresh_b", f"{A}, the seed that met it is the released NRD", "pass",
-                v["b"]["primary"]["status"]),
-             num("gate.mean_gap", f"{A}, mean gap 0.290", "0.290", statistics.fmean(x["primary"]["new"] for x in v.values()))]
+             eq("gate.seeds", f"{R}, four training seeds of the same recipe", 4, len(v)),
+             eq("gate.passing_seed_is_fresh_b", f"{R}, the seed that met it is the released NRD", "pass",
+                v["b"]["primary"]["status"])]
     rules = {r["id"]: r for r in v["b"]["rules"]}
     vel, rp = rules["G1.rigid.velocity_body_rmse_mps"], rules["G1.rigid.roll_pitch_rmse_rad"]
     failed_g1 = [r for r in v["b"]["rules"] if r["gate"] == "G1" and r["status"] == "fail"]
-    rows += [eq("gate.rigid_rules_missed", f"{A} and Sec. VIII-B, missed two rigid-ground accuracy rules", 2, len(failed_g1)),
+    rows += [eq("gate.rigid_rules_missed", f"{A} and {R}, missed two rigid-ground accuracy rules", 2, len(failed_g1)),
              num("gate.vel", f"{A}, velocity error 0.0468 m/s", "0.0468", vel["new"]),
              num("gate.vel_limit", f"{A}, against 0.0444 m/s", "0.0444", vel["threshold"]),
              num("gate.rp", f"{A}, roll and pitch error 0.0248 rad", "0.0248", rp["new"]),
              num("gate.rp_limit", f"{A}, against 0.0241 rad", "0.0241", rp["threshold"])]
     waiver = load_json(d, G + "nrd/gates/waiver_v1.json")
-    rows.append(eq("gate.waiver", f"{A} and Sec. VIII-B, used under a written waiver (waiver names the FRESH-b loader)",
+    rows.append(eq("gate.waiver", f"{A} and {R}, used under a written waiver (waiver names the FRESH-b loader)",
                    True, "501c9b8d" in waiver["nrd"] and gr["checkpoint_sha256"].startswith("501c9b8d")))
     # NRD fall share of 4 s rollouts (G5 loop of the gate) and over-estimate of the PPO gains
     g5 = gr["g5"]
     falls = [g5[soil][p]["falls"] for soil in ("soft", "medium", "firm") for p in g5[soil]]
-    H = "Sec. VIII-B held-out text, NRD: 0.0-0.3% of 4 s rollouts end in a fall"
+    H = "Sec. VIII-B held-out text, NRD: 0.0-0.3% of the 4 s rollouts of its acceptance gate end in a fall"
     rows += [num("gate.g5_falls_min", f"{H} (low end)", "0.0", min(falls), 100),
              num("gate.g5_falls_max", f"{H} (high end; FRESH-b G5 records)", "0.3", max(falls), 100)]
     cells = g5["physics"]["cells"]
     bias = [c["nrd_gain"][p] - c["chrono_gain"][p] for c in cells.values() for p in c["nrd_gain"]]
     bias_soft = [c["nrd_gain"][p] - c["chrono_gain"][p] for k, c in cells.items() if k.startswith("soft")
                  for p in c["nrd_gain"]]
-    rows += [num("gate.gain_bias", "Sec. VIII-B, NRD overestimated the gains of the PPO runs in lateral progress per unit "
-                 "command by 0.28 on average", "0.28",
-                 statistics.fmean(bias)),
-             num("gate.gain_bias_soft", "Sec. VIII-B, by 0.49 on soft sand", "0.49", statistics.fmean(bias_soft))]
+    L = "Sec. VIII-B, last paragraph"
+    rows += [eq("gate.gain_policies", f"{L}, the acceptance gate scored ten other PPO policies in the NRD and in Chrono "
+                "CRM (G5 records)", 10, len({p for c in cells.values() for p in c["nrd_gain"]})),
+             num("gate.gain_bias", f"{L}, NRD overestimated their gains in lateral progress per unit command by 0.28 "
+                 "on average", "0.28", statistics.fmean(bias)),
+             num("gate.gain_bias_soft", f"{L}, by 0.49 on soft sand", "0.49", statistics.fmean(bias_soft))]
     # NRD training run
     comp = load_json(d, G + "nrd/fresh_b/complete.json")
     lin = load_json(d, G + "nrd/fresh_b/lineage.json")
-    gpu = load_json(d, G + "nrd/fresh_b/gpu_preflight_509956.json")
     sched = re.findall(r"[A-C]\((\d+)\)", lin["run_config"]["schedule"])
-    R = "Sec. VIII-B 'The NRD'"
     rows += [eq("nrd.three_transformers", f"{R}, three Transformer networks trained from random weights", True,
                 gr["lineage"]["architecture"] == "core_collision_contact_three_transformers" and gr["lineage"]["mode"] == "fresh"),
              eq("nrd.updates", f"{R}, 13,500 updates", "13,500", comp["update"]),
-             num("nrd.hours", f"{R}, 2.4 h", "2.4", comp["elapsed_total_s"] / 3600),
-             eq("nrd.gpu", f"{R}, one AMD MI350X", "AMD MI350X", " ".join(w for w in gpu["device"].split() if w != "Instinct")),
              eq("nrd.schedule_total", f"{R}, 13,500 updates (schedule)", "13,500", sum(int(x) for x in sched)),
              eq("nrd.last_updates", f"{R}, the last 1,500 updates (stages B + C)", "1,500", sum(int(x) for x in sched[1:])),
              eq("nrd.lean_stall_terms", f"{R}, additional lean and stall terms", True,
                 lin["run_config"]["short"]["lean_weight"] > 0 and lin["run_config"]["short"]["stall_weight"] > 0)]
     plan = load_json(d, G + "data/reports/lateral_v2/plan_stats_v2.json")
     lift = plan["lateral_stuck_20261108_crm_v2"]["stats"]["v2_episodes"]          # the training plan, not _test
-    for where in (f"{R}, 144 of 384 with an injected higher swing lift", "Sec. IV 'Go2 on sand', 144 of the 384"):
-        rows += [eq("nrd.lift", where, 144, lift["lift_episodes"]), eq("nrd.lateral_eps", where + " (total)", 384,
-                                                                          lift["lateral_episodes"])]
+    rows += [eq("nrd.lift", f"{R}, 144 of 384 with an injected higher swing lift", 144, lift["lift_episodes"]),
+             eq("nrd.lateral_eps", f"{R}, 144 of 384 with an injected higher swing lift (total)", 384,
+                lift["lateral_episodes"])]
     # Table tab:cases, Go2 row
     sysj = load_json(d, G + "data/lateral_crm_v2_test_hip/system.json")
     C = "Table 1 (tab:cases), Go2 row"
@@ -265,10 +295,11 @@ def nrd(d):
     return rows
 
 
-# --------------------------------------------------------------------------------- PPO recipe and selection
+# --------------------------------------------------------------------------------- PPO recipe and released policy
 def policy(d):
     rows = []
-    cfg = load_json(d, G + "policy/v2n_s81/run/config.json")
+    P = G + "arch_ablation/ppo/"
+    cfg = load_json(d, P + PPO_RUNS["3T"] + "/config.json")
     F = "Sec. VIII-B 'Fine-tuning'"
     starts = cfg["env"]["start"]["groups"]["share"]
     mix = cfg["env"]["commands"]["lateral_mix"]
@@ -286,45 +317,64 @@ def policy(d):
                 all(k in cfg["rewards"]["gait_terms"] for k in ("swing_peak", "foot_drag", "lateral_shortfall"))),
              eq("ppo.iterations", f"{F}, 300 iterations", 300, cfg["runner"]["max_iterations"]),
              eq("ppo.envs", f"{F}, 1,024 NRD environments", "1,024", cfg["env"]["num_envs"])]
-    sacct = path(d, G + "policy/v2n_s81/run/sacct_114010.txt").read_text()
-    h, m, s = re.search(r"\|(\d\d):(\d\d):(\d\d)\|COMPLETED", sacct).groups()
-    out = path(d, G + "policy/v2n_s81/run/lsp-ppo-nrdv3_114010.out").read_text()
-    rows += [num("ppo.minutes", f"{F}, took 10 min", "10", (int(h) * 3600 + int(m) * 60 + int(s)) / 60),
-             eq("ppo.gpu", f"{F}, one NVIDIA RTX A4500", True, "NVIDIA RTX A4500" in out)]
-    # selection (Appendix B)
-    A = "App. B (app:sel-go2)"
-    sel = load_json(d, G + "eval/selection/selection_v1_result.json")
-    rel = load_json(d, G + "eval/eval_suite_v2/RELEASE.json")
-    cand = sel["candidates"]
-    new = sorted((c["score"], k) for k, c in cand.items() if c.get("arm") == "new_FRESHb" and c.get("score") is not None)
-    rows += [eq("sel.pool", f"{A}, 21 PPO runs", 21, len(cand)),
-             eq("sel.released", f"{A}, four sent to the held-out suite", 4, len(rel["released"])),
-             eq("sel.released_picks", f"{A}, the four are the picks of the registered rule", True,
-                sorted(r["name"] for r in rel["released"]) == sorted(x for v in sel["picks"].values() if isinstance(v, list) for x in v)),
-             eq("sel.best", f"{A}, the released policy had the lowest ratio of the runs in this NRD", "V2n_s81", new[0][1]),
-             num("sel.score", f"{A}, 0.221", "0.221", new[0][0]),
-             num("sel.next1", f"{A}, the next two scored 0.233", "0.233", new[1][0]),
-             num("sel.next2", f"{A}, and 0.235", "0.235", new[2][0])]
-    v2 = load_json(d, G + "eval/selection/phase4/selection_v2_result.json")
-    v3 = load_json(d, G + "eval/selection/phase5/selection_v3_result.json")
-    rows.append(eq("sel.later_rules", f"{A}, later rules did not select it", True,
-                   "V2n_s81" not in v2["picks"] and "V2n_s81" not in v3["picks"]))
+    # the released policy (Sec. VIII-B 'Fine-tuning', App. B-B)
+    A = "App. B-B (app:sel-go2)"
+    rel = released_onnx(d)
+    cand = {c["name"]: c for c in load_json(d, G + "arch_ablation/selection_suite/candidates_abl.json")["candidates"]}
+    runs3t = sorted((c["ppo_seed"], n) for n, c in cand.items() if c.get("arch") == "3t_ctl")
+    freshb = load_json(d, G + "nrd/gates/candidate_runs/FRESH-b/gate_results.json")["checkpoint_sha256"]
+    rows.append(claim("rel.first_3t_run", f"{F} and {A}, the released policy is the first of the three PPO runs of the "
+                      "3T, in the released NRD", len(runs3t) == 3 and runs3t[0][1] == REL and cand[REL]["expect_sha256"] == rel
+                      and all(cand[n]["nrd_sha256"] == freshb for _, n in runs3t) and cfg["seed"] == runs3t[0][0],
+                      f"3T runs {', '.join(f'{n} (seed {s})' for s, n in runs3t)}; released ONNX {rel[:8]}; NRD {freshb[:8]}"))
+    code, gpu = {}, {}
+    for a, run in PPO_RUNS.items():
+        log = next(path(d, P + run).glob("train_*.log")).read_text()
+        code[a] = sorted(set(re.findall(r"/ppo/code/([0-9a-f]{12})/", log)))
+        gpu[a] = load_json(d, P + run + "/recipe.json")["gpu"]
+    rows.append(claim("rel.same_code_hardware", f"{A}, same code and hardware as the runs of the other variants "
+                      "(code snapshot in the training log, GPU in recipe.json; seed-81 runs)",
+                      len({tuple(v) for v in code.values()}) == 1 and all(len(v) == 1 for v in code.values())
+                      and len(set(gpu.values())) == 1,
+                      f"code {code['3T']}, GPU {sorted(set(gpu.values()))}"))
+    # fixed as the released policy before its held-out results were known; ran the held-out suite once
+    entry = next(r for r in load_json(d, HO + "RELEASE.json")["released"] if r["name"] == REL)
+    fixed = datetime.datetime.fromisoformat(entry["released_at"])
+    tz = fixed.tzinfo                                      # sacct times: cluster local time (the -06:00 of the logs)
+    ends = [datetime.datetime.fromisoformat(l.split("|")[7]).replace(tzinfo=tz)
+            for l in path(d, HO + "logs/sacct_ablq3t.txt").read_text().splitlines() if l.strip()]
+    rows.append(claim("rel.fixed_before_results", f"{A}, fixed as the released policy before its held-out results "
+                      "were known (RELEASE.json released_at before the end of the first held-out job)", fixed < min(ends),
+                      f"released_at {entry['released_at']}, first job end {min(ends).isoformat()}"))
+    eps = [e for e in load_json(d, HO + "episodes_ablq3t.json")["episodes"] if e["role"] == REL]
+    keys = [(e["plan"], e["soil"], e["bed"], e["command"]) for e in eps]
+    rows.append(claim("rel.ran_once", f"{A}, it ran the held-out suite once (one tag, one episode per plan, cell and "
+                      "command)", len(keys) == len(set(keys)) and len({e["tag"] for e in eps}) == 1
+                      and {e["model_sha256"] for e in eps} == {rel},
+                      f"{len(keys)} episodes, tags {sorted({e['tag'] for e in eps})}"))
     # rigid-ground and C++ deploy checks of the released policy
     W = "Sec. VIII-B held-out text, rigid ground in MuJoCo"
-    rig = load_json(d, G + "eval/rigid_check/results_p2nrd.json")["rigid"]
-    p = rig["policies"]["V2n_s81"]
-    rows += [eq("rigid.paths", f"{W}, 120 development paths", 120, rig["planned"]),
-             num("rigid.ratio", f"{W}, 0.854 of the base policy's tracking loss", "0.854", p["ratio"]),
-             num("rigid.ci_lo", f"{W}, 95% interval 0.836", "0.836", p["ratio_ci95"][0]),
-             num("rigid.ci_hi", f"{W}, 95% interval 0.874", "0.874", p["ratio_ci95"][1]),
-             eq("rigid.falls", f"{W}, no fall", 0, p["falls"]),
-             num("rigid.power", f"{W}, 1.22 times the power", "1.22", p["power"]["ratio"])]
-    dep = load_json(d, G + "eval/rigid_check/deploy_results_sel1.json")
-    runs = dep["runs"]["V2n_s81"]
-    ok = [k for k, r in runs.items() if r["metrics"]["completed"] and not r["metrics"]["fell"]]
-    rows += [eq("deploy.profiles", "Sec. VIII-B, two command profiles without a fall through the C++ stack", 2, len(ok)),
-             eq("deploy.onnx", "Sec. VIII-B, C++ check of the released ONNX", True,
-                dep["packages"]["V2n_s81"]["onnx_sha256"] == next(r["onnx_sha256"] for r in rel["released"] if r["name"] == "V2n_s81"))]
+    rig = load_json(d, G + "arch_ablation/selection_suite/rigid_results_ablsel1.json")
+    p = rig["pairs"][REL]
+    rows += [eq("rigid.paths", f"{W}, 120 development paths", 120, rig["per_role"][REL]["observed"]),
+             eq("rigid.paths_planned", f"{W}, 120 development paths (planned)", 120, p["tracking"]["planned_comparisons"]),
+             num("rigid.ratio", f"{W}, 0.859 of the base policy's tracking loss", "0.859", p["tracking"]["ratio"]),
+             num("rigid.ci_lo", f"{W}, 95% interval 0.838", "0.838", p["tracking"]["fixed_look"]["ratio_ci"][0]),
+             num("rigid.ci_hi", f"{W}, 95% interval 0.880", "0.880", p["tracking"]["fixed_look"]["ratio_ci"][1]),
+             eq("rigid.falls", f"{W}, no fall", 0, rig["per_role"][REL]["falls"]),
+             num("rigid.power", f"{W}, 1.21 times the power", "1.21", p["extra_metrics"]["extra/mech_power_w"]["ratio"]),
+             eq("rigid.onnx", f"{W}: the rigid check ran the released ONNX", True,
+                rig["roles"][REL]["onnx_sha256"] == rel)]
+    DR = G + f"arch_ablation/deploy_rigid/{REL}/"
+    ok, onnx = [], set()
+    for prof in ("demo_final_r1", "stress_r1"):
+        info = load_json(d, DR + prof + "/run_info.json")
+        onnx.add(info["model_sha256"])
+        if re.search(r"- fell: \*\*False\*\*", path(d, DR + prof + ".log").read_text()):
+            ok.append(prof)
+    rows += [eq("deploy.profiles", "Sec. VIII-B, two command profiles without a fall through the C++ deployment stack in "
+                "MuJoCo", 2, len(ok)),
+             eq("deploy.onnx", "Sec. VIII-B, C++ deployment-stack runs of the released ONNX", True, onnx == {rel})]
     return rows
 
 
@@ -384,7 +434,7 @@ def robot(d):
         subprocess.run([sys.executable, "-I", str(script), "--data", str(trk[0].parent), "--out", tmp], check=True,
                        capture_output=True)
         same = sum((Path(tmp) / p.name).read_bytes() == p.read_bytes() for p in proc.iterdir())
-    rows.append(eq("robot.reprocess", "App. B (app:sel-tracker): go2_real_lateral.py on the tracker files reproduces "
+    rows.append(eq("robot.reprocess", "App. B-C (app:sel-tracker): go2_real_lateral.py on the tracker files reproduces "
                    "processed/ (files identical)", 7, same))
     ex = list(csv.DictReader(open(proc / "excursions.csv")))
     summ = json.loads((proc / "summary.json").read_text())
@@ -398,7 +448,6 @@ def robot(d):
     scored = {lab: [f(e, "out_10_80_fill_time_s") for e in holds(lab) if e["scored"] == "True"] for lab in PACKAGES}
     med = {lab: statistics.median(v) for lab, v in scored.items()}
     crossed = {lab: [e for e in holds(lab) if f(e, "out_10_80_fill_time_s") is not None] for lab in PACKAGES}
-    observed = {lab: [f(e, "out_10_80_fill_time_s") for e in crossed[lab] if e["stop_test"] != "True"] for lab in PACKAGES}
     band = summ["bands_cm"][0]
     ft_lo, ft_hi = min(med[x] for x in FT), max(med[x] for x in FT)
     ft_max_obs = max(max(f(e, "out_10_80_fill_time_s"), f(e, "out_10_80_time_hi_s")) for x in FT for e in crossed[x])
@@ -409,9 +458,8 @@ def robot(d):
         "Abstract": ("70", "2.0", "4.3", "8.9", None, None),
         "Sec. I introduction": ("70", "2.0", "4.3", "8.9", None, None),
         "Fig. 1 (fig:method) label": ("70", "2.0", "4.3", "8.9", None, None),
-        "Sec. X conclusion": ("70", "2.0", "4.3", "8.9", "5.2", "8.6"),
+        "Sec. X conclusion": ("70", "2.0", "4.3", "8.9", None, None),
         "Sec. VIII-B 'Outcome'": ("70", "2.0", "4.3", "8.9", "5.2", "8.6"),
-        "Sec. VIII-B robot text": (None, None, None, None, "5.2", "8.6"),
     }
     for where, (cm, lo, hi, base, mx, mn) in places.items():
         if cm:
@@ -423,29 +471,26 @@ def robot(d):
         if mx:
             rows += [num("robot.ft_max_observed", f"{where}, every observed fine-tuned crossing at most 5.2 s", mx, ft_max_obs),
                      num("robot.base_min", f"{where}, every base crossing at least 8.6 s", mn, base_min)]
-    for where in ("Sec. VIII-B robot test", "Sec. VI 'Go2 policies' robot paragraph", "Sec. IX discussion"):
-        rows.append(num("robot.band_cm", f"{where}, 70 cm", "70", band[1] - band[0]))
-    C10 = "Sec. X conclusion, three-network medians of 2.0 and 2.5 s against 4.3 s"
-    rows += [num("robot.concl.3m", f"{C10} (3M)", "2.0", med["3M"]), num("robot.concl.3t", f"{C10} (3T)", "2.5", med["3T"]),
-             num("robot.concl.1t", f"{C10} (1T)", "4.3", med["1T"]), num("robot.concl.1m", f"{C10} (1M)", "4.3", med["1M"])]
-    # Table tab:architecture-policies, robot block (note d)
-    TA = "Table 4 (tab:architecture-policies), real robot"
+    rows.append(num("robot.band_cm", "Sec. VIII-B robot test, 70 cm", "70", band[1] - band[0]))
+    rows.append(eq("robot.all_faster", "Sec. VIII-B 'Outcome' and Secs. IX-A, IX-C: the fine-tuned policies crossed "
+                   "faster than the base policy in every observed hold", True, ft_max_obs < base_min))
+    three_fastest = max(med["3T"], med["3M"]) < min(med["1T"], med["1M"])
+    for where in ("Sec. VI-E robot paragraph", "Sec. VIII-B robot results", "Sec. I contributions", "Sec. X conclusion"):
+        rows.append(claim("robot.three_fastest", f"{where}: the policies from the three-network NRDs were the fastest",
+                          three_fastest, ", ".join(f"{x} {med[x]:.2f} s" for x in FT)))
+    # Table tab:architecture-policies, Go2 robot block
+    TA = "Table 3 (tab:architecture-policies), Go2, real robot"
     printed = {"3T": (2, "2.5", "2.3", "2.6", "0.27"), "3M": (2, "2.0", "1.9", "2.0", "0.22"),
                "1T": (3, "4.3", "4.2", "4.8", "0.48"), "1M": (3, "4.3", "4.3", "4.6", "0.49"),
                "Base": (3, "8.9", "8.6", "9.1", "1")}
     for lab, (n, m, lo, hi, r) in printed.items():
-        rows += [eq(f"robot.scored.{lab}", f"{TA}, {lab}, scored holds", n, len(scored[lab])),
+        rows += [eq(f"robot.scored.{lab}", f"{TA} caption, {lab}, scored holds", n, len(scored[lab])),
                  num(f"robot.median.{lab}", f"{TA}, {lab}, median (s)", m, med[lab]),
                  num(f"robot.min.{lab}", f"{TA}, {lab}, range low (s)", lo, min(scored[lab])),
                  num(f"robot.max.{lab}", f"{TA}, {lab}, range high (s)", hi, max(scored[lab])),
                  num(f"robot.ratio.{lab}", f"{TA}, {lab}, ratio to base", r, med[lab] / med["Base"])]
-    allobs = {lab: statistics.median(v) for lab, v in observed.items()}
-    rows += [num("robot.allobs_change", f"{TA} note d, medians change by at most 0.13 s over all observed holds", "0.13",
-                 max(abs(allobs[x] - med[x]) for x in PACKAGES)),
-             num("robot.allobs_1m", f"{TA} note d, 1M: 4.5 s", "4.5", allobs["1M"]),
-             num("robot.allobs_1m_ratio", f"{TA} note d, ratio 0.50", "0.50", allobs["1M"] / allobs["Base"])]
-    # Sec. VI robot paragraph
-    S6 = "Sec. VI 'Go2 policies' robot paragraph"
+    # Sec. VI-E robot paragraph
+    S6 = "Sec. VI-E 'Go2 policies' robot paragraph"
     three = [e for x in ("3M", "3T") for e in holds(x) if e["scored"] == "True"]
     rows += [num("robot.s6.3t", f"{S6}, 2.5 s (3T)", "2.5", med["3T"]), num("robot.s6.3m", f"{S6}, 2.0 s (3M)", "2.0", med["3M"]),
              num("robot.s6.1t", f"{S6}, 4.3 s (1T)", "4.3", med["1T"]), num("robot.s6.1m", f"{S6}, 4.3 s (1M)", "4.3", med["1M"]),
@@ -454,10 +499,8 @@ def robot(d):
                  max(f(e, "out_10_80_fill_time_s") for e in three)),
              num("robot.s6.three_bound", f"{S6}, 3.4 s at the upper bound of one hold with a tracker gap", "3.4",
                  max(f(e, "out_10_80_time_hi_s") for e in three)),
-             num("robot.s6.one_min", f"{S6}, every observed hold of the one-network policies at least 3.6 s", "3.6",
-                 min(f(e, "out_10_80_time_lo_s") for x in ("1M", "1T") for e in crossed[x])),
-             eq("robot.s6.all_faster", f"{S6} and Sec. IX discussion, all four faster than the base policy in every observed hold",
-                True, ft_max_obs < base_min)]
+             num("robot.s6.one_min", f"{S6}, every tracked hold of the one-network policies, scored or not, at least 3.6 s",
+                 "3.6", min(f(e, "out_10_80_time_lo_s") for x in ("1M", "1T") for e in crossed[x]))]
     # Sec. VIII-B robot text and Fig. go2-real caption
     R, FR = "Sec. VIII-B robot text", "Fig. 5 (fig:go2-real) caption"
     base = holds("Base")
@@ -465,6 +508,7 @@ def robot(d):
     gap = {x: [e for e in holds(x) if e["scored"] == "True" and e["out_10_80_exact"] == "False"] for x in ("3M", "3T")}
     lost3t = [e for e in holds("3T") if f(e, "out_10_80_fill_time_s") is None]
     shown = {lab: sum(e["shown"] == "True" for e in holds(lab)) for lab in PACKAGES}
+    unshown = [e for x in FT for e in crossed[x] if e["shown"] != "True"]
     rows += [num("robot.base_lo", f"{R}, base 8.6-9.1 s (low end)", "8.6", min(scored["Base"])),
              num("robot.base_hi", f"{R}, base 8.6-9.1 s (high end)", "9.1", max(scored["Base"])),
              num("robot.first40_lo", f"{R}, base crossed the first 40 cm in 2.3-3.2 s (low end)", "2.3",
@@ -477,10 +521,9 @@ def robot(d):
              num("robot.ratio_lo", f"{R}, medians 0.22-0.49 times that of the base policy (low end)", "0.22",
                  min(med[x] for x in FT) / med["Base"]),
              num("robot.ratio_hi", f"{R}, medians 0.22-0.49 (high end)", "0.49", max(med[x] for x in FT) / med["Base"]),
-             num("robot.r.3m", f"{R}, 2.0 s (3M)", "2.0", med["3M"]), num("robot.r.3t", f"{R}, 2.5 s (3T)", "2.5", med["3T"]),
-             num("robot.r.1t1m", f"{R}, 4.3 s (1T)", "4.3", med["1T"]), num("robot.r.1m", f"{R}, 4.3 s (1M)", "4.3", med["1M"]),
-             eq("robot.unshown", f"{R}, four tracked crossings of fine-tuned policies not shown", 4,
-                sum(1 for x in FT for e in crossed[x] if e["shown"] != "True")),
+             eq("robot.unshown", f"{R}, four tracked crossings of fine-tuned policies not shown", 4, len(unshown)),
+             num("robot.unshown_max", f"{R}, the four not shown agree, at most 5.2 s each", "5.2",
+                 max(max(f(e, "out_10_80_fill_time_s"), f(e, "out_10_80_time_hi_s")) for e in unshown)),
              eq("robot.half", f"{R}, stop holds less than half the time of the fastest base hold", True,
                 max(f(e, "out_10_80_fill_time_s") for e in stop.values()) < min(scored["Base"]) / 2),
              num("robot.ret_base_lo", f"{R}, return 2.3-2.6 s, base (low end)", "2.3",
@@ -494,32 +537,33 @@ def robot(d):
              eq("robot.ret_faster", f"{R}, every policy returned faster than it went out", True,
                 all(f(e, "ret_10_80_time_s") < f(e, "out_10_80_fill_time_s") for e in ex
                     if e["ret_10_80_exact"] == "True" and f(e, "out_10_80_fill_time_s") is not None)),
-             eq("robot.holds_min", f"{R}, three to five holds per run (low end)", 3, min(len(holds(x)) for x in PACKAGES)),
-             eq("robot.holds_max", f"{R}, three to five holds per run (high end)", 5, max(len(holds(x)) for x in PACKAGES)),
+             eq("robot.holds_min", f"{R} and held-out text, three to five holds per run (low end)", 3,
+                min(len(holds(x)) for x in PACKAGES)),
+             eq("robot.holds_max", f"{R} and held-out text, three to five holds per run (high end)", 5,
+                max(len(holds(x)) for x in PACKAGES)),
              num("robot.peak_lo", f"{R}, 0.8-1.3 m in each tracked hold (low end)", "0.8",
                  min(f(e, "peak_valid_cm") for x in PACKAGES for e in crossed[x]), 0.01),
              num("robot.peak_hi", f"{R}, 0.8-1.3 m (high end)", "1.3",
                  max(f(e, "peak_valid_cm") for x in PACKAGES for e in crossed[x]), 0.01),
-             eq("robot.band_lo", f"{R} and App. B, band starts at 10 cm", 10, band[0]),
-             eq("robot.band_hi", f"{R} and App. B, band ends at 80 cm", 80, band[1])]
-    for where in (R, FR, "App. B (app:sel-tracker)"):
+             eq("robot.band_lo", f"{R} and App. B-C, band starts at 10 cm", 10, band[0]),
+             eq("robot.band_hi", f"{R} and App. B-C, band ends at 80 cm", 80, band[1])]
+    for where in (FR, "App. B-C (app:sel-tracker)"):
         rows.append(num("robot.gap_fill", f"{where}, gaps of up to 2.5 s bridged", "2.5", summ["gap_fill_s"]))
-    for where in (FR, R):
-        rows += [eq("robot.lost3t", f"{where}, tracker lost two of the five 3T holds before 80 cm", 2, len(lost3t)),
-                 eq("robot.holds3t", f"{where}, of the five 3T holds", 5, len(holds("3T"))),
-                 num("robot.stop3m", f"{where}, commanded stop and restart, 3M 4.0 s", "4.0", f(stop["3M"], "out_10_80_fill_time_s")),
-                 num("robot.stop3t", f"{where}, commanded stop and restart, 3T 3.9 s", "3.9", f(stop["3T"], "out_10_80_fill_time_s"))]
-    rows += [eq("robot.stop_hold_3m", f"{FR} and {R}, hold 3 of 3M has the commanded stop", 3, int(stop["3M"]["excursion"])),
-             eq("robot.stop_hold_3t", f"{FR} and {R}, hold 3 of 3T has the commanded stop", 3, int(stop["3T"]["excursion"])),
+    rows.append(eq("robot.lost3t", f"{R}, tracker lost two of the five 3T holds before 80 cm", 2, len(lost3t)))
+    rows.append(eq("robot.holds3t", f"{R}, of the five 3T holds", 5, len(holds("3T"))))
+    rows += [num("robot.stop3m", f"{R}, commanded stop and restart, 3M 4.0 s", "4.0", f(stop["3M"], "out_10_80_fill_time_s")),
+             num("robot.stop3t", f"{R}, commanded stop and restart, 3T 3.9 s", "3.9", f(stop["3T"], "out_10_80_fill_time_s"))]
+    rows += [eq("robot.stop_hold_3m", f"{R}, the third left hold of 3M has the commanded stop", 3,
+                int(stop["3M"]["excursion"])),
+             eq("robot.stop_hold_3t", f"{R}, the third left hold of 3T has the commanded stop", 3,
+                int(stop["3T"]["excursion"])),
              eq("robot.shown", f"{FR}, three left holds of each run", "3,3,3,3,3", ",".join(str(shown[x]) for x in PACKAGES)),
              eq("robot.gap_holds", f"{FR}, in one scored hold each of 3M and 3T a band end fell in a gap", "1,1",
                 f"{len(gap['3M'])},{len(gap['3T'])}"),
              num("robot.gap3m_lo", f"{FR}, bounds 2.0-3.4 s (3M, low)", "2.0", f(gap["3M"][0], "out_10_80_time_lo_s")),
              num("robot.gap3m_hi", f"{FR}, bounds 2.0-3.4 s (3M, high)", "3.4", f(gap["3M"][0], "out_10_80_time_hi_s")),
              num("robot.gap3t_lo", f"{FR}, bounds 1.9-2.5 s (3T, low)", "1.9", f(gap["3T"][0], "out_10_80_time_lo_s")),
-             num("robot.gap3t_hi", f"{FR}, bounds 1.9-2.5 s (3T, high)", "2.5", f(gap["3T"][0], "out_10_80_time_hi_s")),
-             eq("robot.scored_counts", f"{FR}, three scored holds for base, 1M and 1T, two for 3M and 3T", "3,3,3,2,2",
-                ",".join(str(len(scored[x])) for x in ("Base", "1M", "1T", "3M", "3T")))]
+             num("robot.gap3t_hi", f"{FR}, bounds 1.9-2.5 s (3T, high)", "2.5", f(gap["3T"][0], "out_10_80_time_hi_s"))]
     # where the operator stopped the robot in the stop holds: median displacement over the tracked samples of the
     # band crossing whose 1 s lateral speed is at most 5 cm/s (the stop plateau), to the nearest cm
     for lab, printed_cm in (("3M", "54"), ("3T", "40")):
@@ -545,10 +589,10 @@ def robot(d):
     rows += [eq("robot.order", f"{R}, order base, 1M, 1T, 3M, 3T", "Base,1M,1T,3M,3T",
                 ",".join(lab_of[n[:2] if n[:2] in lab_of else "base"] for n in order)),
              num("robot.session_min", f"{R}, one session of about 6 min", "6", span / 60),
-             num("robot.rate", f"{R} and App. B, 60 Hz", "60", statistics.median(rate)),
-             eq("robot.base_station", f"{R} and App. B, seen by one base station (trackingRef devices in the files)", 1,
+             num("robot.rate", "App. B-C, 60 Hz", "60", statistics.median(rate)),
+             eq("robot.base_station", "App. B-C, seen by one base station (trackingRef devices in the files)", 1,
                 len({c.split("_")[0] for p in trk for c in p.read_text().split("\n", 1)[0].split(",") if c.startswith("trackingRef")})),
-             num("robot.smoothing", "App. B (app:sel-tracker), 0.6 s moving average (go2_real_lateral.py valid_smooth)", "0.6",
+             num("robot.smoothing", "App. B-C (app:sel-tracker), 0.6 s moving average (go2_real_lateral.py valid_smooth)", "0.6",
                  float(re.search(r"def valid_smooth\(y, valid, width=([0-9.]+)\)", script.read_text()).group(1)))]
     lim = []
     for lab, pk in PACKAGES.items():
@@ -558,16 +602,15 @@ def robot(d):
         lim.append((float(mn[1]), float(mx[1])))
     rows.append(num("robot.joystick", f"{R}, the stack limits the lateral command to 0.5 m/s", "0.5",
                     max(max(abs(a), abs(b)) for a, b in lim)))
-    rel = load_json(d, G + "eval/eval_suite_v2/RELEASE.json")
-    released = next(r["onnx_sha256"] for r in rel["released"] if r["name"] == "V2n_s81")
+    rel = released_onnx(d)
     runs = {r["label"]: r for r in session["runs"]}
     ident = all(_sha(path(d, DEPLOY + PACKAGES[lab] + "/velocity/policy.onnx")) == runs[lab]["policy"]["deploy_onnx"]["sha256"]
                 for lab in PACKAGES)
     rows += [eq("robot.onnx_match", f"{R}, the ONNX of each run (session.json) is the file at the pinned deploy commit",
                 True, ident),
-             eq("robot.3t_not_released", f"{R} and Sec. VIII-B held-out text, the 3T robot policy differs from the released policy",
-                True, runs["3T"]["policy"]["deploy_onnx"]["sha256"] != released),
-             eq("robot.seed81", f"{R} and Fig. 5 caption, PPO seed-81 policies", True,
+             eq("robot.3t_released", f"{R}, Fig. 4 caption (c) and Fig. 1 caption: the 3T robot policy is the released "
+                "policy", True, runs["3T"]["policy"]["deploy_onnx"]["sha256"] == rel),
+             eq("robot.seed81", f"{R}, one fine-tuned policy of each variant from its first PPO run (seed 81)", True,
                 all(PACKAGES[x].endswith("_seed81") for x in FT))]
     # Fig. go2 (c): the frames are of base hold 2 and 3T hold 4 (session.json, figure_frames); each label prints the
     # time from the start of the hold and the tracker displacement (y_filled_cm, linear interpolation) in m

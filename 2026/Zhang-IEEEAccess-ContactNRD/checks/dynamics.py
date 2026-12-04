@@ -1,8 +1,8 @@
 """Dynamics of the ball, pool, push-T and G1 systems.
 
-Covers Table 1 (tab:cases) rows of these four systems, Table 2 (tab:dynamics) rows of these four systems, and the
-numbers about them in Sec. IV-A, IV-B (G1 windows) and Sec. V-A, V-B, V-C. Records (HF dataset uwsbel/NeDM,
-revisions in files/dynamics.json):
+Covers Table 1 (tab:cases) rows of these four systems and the numbers about them in Sec. IV-A, IV-B (G1 windows) and
+Sec. V (opening, V-A, V-B, and the G1 paragraph of V-C). Records (HF dataset uwsbel/NeDM, revisions in
+files/dynamics.json):
 
 - contact_nrd/release_manifest.json             provenance: episode counts, array shapes, campaign seeds, model seeds
 - contact_nrd/<case>/test/system.json           physics and scene settings, bodies, contact pairs, actions
@@ -19,8 +19,12 @@ revisions in files/dynamics.json):
 - contact_nrd/arch_ablation/so101_push_t/other_results/test_scores_so101_push_t_3t_s61.json
                                                 policy NRD rot_sc8_s61 on the scripted-push test set
 
-Not checked here: the pick-and-place and Go2 rows of Tables 1 and 2 (modules pickplace and go2) and "320 courses" in
-the G1 row of Table 1 (G1 final-test records, checked with Table 6).
+The paper names the two NRDs of a system only by their range ("a range gives the values of both"); the records and
+the labels below name them by their released files seed61.pt and seed62.pt.
+
+Not checked here: the pick-and-place and Go2 rows of Table 1 and paragraphs of Sec. V-C (modules pickplace and go2),
+the 3T column of Table 2 (tab:architecture; module arch_justin) and "320 courses" in the G1 row of Table 1 (G1
+final-test records, checked with Table 5 in module policies).
 """
 import math
 import re
@@ -30,8 +34,8 @@ import numpy as np
 from checks.common import eq, load_json, num, path
 
 SEEDS = ("seed61", "seed62")
-T1, T2 = "Table 1 (tab:cases)", "Table 2 (tab:dynamics)"
-MODEL = {"seed61": "model A", "seed62": "model B"}
+T1, T5 = "Table 1 (tab:cases)", "Sec. V text (opening)"
+MODEL = {"seed61": "seed61.pt", "seed62": "seed62.pt"}
 DEG = 180 / math.pi
 
 
@@ -52,13 +56,16 @@ def span(rows, cid, where, lo, hi, values, scale=1.0):
     rows.append(num(cid + ".hi", where + ", upper end", hi, max(values), scale))
 
 
-def model_seed(rows, cid, where, prov, manifest, record, case_dir):
-    """Models A and B are the released seed-61 and seed-62 checkpoints: the provenance seed, and the record's
-    checkpoint SHA-256 equal to the released file's SHA-256."""
-    for s, printed in zip(SEEDS, ("61", "62")):
-        ok = record["models"][s]["checkpoint_sha256"] == manifest["files"][f"{case_dir}/models/{s}.pt"]["sha256"]
-        rows.append(eq(f"{cid}.{s}", f"{where}, {MODEL[s]} seed (record checkpoint = released {s}.pt)", printed,
-                       str(prov["models"][s]["seed"]) if ok else "checkpoint SHA-256 differs from the release"))
+def two_seeds(rows, cid, where, prov, manifest, record, case_dir):
+    """The two NRDs of the record are the released seed61.pt and seed62.pt (record checkpoint SHA-256 equal to the
+    released file's SHA-256), trained with different seeds (provenance seeds)."""
+    ok = all(record["models"][s]["checkpoint_sha256"] == manifest["files"][f"{case_dir}/models/{s}.pt"]["sha256"]
+             for s in SEEDS)
+    seeds = {prov["models"][s]["seed"] for s in SEEDS}
+    rows.append(eq(cid, f"{where}, two NRDs trained with different seeds (record checkpoints = released seed61.pt, "
+                   "seed62.pt; provenance seeds)", "different seeds",
+                   ("different seeds" if len(seeds) == 2 else "same seed") if ok
+                   else "checkpoint SHA-256 differs from the release"))
 
 
 def free_case(data_dir, case):
@@ -108,35 +115,16 @@ def run(data_dir):
                     p["test"]["converted_from"]["terminal_margin_s"]))
 
     rec, per, fin = free_case(data_dir, case)
-    rows.append(eq("dyn.ball.n", T2 + ", Bouncing ball, test shots", "1,800", len(per["seed61"])))
-    rows.append(num("dyn.ball.time", T2 + ", Bouncing ball, position and path error at / up to ... s (record: target "
-                    "step x model step)", "1.7", rec["target_step"] * rec["dt_s"]))
-    tt = sysj["target_time_s"]
-    stats = {s: dict(pos=q([e["target_pos_m"] for e in fin[s]]), rms=q([e["path_rmse_m"] for e in fin[s]]),
-                     ev=sum(e["event_ok"] for e in per[s])) for s in SEEDS}
-    printed = {"seed61": dict(pos=("0.90", "2.09"), rms=("0.60", "1.08"), ev="1,800"),
-               "seed62": dict(pos=("0.90", "2.09"), rms=("0.61", "1.10"), ev="1,800")}
-    for s in SEEDS:
-        w = f"{T2}, Bouncing ball, {MODEL[s]}"
-        rows.append(num(f"dyn.ball.{s}.pos.med", w + f", ball position at {tt:g} s, median (mm)",
-                        printed[s]["pos"][0], stats[s]["pos"][0], 1000))
-        rows.append(num(f"dyn.ball.{s}.pos.p95", w + f", ball position at {tt:g} s, p95 (mm)",
-                        printed[s]["pos"][1], stats[s]["pos"][1], 1000))
-        rows.append(num(f"dyn.ball.{s}.rms.med", w + ", path RMS error, median (mm)", printed[s]["rms"][0],
-                        stats[s]["rms"][0], 1000))
-        rows.append(num(f"dyn.ball.{s}.rms.p95", w + ", path RMS error, p95 (mm)", printed[s]["rms"][1],
-                        stats[s]["rms"][1], 1000))
-        rows.append(eq(f"dyn.ball.{s}.events", w + ", shots with all contact events right", printed[s]["ev"],
-                       stats[s]["ev"]))
-    model_seed(rows, "dyn.ball.seed", f"{T2} caption, bouncing ball", p, man, rec, "contact_nrd/" + case)
+    two_seeds(rows, "text5.ball.seeds", T5 + ", ball", p, man, rec, "contact_nrd/" + case)
+    pos = {s: q([e["target_pos_m"] for e in fin[s]]) for s in SEEDS}
     w = "Sec. V-A text, ball"
     span(rows, "text5a.ball.pos.med", w + ", both models within ... mm (median; printed once)", "0.90", "0.90",
-         [stats[s]["pos"][0] for s in SEEDS], 1000)
-    span(rows, "text5a.ball.pos.p95", w + ", both models within ... mm (p95; printed once)", "2.09", "2.09",
-         [stats[s]["pos"][1] for s in SEEDS], 1000)
-    rows.append(num("text5a.ball.time", w + ", position at (s)", "1.7", tt))
+         [pos[s][0] for s in SEEDS], 1000)
+    rows.append(num("text5a.ball.time", w + ", position at ... s (record: target step x model step)", "1.7",
+                    rec["target_step"] * rec["dt_s"]))
+    rows.append(eq("text5a.ball.n", w + ", all ... test shots", "1,800", len(per["seed61"])))
     for s in SEEDS:
-        rows.append(eq(f"text5a.ball.{s}.recorded", w + f", shots with one recorded floor and one wall contact "
+        rows.append(eq(f"text5a.ball.{s}.recorded", w + f", shots with the recorded floor and wall contacts, one each "
                        f"({MODEL[s]} record)", "1,800", sum(e["events_true"] == [1, 1] for e in per[s])))
         rows.append(eq(f"text5a.ball.{s}.noextra", w + f", shots with no missing or extra event ({MODEL[s]})",
                        "1,800", sum(e["events_pred"] == e["events_true"] for e in per[s])))
@@ -179,37 +167,18 @@ def run(data_dir):
     rows.append(num("text4.pool.duration", w + ", episode (s)", "2.5", pc["simulation"]["duration_s"]))
 
     rec, per, fin = free_case(data_dir, case)
-    rows.append(eq("dyn.pool.n", T2 + ", Pool, test shots", "4,800", len(per["seed61"])))
-    rows.append(num("dyn.pool.time", T2 + ", Pool, ball B position and path error at / up to ... s (record: target "
-                    "step x model step)", "2", rec["target_step"] * rec["dt_s"]))
-    tt = sysj["target_time_s"]
-    stats = {s: dict(pos=q([e["target_pos_m"] for e in fin[s]]), rms=q([e["path_rmse_m"] for e in fin[s]]),
-                     ev=sum(e["event_ok"] for e in per[s])) for s in SEEDS}
-    printed = {"seed61": dict(pos=("0.69", "2.41"), rms=("0.41", "1.31"), ev="4,787"),
-               "seed62": dict(pos=("0.64", "2.52"), rms=("0.38", "1.44"), ev="4,783")}
-    target = sysj["bodies"][sysj["target_body"]]["name"]
-    for s in SEEDS:
-        w = f"{T2}, Pool, {MODEL[s]}"
-        rows.append(num(f"dyn.pool.{s}.pos.med", w + f", ball {target} position at {tt:g} s, median (mm)",
-                        printed[s]["pos"][0], stats[s]["pos"][0], 1000))
-        rows.append(num(f"dyn.pool.{s}.pos.p95", w + f", ball {target} position at {tt:g} s, p95 (mm)",
-                        printed[s]["pos"][1], stats[s]["pos"][1], 1000))
-        rows.append(num(f"dyn.pool.{s}.rms.med", w + f", path RMS error of ball {target}, median (mm)",
-                        printed[s]["rms"][0], stats[s]["rms"][0], 1000))
-        rows.append(num(f"dyn.pool.{s}.rms.p95", w + f", path RMS error of ball {target}, p95 (mm)",
-                        printed[s]["rms"][1], stats[s]["rms"][1], 1000))
-        rows.append(eq(f"dyn.pool.{s}.events", w + ", shots with all contact events right", printed[s]["ev"],
-                       stats[s]["ev"]))
-    rows.append(eq("dyn.pool.target", T2 + ", Pool, error body", "B", target))
-    model_seed(rows, "dyn.pool.seed", f"{T2} caption, pool", p, man, rec, "contact_nrd/" + case)
+    two_seeds(rows, "text5.pool.seeds", T5 + ", pool", p, man, rec, "contact_nrd/" + case)
+    stats = {s: dict(pos=q([e["target_pos_m"] for e in fin[s]]), ev=sum(e["event_ok"] for e in per[s]))
+             for s in SEEDS}
     w = "Sec. V-A text, pool"
+    rows.append(eq("text5a.pool.target", w + ", error body (record target body)", "B",
+                   sysj["bodies"][sysj["target_body"]]["name"]))
     span(rows, "text5a.pool.pos.med", w + ", ball B at 2 s, median (mm)", "0.64", "0.69",
          [stats[s]["pos"][0] for s in SEEDS], 1000)
-    span(rows, "text5a.pool.pos.p95", w + ", ball B at 2 s, p95 (mm)", "2.41", "2.52",
-         [stats[s]["pos"][1] for s in SEEDS], 1000)
     span(rows, "text5a.pool.events", w + ", shots with every recorded event", "4,783", "4,787",
          [stats[s]["ev"] for s in SEEDS])
-    rows.append(num("text5a.pool.time", w + ", position of ball B at (s)", "2", tt))
+    rows.append(num("text5a.pool.time", w + ", position of ball B at ... s (record: target step x model step)", "2",
+                    rec["target_step"] * rec["dt_s"]))
     rows.append(eq("text5a.pool.n", w + ", of the ... shots", "4,800", len(per["seed61"])))
     rows.append(eq("text5a.pool.pairs", w + ", event counts compared for ... pairs", "9",
                    sorted({len(e["events_true"]) for s in SEEDS for e in per[s]})[0]
@@ -240,7 +209,7 @@ def run(data_dir):
     rows.append(eq("cases.pusht.policy_nrd.train", w + ", policy NRD training episodes", "144,112", pr["train"]))
     rows.append(eq("cases.pusht.policy_nrd.val", w + ", policy NRD validation episodes", "7,828", pr["val"]))
     summ = load_json(data_dir, "so101_push_rl/results/test_M6_C1f_D2f/summary.json")
-    rows.append(eq("cases.pusht.goals", w + ", sealed Chrono test goals (C1f)", "912", summ["C1f"]["n"]))
+    rows.append(eq("cases.pusht.goals", w + ", Chrono, ... sealed goals (summary key C1f)", "912", summ["C1f"]["n"]))
     w = "Sec. IV-A text, SO101 push-T"
     geo = bodies["tshape"]["geometry"]
     rows.append(eq("text4.pusht.joints", w + ", five-joint arm", "5", len(bodies["arm"]["joint_names"])))
@@ -252,40 +221,26 @@ def run(data_dir):
     rows.append(num("text4.pusht.cmd", w + ", command changes every (ms)", "20", pc["simulation"]["control_step_s"],
                     1000))
     rows.append(num("text4.pusht.duration", w + ", scripted episodes of (s)", "4", pc["simulation"]["duration_s"]))
+    ct = bodies["arm"]["channel_types"]
+    rows.append(eq("text4.rule.arm", "Sec. IV-A text, state of a fixed-base arm: ... per joint (push-T arm: channels / "
+                   "joints)", "2", len(ct) / len(bodies["arm"]["joint_names"])
+                   if set(ct) <= {"angle", "angular_rate"} else "has base channels"))
 
     rec, per, fin = free_case(data_dir, case)
-    tt = sysj["target_time_s"]
-    rows.append(eq("dyn.pusht.n", T2 + ", SO101 push-T, test episodes", "1,000", len(per["seed61"])))
-    rows.append(num("dyn.pusht.time", T2 + ", SO101 push-T, T position, angle and path error at / up to ... s (record: "
-                    "target step x model step)", "4", rec["target_step"] * rec["dt_s"]))
+    two_seeds(rows, "text5.pusht.seeds", T5 + ", push-T", p, man, rec, "contact_nrd/" + case)
     stats = {s: dict(pos=q([e["target_pos_m"] for e in fin[s]]), ang=q([e["target_angle_rad"] for e in fin[s]]),
-                     rms=q([e["path_rmse_m"] for e in fin[s]]), ev=sum(e["event_ok"] for e in per[s]),
+                     ev=sum(e["event_ok"] for e in per[s]),
                      still=[e for e in fin[s] if not moved(e)],
                      moving=q([e["target_pos_m"] for e in fin[s] if moved(e)]),
                      n_moving=sum(moved(e) for e in fin[s]),
                      worst=max(fin[s], key=lambda e: e["target_pos_m"])) for s in SEEDS}
-    printed = {"seed61": dict(pos=("0.43", "2.70"), ang=("0.23", "1.61"), rms=("0.30", "1.63"), ev="708"),
-               "seed62": dict(pos=("0.37", "3.07"), ang=("0.20", "1.61"), rms=("0.27", "1.71"), ev="697")}
-    for s in SEEDS:
-        w = f"{T2}, SO101 push-T, {MODEL[s]}"
-        for k, label, scale in (("pos", f"T position at {tt:g} s (mm)", 1000),
-                                ("ang", f"T angle at {tt:g} s (deg)", DEG),
-                                ("rms", f"T path RMS error up to {tt:g} s (mm)", 1000)):
-            rows.append(num(f"dyn.pusht.{s}.{k}.med", f"{w}, {label}, median", printed[s][k][0], stats[s][k][0], scale))
-            rows.append(num(f"dyn.pusht.{s}.{k}.p95", f"{w}, {label}, p95", printed[s][k][1], stats[s][k][1], scale))
-        rows.append(eq(f"dyn.pusht.{s}.events", w + ", episodes with all contact events right", printed[s]["ev"],
-                       stats[s]["ev"]))
-    model_seed(rows, "dyn.pusht.seed", f"{T2} caption, push-T", p, man, rec, "contact_nrd/" + case)
     w = "Sec. V-B text"
-    span(rows, "text5b.pos.med", w + ", T position at 4 s, median (mm)", "0.37", "0.43",
+    span(rows, "text5b.pos.med", w + ", final T position at 4 s, median (mm)", "0.37", "0.43",
          [stats[s]["pos"][0] for s in SEEDS], 1000)
-    span(rows, "text5b.pos.p95", w + ", T position at 4 s, p95 (mm)", "2.70", "3.07",
-         [stats[s]["pos"][1] for s in SEEDS], 1000)
     span(rows, "text5b.ang.med", w + ", T angle at 4 s, median (deg)", "0.20", "0.23",
          [stats[s]["ang"][0] for s in SEEDS], DEG)
-    span(rows, "text5b.ang.p95", w + ", T angle at 4 s, p95 (deg; printed once)", "1.61", "1.61",
-         [stats[s]["ang"][1] for s in SEEDS], DEG)
-    rows.append(num("text5b.time", w + ", after ... s of open-loop rollout", "4", tt))
+    rows.append(num("text5b.time", w + ", after ... s of open-loop rollout (record: target step x model step)", "4",
+                    rec["target_step"] * rec["dt_s"]))
     for s in SEEDS:
         rows.append(eq(f"text5b.{s}.still", f"{w}, episodes in which the T does not move ({MODEL[s]} record)", "181",
                        len(stats[s]["still"])))
@@ -320,16 +275,16 @@ def run(data_dir):
     rows.append(eq("text5b.policy_nrd.train", w + ", policy NRD trained on ... episodes", "144,112", pr["train"]))
     ts = load_json(data_dir, "contact_nrd/arch_ablation/so101_push_t/other_results/"
                              "test_scores_so101_push_t_3t_s61.json")["released_3t_s61"]
-    rows.append(eq("text5b.policy_nrd.n", w + ", policy NRD scored on the 1,000 scripted-push test episodes",
+    rows.append(eq("text5b.policy_nrd.n", w + ", policy NRD scored on the scripted-push test episodes (all 1,000)",
                    "1,000", ts["episodes"]))
     rows.append(num("text5b.policy_nrd.med", w + ", policy NRD, T position at 4 s, median (mm)", "0.44",
                     ts["target_pos_m"]["median"], 1000))
     rows.append(num("text5b.policy_nrd.p95", w + ", policy NRD, T position at 4 s, p95 (mm)", "2.35",
                     ts["target_pos_m"]["p95"], 1000))
-    rows.append(num("text5b.seed61.med", w + ", against the seed-61 model, median (mm)", "0.43",
-                    stats["seed61"]["pos"][0], 1000))
-    rows.append(num("text5b.seed61.p95", w + ", against the seed-61 model, p95 (mm)", "2.70",
-                    stats["seed61"]["pos"][1], 1000))
+    span(rows, "text5b.two.med", w + ", against ... for the two models, T position at 4 s, median (mm)", "0.37",
+         "0.43", [stats[s]["pos"][0] for s in SEEDS], 1000)
+    span(rows, "text5b.two.p95", w + ", against ... for the two models, T position at 4 s, p95 (mm)", "2.70", "3.07",
+         [stats[s]["pos"][1] for s in SEEDS], 1000)
 
     # ---------------------------------------------------------------- G1 walking
     case = "g1_locomotion"
@@ -358,6 +313,11 @@ def run(data_dir):
                    int(re.match(r"\[N, T, (\d+)\]", sysj["extras"]["policy_output"]).group(1))))
     rows.append(num("text4.g1.episode", w + ", task episodes of (s)", "10",
                     (sysj["records_per_episode"] - 1) * sysj["record_step_s"]))
+    ct = robot["channel_types"]
+    jt = sum(t in ("angle", "angular_rate") for t in ct)
+    rows.append(eq("text4.rule.legged", "Sec. IV-A text, state of a legged robot: ... (G1 robot: base channels, joint "
+                   "channels / joints)", "13 plus 2 per joint",
+                   f"{len(ct) - jt} plus {jt / len(robot['joint_names']):g} per joint"))
     w = "Sec. IV-B text, G1 dynamics rollouts"
     ev = sysj["evaluation"]["windows"]
     rows.append(num("text4b.g1.every", w + ", a window starts every (s)", "0.5", ev["start_every_s"]))
@@ -389,28 +349,17 @@ def run(data_dir):
             false=sum(f["predicted"] and not f["recorded"] for _, f in falls),
             fall_families=sorted({fam for fam, f in falls if f["recorded"]}),
             dt=m["dt_s"])
-    rows.append(eq("dyn.g1.n", T2 + ", G1 walking, task episodes", "2,000", g["seed61"]["n_task"]))
-    printed = {"seed61": dict(pos=("6.9", "59.8"), ang=("0.68", "6.8"), joint=("2.5", "18.1"), wrong="0.100"),
-               "seed62": dict(pos=("7.2", "60.8"), ang=("0.68", "6.7"), joint=("2.6", "18.2"), wrong="0.097")}
-    for s in SEEDS:
-        w = f"{T2}, G1 walking, {MODEL[s]}"
-        for k, label, scale in (("pos", "root position after 1 s (mm)", 1000),
-                                ("ang", "root orientation after 1 s (deg)", DEG),
-                                ("joint", "joint RMS error after 1 s (mrad)", 1000)):
-            rows.append(num(f"dyn.g1.{s}.{k}.med", f"{w}, {label}, median", printed[s][k][0], g[s][k][0], scale))
-            rows.append(num(f"dyn.g1.{s}.{k}.p95", f"{w}, {label}, p95", printed[s][k][1], g[s][k][1], scale))
-        rows.append(num(f"dyn.g1.{s}.wrong", w + ", wrong foot-contact events per recorded event", printed[s]["wrong"],
-                        g[s]["wrong"]))
-    model_seed(rows, "dyn.g1.seed", f"{T2} caption, G1", p, man, rec, "contact_nrd/" + case)
+    two_seeds(rows, "text5.g1.seeds", T5 + ", G1", p, man, rec, "contact_nrd/" + case)
     w = "Sec. V-C text, G1"
+    rows.append(eq("text5c.n_task", w + ", on the ... task episodes", "2,000", g["seed61"]["n_task"]))
     span(rows, "text5c.pos.med", w + ", root after 1 s, median (mm)", "6.9", "7.2", [g[s]["pos"][0] for s in SEEDS],
          1000)
     span(rows, "text5c.pos.p95", w + ", root after 1 s, p95 (mm)", "59.8", "60.8", [g[s]["pos"][1] for s in SEEDS],
          1000)
-    span(rows, "text5c.ang.med", w + ", root orientation, median (deg; printed once)", "0.68", "0.68",
+    span(rows, "text5c.ang.med", w + ", root orientation after 1 s, median (deg; printed once)", "0.68", "0.68",
          [g[s]["ang"][0] for s in SEEDS], DEG)
-    span(rows, "text5c.ang.p95", w + ", root orientation, p95 (deg)", "6.7", "6.8", [g[s]["ang"][1] for s in SEEDS],
-         DEG)
+    span(rows, "text5c.joint.med", w + ", joint RMS error after 1 s, median (mrad)", "2.5", "2.6",
+         [g[s]["joint"][0] for s in SEEDS], 1000)
     span(rows, "text5c.nominal", w + ", nominal family, p95 root error after 1 s (mm)", "16.9", "17.6",
          [g[s]["nominal_p95"] for s in SEEDS], 1000)
     span(rows, "text5c.wrong", w + ", wrong events per recorded event", "0.097", "0.100",
@@ -422,13 +371,14 @@ def run(data_dir):
                     (sysj["records_per_episode"] - 1) * sysj["record_step_s"]))
     span(rows, "text5c.drift", w + ", whole-episode root drift, median over task episodes (mm)", "92", "93",
          [g[s]["drift"] for s in SEEDS], 1000)
-    rows.append(eq("text5c.n_task", w + ", median over the ... task episodes", "2,000", g["seed62"]["n_task"]))
+    rows.append(eq("text5c.n_drift", w + ", median over the ... task episodes (seed62.pt record)", "2,000",
+                   g["seed62"]["n_task"]))
     rows.append(eq("text5c.n_all", w + ", among ... test episodes", "3,608", g["seed61"]["n_all"]))
     for s in SEEDS:
         rows.append(eq(f"text5c.{s}.false", f"{w}, false falls ({MODEL[s]})", "0", g[s]["false"]))
         rows.append(eq(f"text5c.{s}.recorded", f"{w}, recorded falls ({MODEL[s]} record)", "36", g[s]["recorded"]))
         rows.append(eq(f"text5c.{s}.where", f"{w}, recorded falls all in drop probes ({MODEL[s]} record)",
                        "probe_drop", ", ".join(g[s]["fall_families"])))
-    rows.append(eq("text5c.found.61", w + ", falls found, model A", "12", g["seed61"]["found"]))
-    rows.append(eq("text5c.found.62", w + ", falls found, model B", "23", g["seed62"]["found"]))
+    span(rows, "text5c.found", w + ", falls found by the two models ('12 and 23')", "12", "23",
+         [g[s]["found"] for s in SEEDS])
     return rows

@@ -10,7 +10,7 @@
    "groups": [
     "t1"
    ],
-   "used_by": "Table tab:cases: episode counts, state sizes, test campaign seeds, MuJoCo version (provenance)"
+   "used_by": "Table tab:cases: episode counts, state sizes, test campaign seeds, MuJoCo version (provenance); Sec. V opening: training seeds and checkpoint SHA-256 of the two NRDs"
   },
   {
    "path": "contact_nrd/bouncing_ball/test/system.json",
@@ -138,36 +138,36 @@
   },
   {
    "path": "contact_nrd/bouncing_ball/results/test_seed61_seed62.json",
-   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
    "sha256": "ecf73736c05eca68ebfce5fa0c43b851ee548f8c638947f063196abb8d157c17",
    "bytes": 1656408,
    "groups": [
     "t1",
     "t2-dynamics"
    ],
-   "used_by": "Table tab:dynamics and Sec. V text: per-episode test record of seed61/seed62; T2 reference"
+   "used_by": "Sec. V-A / V-B text: per-episode test record of seed61/seed62; T2 reference"
   },
   {
    "path": "contact_nrd/pool/results/test_seed61_seed62.json",
-   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
    "sha256": "651eb4381da9f337cae881e44678879483878f98953455b3cb8159b0df14c8b1",
    "bytes": 5634577,
    "groups": [
     "t1",
     "t2-dynamics"
    ],
-   "used_by": "Table tab:dynamics and Sec. V text: per-episode test record of seed61/seed62; T2 reference"
+   "used_by": "Sec. V-A / V-B text: per-episode test record of seed61/seed62; T2 reference"
   },
   {
    "path": "contact_nrd/so101_push_t/results/test_seed61_seed62.json",
-   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
    "sha256": "3a4257c3f5433c14fa7e8dd10247f5e62801047a00673f3773447938626cea2e",
    "bytes": 978705,
    "groups": [
     "t1",
     "t2-dynamics"
    ],
-   "used_by": "Table tab:dynamics and Sec. V text: per-episode test record of seed61/seed62; T2 reference"
+   "used_by": "Sec. V-A / V-B text: per-episode test record of seed61/seed62; T2 reference"
   },
   {
    "path": "contact_nrd/g1_locomotion/test/system.json",
@@ -189,7 +189,7 @@
     "t1",
     "t2-dynamics-g1"
    ],
-   "used_by": "Table tab:dynamics G1 rows and Sec. V-C text; T2 G1 reference"
+   "used_by": "Sec. V-C text, G1 paragraph; T2 G1 reference"
   },
   {
    "path": "contact_nrd/g1_locomotion/test/unified_data.npz",

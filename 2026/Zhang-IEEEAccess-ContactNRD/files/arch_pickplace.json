@@ -10,7 +10,17 @@
    "groups": [
     "t1"
    ],
-   "used_by": "3T column of Table tab:architecture (model c1_s62)"
+   "used_by": "3T column of Table 2 (tab:architecture), pick-and-place (policy NRD c1_s62)"
+  },
+  {
+   "path": "so101_pick_place/nrd/c1_s62/complete.json",
+   "revision": "dcb873bc5da3da8ad5abdec6137c77ef46038f43",
+   "sha256": "b22e7b2038606ec3b40236a8cde2801d3c38c7d34b6bc5dce60e94933e36755d",
+   "bytes": 1952,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "Sec. VI-D: the 3T row of Table 3 uses the policy NRD (SHA-256 of the file the study used)"
   },
   {
    "path": "so101_pick_place/nrd_data/policy_v3/manifest.json",
@@ -30,7 +40,7 @@
    "groups": [
     "t2-arch_pickplace"
    ],
-   "used_by": "T2: sealed test episodes"
+   "used_by": "T2: test episodes (3,050)"
   },
   {
    "path": "so101_pick_place/nrd_test/system.json",
@@ -40,133 +50,83 @@
    "groups": [
     "t2-arch_pickplace"
    ],
-   "used_by": "T2: sealed test system description"
+   "used_by": "T2: test system description"
   },
   {
    "path": "so101_pick_place/arch_ablation/results/sealed_test_stage2.json",
-   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
    "sha256": "6a82a7e3742f412fa0a61df2e1d44eee30683090af32ea1bfd77de72be9521a8",
    "bytes": 27286214,
    "groups": [
     "t1"
    ],
-   "used_by": "Table tab:architecture 3M; Sec. VI-A/VI-D/VI-F (3M, 1T and 1M without path)"
-  },
-  {
-   "path": "so101_pick_place/arch_ablation/results/sealed_test_linmap_stage2.json",
-   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
-   "sha256": "d0982ff30ad39273f77f223f9d079165ccbc0e7a8a2e95e3e5763673c6bfb502",
-   "bytes": 20481579,
-   "groups": [
-    "t1"
-   ],
-   "used_by": "Sec. VI-D 12.7-22.4 deg (1T and 1M with fixed path)"
+   "used_by": "Table 2 (tab:architecture) 3M; Sec. VI-A parameters of the 3T and 3M; the study's 3T = c1_s62"
   },
   {
    "path": "so101_pick_place/arch_ablation/results/sealed_test_linmap_allsteps_stage2.json",
-   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
    "sha256": "42dc8ef75b1f1ebb5cf0ddb2238505bb3320e43f5fc8eae64d4bbc48afe1e838",
    "bytes": 20478150,
    "groups": [
     "t1",
     "t2-arch_pickplace"
    ],
-   "used_by": "Table tab:architecture 1T and 1M (trained path); T2 reference"
-  },
-  {
-   "path": "so101_pick_place/arch_ablation/results/sealed_test_3t_control.summary.json",
-   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
-   "sha256": "b82f91a379f4ede48c38cd55bc049881e08c55728c23595b36759276c9cbb110",
-   "bytes": 3432,
-   "groups": [
-    "t1"
-   ],
-   "used_by": "Sec. VI-F 2.9 times (second 3T run)"
+   "used_by": "Table 2 (tab:architecture) 1T and 1M (trained linear path); Sec. VI-A parameters; T2 reference"
   },
   {
    "path": "so101_pick_place/arch_ablation/horizon/horizon_errors.json",
-   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
    "sha256": "43b7b4ea46a9070b35c53afdd6bb3d8f4c42f5391b57ac12f5d12f0e9204cdb2",
    "bytes": 2736346,
    "groups": [
     "t1",
     "fig-arch_pickplace"
    ],
-   "used_by": "Fig. fig:architecture (e) 3T, 3M; Sec. VI-F 2.8 times"
+   "used_by": "Fig. 2 (fig:architecture) (e) 3T, 3M; Sec. VI-F 2.8 times"
   },
   {
    "path": "so101_pick_place/arch_ablation/horizon/horizon_errors_linmap_allsteps.json",
-   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
    "sha256": "33d49876aa5c19f0c9c8835292eb2c5395cc81ef5424afaa2896d931ee775f99",
    "bytes": 1382515,
    "groups": [
     "fig-arch_pickplace"
    ],
-   "used_by": "Fig. fig:architecture (e) 1T, 1M"
+   "used_by": "Fig. 2 (fig:architecture) (e) 1T, 1M"
   },
   {
    "path": "so101_pick_place/arch_ablation/eval/chrono/results.json",
-   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
    "sha256": "ce1ca40e4c19f8244ddce37cca4ce19800ff664c054a5293e8979da2ed0ed08a",
    "bytes": 68181,
    "groups": [
     "t1"
    ],
-   "used_by": "Table tab:architecture-policies 3T, 3M, 1T, 1M (trained path); Sec. VI-D"
+   "used_by": "Table 3 (tab:architecture-policies), pick-and-place rows 3T, 3M, 1T, 1M; Sec. VI-D, Sec. I, Sec. X, abstract"
   },
   {
    "path": "so101_pick_place/arch_ablation/eval/own_nrd/own_nrd_success.json",
-   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
    "sha256": "c0aacadcc1ed4755a7f497896e920a559061bbbaa03022e7cee27a3f5c0d804a",
    "bytes": 46123,
    "groups": [
     "t1"
    ],
-   "used_by": "Table tab:architecture-policies 1M without path; Sec. VI-D"
-  },
-  {
-   "path": "so101_pick_place/arch_ablation/eval/own_nrd/episodes/mj__1m_a.npz",
-   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
-   "sha256": "6842b4c8b4aeda617aa4229c012225035be39ee61973689918a29058e2004f72",
-   "bytes": 221954,
-   "groups": [
-    "t1"
-   ],
-   "used_by": "Sec. VI-D 7.5-9.6 deg"
-  },
-  {
-   "path": "so101_pick_place/arch_ablation/eval/own_nrd/episodes/mj__1m_b.npz",
-   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
-   "sha256": "939650a20c4341c89a0be2e24f4ddea48e6a76745c23930a635654b2147aa872",
-   "bytes": 224565,
-   "groups": [
-    "t1"
-   ],
-   "used_by": "Sec. VI-D 7.5-9.6 deg"
-  },
-  {
-   "path": "so101_pick_place/arch_ablation/eval/own_nrd/episodes/mj__1m_c.npz",
-   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
-   "sha256": "cb309e150e3dd2294a7ac9b93e0945948299f2ff87db4e3545927cc15c486cb5",
-   "bytes": 222031,
-   "groups": [
-    "t1"
-   ],
-   "used_by": "Sec. VI-D 7.5-9.6 deg"
+   "used_by": "Table 3 (tab:architecture-policies) caption, success rule (15 mm / 15 deg); Sec. VI-D (3T teachers in the policy NRD, third 1T teacher never lifted)"
   },
   {
    "path": "so101_pick_place/arch_ablation/mechanism/metrics.json",
-   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
    "sha256": "984aac75967f87efa2b1888c29ec0007ad3eba4c7d2b20bd1b13cdb75f8d5221",
    "bytes": 17094,
    "groups": [
     "t1"
    ],
-   "used_by": "Sec. VI-D cube turn in the gripper"
+   "used_by": "Sec. VI-D cube turn in the gripper (28.5-33.1, 3.5-5.5 deg)"
   },
   {
    "path": "so101_pick_place/arch_ablation/mechanism/3m_verify/v8_jump.json",
-   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
    "sha256": "529fded465645e994c85b098842db6a27683a11c669351fca86c0df4b8fd4d0a",
    "bytes": 1450,
    "groups": [
@@ -176,7 +136,7 @@
   },
   {
    "path": "so101_pick_place/arch_ablation/nrd/3m_c1_s62/complete.json",
-   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
    "sha256": "184f15cd2204a25862948a876ccc6449f6847d576817c1ac7af002279f670c3e",
    "bytes": 1941,
    "groups": [
@@ -186,7 +146,7 @@
   },
   {
    "path": "so101_pick_place/arch_ablation/nrd/1tlt_c1_s62/complete.json",
-   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
    "sha256": "114575d4b8d05813b4e5723fa81dc3091dd185b5f8cc97a88707dd3d3809e719",
    "bytes": 1846,
    "groups": [
@@ -196,7 +156,7 @@
   },
   {
    "path": "so101_pick_place/arch_ablation/nrd/1mlt_c1_s62/complete.json",
-   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
    "sha256": "dfc9559f691dac60016f1994e13c18097a46fbf342ac2d31946a5964bb9c85d9",
    "bytes": 1847,
    "groups": [
@@ -206,7 +166,7 @@
   },
   {
    "path": "so101_pick_place/arch_ablation/nrd/1tlt_c1_s62/best.pt",
-   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
    "sha256": "41538b8a99b14b13688f0ca7721fc675e554fe47a2c5641f9a8bdd792c79e789",
    "bytes": 11085701,
    "groups": [
@@ -216,7 +176,7 @@
   },
   {
    "path": "so101_pick_place/arch_ablation/code/archives/NeDM_b780e6044c9d.tar.gz",
-   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
    "sha256": "1ac762fd178e34db73f2f4a06e90176f5182d2fc3a845261dec55707fb5137b5",
    "bytes": 3093443,
    "groups": [

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Redraw panel (e) of Fig. 2 (fig:architecture): pick-and-place, open-loop error of the cube position against
-rollout time for the four variants. Each curve is the median over the 2,000 selected sealed-test episodes of the cube
+rollout time for the four variants. Each curve is the median over the 2,000 selected test episodes of the cube
 position error of one whole 4 s rollout from the first state (scorer rule: an episode that ends before a step gives
 its last error). 3T and 3M from horizon_errors.json; 1T and 1M (trained linear path, labels 1tlt and 1mlt) from
 horizon_errors_linmap_allsteps.json; stage 2 models, steps 1 to 200 (0.02 to 4.0 s).

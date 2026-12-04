@@ -1,6 +1,6 @@
-"""SO101 pick-and-place: Table tab:pickplace, Sec. VIII-A text (results_hardware.tex), Appendix B (app:sel-arm),
-Fig. fig:pickplace (c) legend and caption, and the pick-and-place rows of Tables tab:dynamics and tab:cases (with
-their text in Secs. IV and V).
+"""SO101 pick-and-place: Table 6 (tab:pickplace), Sec. VIII-A text, Appendix B-A (app:sel-arm), Fig. 3
+(fig:pickplace) (c) legend and caption, the pick-and-place row of Table 1 (tab:cases) with its text in Sec. IV, the
+pick-and-place paragraph of Sec. V-C, and the 36 of 50 of the abstract, Sec. I and Sec. X.
 
 Records: HF dataset uwsbel/NeDM, folder so101_pick_place/, data revision dcb873bc, code overlay revision 6039542e
 (files/pickplace.json). Python stdlib and numpy only. Also: the six robot session logs of the stress test
@@ -22,13 +22,13 @@ import numpy as np
 from checks.common import eq, load_json, num, path
 
 P = "so101_pick_place/"
-T_PP = "Table tab:pickplace"
-S_HW = "Sec. VIII-A text (results_hardware.tex)"
-APP = "Appendix B (app:sel-arm)"
-T_DYN = "Table tab:dynamics, SO101 pick-and-place"
-T_CASES = "Table tab:cases, SO101 pick-and-place"
-S_CASES = "Sec. IV-A text (study_cases.tex)"
-S_DYN = "Sec. V text (results_dynamics.tex, Pick-and-place)"
+T_PP = "Table 6 (tab:pickplace)"
+S_HW = "Sec. VIII-A text"
+APP = "Appendix B-A (app:sel-arm)"
+FIG = "Fig. 3 (fig:pickplace)"
+T_CASES = "Table 1 (tab:cases), SO101 pick-and-place"
+S_CASES = "Sec. IV-A text, SO101 pick-and-place"
+S_DYN = "Sec. V-C text, pick-and-place"
 
 PLATE_LEFT, PLATE_RIGHT = "R->L", "L->R"     # results.json 'dir': the cube is carried to the left / to the right
 FAIL = {"no release / stop": "carried without release", "grasp": "grasp failed", "released off plate": "released short"}
@@ -70,23 +70,22 @@ def robot(data_dir):
     fails = [e for e in E if not e["place"]]
     count = lambda cls, eps=fails: sum(FAIL[e["fail_class"]] == cls for e in eps)
 
-    # Table tab:pickplace
+    # Table 6
     rows += share_rows("pp_all", f"{T_PP}, All", ("36", "50", "72", "58", "83"), E)
     rows += share_rows("pp_left", f"{T_PP}, Plate left of the cube", ("19", "23", "83", "63", "93"), left)
     rows += share_rows("pp_right", f"{T_PP}, Plate right of the cube", ("17", "27", "63", "44", "78"), right)
-    rows += share_rows("pp_near", f"{T_PP}, Cube within 19 cm of the base axis", ("1", "7", None, None, None), near)
     rows.append(eq("pp_fail_n", f"{T_PP}, Failures", "14", len(fails)))
     for cid, cls, p in (("pp_fail_norel", "carried without release", "6"), ("pp_fail_grasp", "grasp failed", "5"),
                         ("pp_fail_short", "released short", "3")):
         rows.append(eq(cid, f"{T_PP}, Failures, {cls}", p, count(cls)))
 
-    # Fig. fig:pickplace (c): one marker per trial, legend counts by outcome
-    rows.append(eq("fig_c_trials", "Fig. fig:pickplace (c), trials shown", "50", len(E)))
+    # Fig. 3 (c): one marker per trial, legend counts by outcome
+    rows.append(eq("fig_c_trials", f"{FIG} (c) and caption: the 50 stress-test episodes", "50", len(E)))
     for cid, label, p, v in (("fig_c_placed", "Placed", "36", len(E) - len(fails)),
                              ("fig_c_grasp", "Failed grasp", "5", count("grasp failed")),
                              ("fig_c_norel", "No release", "6", count("carried without release")),
                              ("fig_c_short", "Short release", "3", count("released short"))):
-        rows.append(eq(cid, f"Fig. fig:pickplace (c) legend, {label}", p, v))
+        rows.append(eq(cid, f"{FIG} (c) legend, {label}", p, v))
 
     # Sec. VIII-A text
     sessions = sorted({e["session"] for e in E})
@@ -94,12 +93,15 @@ def robot(data_dir):
     rows.append(eq("hw_sessions", f"{S_HW}, Outcome: six sessions", "6", len(sessions)))
     rows.append(eq("pp_caption_sessions", f"{T_PP} caption: six sessions", "6", len(sessions)))
     pct = 100 * sum(e["place"] for e in E) / len(E)
-    rows.append(num("hw_outcome_pct2", f"{S_HW}, Outcome: 'the 72% describes this selected student'", "72", pct))
     rows.append(num("hw_sel_pct", f"{S_HW}, Selection: 'The 72% therefore describes the selected student'", "72", pct))
+    # abstract, introduction and conclusion: "36 of 50" trials on the real arm
+    for cid, where in (("abs", "Abstract"), ("intro", "Sec. I text"), ("concl", "Sec. X (conclusion) text")):
+        rows.append(eq(f"{cid}_real_k", f"{where}: real-arm placements ('36 of 50')", "36", sum(e["place"] for e in E)))
+        rows.append(eq(f"{cid}_real_n", f"{where}: real-arm trials ('36 of 50')", "50", len(E)))
     # the robot's own session logs (robot/logs/<session>/session.json), from which results.json was built
     logs = [load_json(data_dir, P + f"robot/logs/{x}/session.json") for x in sessions]
     res = sorted({x["args"]["thumb_res"] for x in logs})
-    rows.append(eq("fig_logged_px", "Fig. fig:pickplace caption: images logged at (pixels)", "112",
+    rows.append(eq("fig_logged_px", f"{FIG} caption: images logged at (pixels)", "112",
                    res[0] if len(res) == 1 else str(res)))
     rows.append(eq("hw_outcome_k_logs", f"{S_HW}, Outcome: placed, recounted from the six session logs", "36",
                    sum(bool(e["place"]) for x in logs for e in x["episodes"])))
@@ -118,20 +120,25 @@ def robot(data_dir):
     got = [f"{sum(e['place'] for e in E if e['session'] == x)}/{sum(e['session'] == x for e in E)}" for x in by_start]
     for i, (p, v) in enumerate(zip(["8/10", "2/2", "5/8", "7/10", "8/10", "6/10"], got)):
         rows.append(eq(f"hw_session{i + 1}", f"{S_HW}, Results: score of session {i + 1}", p, v))
-    rows.append(eq("hw_fail_n", f"{S_HW}, Results: failures", "14", len(fails)))
-    rows.append(eq("hw_fail_norel", f"{S_HW}, Results: carried without release", "6", count("carried without release")))
-    rows.append(eq("hw_fail_norel_right", f"{S_HW}, Results: ... of them with the plate to the right", "5",
+    rows.append(eq("hw_fail_norel", f"{S_HW}, Results: 'five of the six carries without release', six", "6",
+                   count("carried without release")))
+    rows.append(eq("hw_fail_norel_right", f"{S_HW}, Results: ... five of them with the plate to the right", "5",
                    count("carried without release", [e for e in fails if e["dir"] == PLATE_RIGHT])))
-    rows.append(eq("hw_fail_grasp", f"{S_HW}, Results: failed grasps", "5", count("grasp failed")))
-    rows.append(eq("hw_fail_short", f"{S_HW}, Results: released short", "3", count("released short")))
+    rows.append(eq("hw_fail_short", f"{S_HW}, Results: 'all three short releases', three", "3", count("released short")))
     rows.append(eq("hw_fail_short_right", f"{S_HW}, Results: released short with the plate to the right (all)", "3",
                    count("released short", [e for e in fails if e["dir"] == PLATE_RIGHT])))
-    rows.append(num("hw_right_pct", f"{S_HW}, Results: plate right (%)", "63", 100 * sum(e["place"] for e in right) / len(right)))
-    rows.append(num("hw_left_pct", f"{S_HW}, Results: plate left (%)", "83", 100 * sum(e["place"] for e in left) / len(left)))
-    rows.append(eq("hw_near_k", f"{S_HW}, Results: cubes close to the base placed (once)", "1", sum(e["place"] for e in near)))
-    rows.append(eq("hw_near_n", f"{S_HW}, Results: ... in seven episodes", "7", len(near)))
+    # "Placements succeeded less often with the plate to the right of the cube and for cubes close to the base"
+    for cid, label, a, b, names in (("hw_right_less", "with the plate to the right of the cube", right, left,
+                                     ("plate right", "plate left")),
+                                    ("hw_near_less", "for cubes close to the base (Fig. 3 (c); split at 190 mm)",
+                                     near, [e for e in E if e["cube_r_mm"] >= 190], ("within 190 mm", "farther"))):
+        ka, kb = sum(e["place"] for e in a), sum(e["place"] for e in b)
+        r_ = eq(cid, f"{S_HW}, Results: placements succeeded less often {label}", "True",
+                str(ka / len(a) < kb / len(b)))
+        r_["recomputed"] += f" ({names[0]} {ka}/{len(a)}, {names[1]} {kb}/{len(b)})"
+        rows.append(r_)
 
-    # Selection (Sec. VIII-A) and Appendix B: the screen, recounted from the episode records of the screening group
+    # Selection (Sec. VIII-A) and Appendix B-A: the screen, recounted from the episode records of the screening group
     screen = {}
     for e in r["episodes"]:
         if e["group"] == "screening_20261027":
@@ -142,7 +149,6 @@ def robot(data_dir):
     chosen = chosen.pop()
     rows.append(eq("hw_sel_students", f"{S_HW}, Selection: candidate students in the robot screen", "7", len(screen)))
     rows.append(eq("hw_sel_new", f"{S_HW}, Selection: stress episodes", "50", len(E)))
-    rows.append(eq("app_students", f"{APP}: candidate students", "7", len(screen)))
     others = sorted({n for k, (_, n) in screen.items() if k != "D"})
     rows.append(eq("app_eps_each", f"{APP}: episodes per candidate (all but the previous student)", "4",
                    others[0] if len(others) == 1 else str(others)))
@@ -193,7 +199,7 @@ def selection_sim(data_dir):
 
 
 def chain(data_dir):
-    """Training chain (Sec. VIII-A) and the pick-and-place row of Table tab:cases (with Sec. IV-A)."""
+    """Training chain (Sec. VIII-A) and the pick-and-place row of Table 1 (with Sec. IV-A)."""
     rows = []
     man = {k: load_json(data_dir, P + f"nrd_data/{k}/manifest.json") for k in ("production_plus", "noisy_v1", "expert_v2", "policy_v3")}
     prod = load_json(data_dir, P + "nrd_data/production_plus/production_manifest.json")
@@ -235,7 +241,7 @@ def chain(data_dir):
     recs = {k.split("/")[3] for k in files if k.startswith(P + "robot/lerobot_recordings/") and k.endswith("/meta/info.json")}
     rows.append(eq("hw_teleop", f"{S_HW}, Use of real data: teleoperation recordings", "2", len(recs)))
 
-    w = "Table tab:cases, SO101 pick-and-place"
+    w = T_CASES
     rows.append(eq("cases_mujoco", f"{w}: source simulator", "MuJoCo 3.15",
                    "MuJoCo " + ".".join(test["environment"]["packages"]["mujoco"].split(".")[:2])))
     rows.append(num("cases_step", f"{w}: physics step (ms)", "0.5", 1000 * test["config"]["physics"]["timestep_s"]))
@@ -244,7 +250,6 @@ def chain(data_dir):
     rows.append(eq("cases_pairs", f"{w}: contact pairs", "fixed_jaw_cube, moving_jaw_cube, cube_table", ", ".join(pairs)))
     rows.append(eq("cases_action", f"{w}: joint targets", "6", bodies["arm"]["action_dim"]))
     rows.append(eq("cases_base", f"{w}: base scripted episodes", "37,500", base))
-    rows.append(eq("cases_base_fam", f"{w}: grasp families of the base data", "12", len(fams)))
     rows.append(eq("cases_added", f"{w}: policy NRD adds (noisy, expert, policy)", "55,994", sum(add.values())))
     rows.append(eq("cases_test", f"{w}: test episodes", "3,050", test["episodes"]))
     rows.append(eq("cases_real", f"{w}: real arm trials", "50",
@@ -254,52 +259,42 @@ def chain(data_dir):
     rows.append(num("sc_cube", f"{S_CASES}: cube size (mm)", "30", 1000 * test["config"]["cube"]["size_m"]))
     rows.append(num("sc_len", f"{S_CASES}: episode length (s)", "4", system["target_time_s"]))
     rows.append(eq("sc_fam", f"{S_CASES}: grasp families", "12", len(fams)))
-    rows.append(eq("sc_policies", f"{S_CASES}: PPO policies", "7", len({p["file"] for p in policies})))
-    rows.append(eq("dyn_text_policies", f"{S_DYN}: the policy NRD was fine-tuned on episodes of seven PPO policies", "7",
-                   len({p["file"] for p in policies})))
     return rows
 
 
 def dynamics(data_dir):
-    """Pick-and-place rows of Table tab:dynamics: 1 s windows from the stored summary of the selected families (the
-    test record keeps no per-window errors; T2 recomputes them), whole 4 s rollouts recomputed from per_episode."""
+    """Pick-and-place paragraph of Sec. V-C: 1 s windows from the stored summary of the selected families (the test
+    record keeps no per-window errors; T2 recomputes them), whole 4 s rollouts recomputed from per_episode."""
     rows = []
     d = load_json(data_dir, P + "results/nrd/sealed_test.json")
     system = load_json(data_dir, P + "nrd_test/system.json")
     sel = {f["name"] for f in system["families"] if f["select"]}
-    for label, m, printed in (("Model A (base NRD c0_s62)", "c0_s62", ("0.16", "3.48", "1.20", "9.41")),
-                              ("Model B (policy NRD c1_s62)", "c1_s62", ("0.22", "4.13", "1.37", "11.03"))):
+    for tag, m, printed in (("base NRD c0_s62", "c0_s62", ("0.16", "3.48", "1.20")),
+                            ("policy NRD c1_s62", "c1_s62", ("0.22", "4.13", "1.37"))):
         M = d["models"][m]
         eps = [e for e in M["per_episode"] if e["family"] in sel]
         assert all(e["scored_finite"] for e in eps)
-        rows.append(eq(f"dyn_{m}_n", f"{T_DYN}, {label}: test episodes", "2,000", len(eps)))
+        rows.append(eq(f"dyn_text_{m}_n", f"{S_DYN}: {tag}, scripted test episodes", "2,000", len(eps)))
+        rows.append(eq(f"dyn_text_{m}_fam", f"{S_DYN}: {tag}, grasp families", "7", len({e["family"] for e in eps})))
         w = M["selected"]["windows"]["1.0"]["cube"]["pos_m"]
-        rows.append(num(f"dyn_{m}_w_med", f"{T_DYN}, {label}: cube position 1 s windows, median (mm)", printed[0], w["median"], 1000))
-        rows.append(num(f"dyn_{m}_w_p95", f"{T_DYN}, {label}: cube position 1 s windows, p95 (mm)", printed[1], w["p95"], 1000))
         v = np.array([e["free"]["target"]["cube"]["pos_m"] for e in eps])
-        rows.append(num(f"dyn_{m}_f_med", f"{T_DYN}, {label}: cube position whole 4 s, median (mm)", printed[2], np.median(v), 1000))
-        rows.append(num(f"dyn_{m}_f_p95", f"{T_DYN}, {label}: cube position whole 4 s, p95 (mm)", printed[3], np.quantile(v, 0.95), 1000))
-        if m == "c0_s62":
-            fams = {e["family"] for e in eps}
-            rows.append(eq("dyn_text_n", f"{S_DYN}: scripted test episodes", "2,000", len(eps)))
-            rows.append(eq("dyn_text_fam", f"{S_DYN}: grasp families", "7", len(fams)))
-        tag = "base NRD" if m == "c0_s62" else "policy NRD"
-        rows.append(num(f"dyn_text_{m}_w_med", f"{S_DYN}: {tag}, 1 s windows median (mm)", printed[0], w["median"], 1000))
-        rows.append(num(f"dyn_text_{m}_w_p95", f"{S_DYN}: {tag}, 1 s windows p95 (mm)", printed[1], w["p95"], 1000))
-        rows.append(num(f"dyn_text_{m}_f_p95", f"{S_DYN}: {tag}, whole 4 s p95 (mm)", printed[3], np.quantile(v, 0.95), 1000))
-    rows.append(num("dyn_whole_s", f"{T_DYN}: whole rollout (s; target step x step of the test record)", "4",
+        rows.append(num(f"dyn_text_{m}_w_med", f"{S_DYN}: {tag}, cube over 1 s windows, median (mm)", printed[0], w["median"], 1000))
+        rows.append(num(f"dyn_text_{m}_w_p95", f"{S_DYN}: {tag}, cube over 1 s windows, p95 (mm)", printed[1], w["p95"], 1000))
+        rows.append(num(f"dyn_text_{m}_f_med", f"{S_DYN}: {tag}, cube over whole 4 s rollouts, median (mm)", printed[2],
+                        np.median(v), 1000))
+    rows.append(num("dyn_whole_s", f"{S_DYN}: whole rollouts of 4 s (target step x step of the test record)", "4",
                     d["target_step"] * d["dt_s"]))
-    w = "Sec. IV-B text (study_cases.tex, protocol)"
-    rows.append(eq("protocol_test", f"{w}: pick-and-place NRD test episodes", "3,050",
+    w = "Sec. IV-B text"
+    rows.append(eq("protocol_test", f"{w}, test sets: pick-and-place NRD test episodes", "3,050",
                    load_json(data_dir, P + "nrd_test/manifest.json")["episodes"]))
-    rows.append(eq("protocol_models", f"{w}: released NRDs run on the test", "2", len(d["models"])))
+    rows.append(eq("protocol_models", f"{w}, test sets: released NRDs run on the test", "2", len(d["models"])))
     # window rollouts of the pick-and-place test, as each model was evaluated, and the state history of each model
     one = lambda vals: vals[0] if len(set(vals)) == 1 else float("nan")          # the two models must agree
     ev = [d["models"][m]["evaluation"]["windows"] for m in sorted(d["models"])]
     hist = [load_json(data_dir, P + f"nrd/{m}/run_config.json")["model_config"]["history"] for m in sorted(d["models"])]
-    rows.append(eq("protocol_history", f"{w}: pick-and-place rollouts start from a recorded history of (states)", "4", one(hist)))
-    rows.append(num("protocol_every", f"{w}: pick-and-place, a window starts every (s)", "0.5", one([x["start_every_s"] for x in ev])))
-    rows.append(num("protocol_horizon", f"{w}: pick-and-place window rollouts run for (s; longest window horizon)", "1",
+    rows.append(eq("protocol_history", f"{w}, item 1: pick-and-place rollouts start from a recorded history of (states)", "4", one(hist)))
+    rows.append(num("protocol_every", f"{w}, item 1: pick-and-place, a window starts every (s)", "0.5", one([x["start_every_s"] for x in ev])))
+    rows.append(num("protocol_horizon", f"{w}, item 1: pick-and-place window rollouts run for (s; longest window horizon)", "1",
                     one([max(x["horizons_s"]) for x in ev])))
     return rows
 

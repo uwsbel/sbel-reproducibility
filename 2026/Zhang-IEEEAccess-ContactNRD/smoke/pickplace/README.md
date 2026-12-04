@@ -1,10 +1,10 @@
-# T2 smoke test: SO101 pick-and-place, sealed NRD test
+# T2 smoke test: SO101 pick-and-place, open-loop NRD test
 
-This test reruns the full sealed dynamics test of the pick-and-place study on a GPU. It covers 3,050 scripted MuJoCo
+This test reruns the full open-loop dynamics test of the pick-and-place study on a GPU. It covers 3,050 scripted MuJoCo
 episodes in 12 families and both released NRDs:
 
-- `c0_s62`, the base NRD (Model A of Table tab:dynamics);
-- `c1_s62`, the policy NRD (Model B), in which every teacher and student was trained.
+- `c0_s62`, the base NRD (Sec. V-C);
+- `c1_s62`, the policy NRD, in which every teacher and student was trained.
 
 `compare.py` then compares the new record with the released record `results/nrd/sealed_test.json`.
 
@@ -13,9 +13,10 @@ episodes in 12 families and both released NRDs:
 - The test data and the two checkpoints are the released files. The SHA-256 values in the two records must agree.
 - The episode and window counts are equal: 3,050 episodes, 27,310 windows and 12,432 event windows. The selected
   families have 2,000 episodes and 19,887 one-second windows.
-- The eight values of the pick-and-place rows of Table tab:dynamics. These are the cube-position median and p95, for
-  1 s windows and for the whole 4 s rollout, for each model. Each new value must be within 0.005 mm of the record,
-  which is half a unit of the printed 0.01 mm. If one value is outside this limit, the test fails.
+- The eight cube-position values of the record: median and p95, for 1 s windows and for the whole 4 s rollout, for
+  each model. The pick-and-place paragraph of Sec. V-C prints six of them (not the whole-rollout p95). Each new value
+  must be within 0.005 mm of the record, which is half a unit of the printed 0.01 mm. If one value is outside this
+  limit, the test fails.
 - For information, the script also counts the per-episode errors and all numbers of each model record that are
   bit-identical. These counts do not affect PASS or FAIL.
 
@@ -64,9 +65,9 @@ can differ by more, because one rollout can take another contact branch. The pri
 
 ```
 c0_s62: checkpoint sha256 equal; counts episodes 3050, windows 27310, event_windows 12432, selected episodes 2000, selected 1 s windows 19887
-  tab:dynamics cube position, 1 s windows, p95: rerun 3.479354 mm, record 3.479354 mm, |diff| 0.00e+00 mm ok (printed 3.48)
+  Sec. V-C cube position, 1 s windows, p95: rerun 3.479354 mm, record 3.479354 mm, |diff| 0.00e+00 mm ok (printed 3.48)
   ...
 c1_s62: ...
-  tab:dynamics cube position, whole 4 s, p95: rerun 11.027570 mm, record 11.027570 mm, |diff| 0.00e+00 mm ok (printed 11.03)
+  Sec. V-C cube position, whole 4 s, p95: rerun 11.027570 mm, record 11.027570 mm, |diff| 0.00e+00 mm ok (not printed)
 PASS
 ```

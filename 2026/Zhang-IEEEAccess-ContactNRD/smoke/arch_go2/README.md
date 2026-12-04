@@ -1,6 +1,6 @@
 # T2 smoke test `arch_go2`: Go2 open-loop error on the lateral validation windows
 
-**What it checks.** It reruns the open-loop rollouts behind Table 3 (Go2 rows) and Fig. 2(f) for two of the 16 Go2
+**What it checks.** It reruns the open-loop rollouts behind Table 2 (Go2 rows) and Fig. 2(f) for two of the 16 Go2
 NRDs: the released 3T seed-62 NRD (FRESH-b, `go2_sand_finetune/nrd/fresh_b/`) and the 1T seed-62 NRD (the 1T policy
 NRD, `go2_sand_finetune/arch_ablation/nrd/go2_1t_s62/`). Each NRD runs 200 steps of 20 ms (4 s) from the recorded
 state of each of the 245 lateral-hold validation windows, with the recorded joint targets, on the released Chrono

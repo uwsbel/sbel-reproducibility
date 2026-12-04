@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# T2 smoke test, SO101 pick-and-place: the full sealed NRD test (3,050 scripted MuJoCo episodes) of both released
+# T2 smoke test, SO101 pick-and-place: the full open-loop NRD test (3,050 scripted MuJoCo episodes) of both released
 # NRDs, base c0_s62 and policy c1_s62, rerun on the GPU and compared with results/nrd/sealed_test.json.
 #
 #   python fetch.py --group t2-pickplace      # 381 MB

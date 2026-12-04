@@ -1,11 +1,11 @@
 {
  "repo": "uwsbel/NeDM",
  "repo_type": "dataset",
- "note": "Go2 architecture study (module arch_go2). Public files are pinned at the Go2 release revision (NeDM go2_sand_finetune/release_manifest.json); 'pending' files are staged for go2_sand_finetune/arch_ablation/ and not yet released.",
+ "note": "Go2 architecture study (module arch_go2). Files are pinned at the Hub revision of the Go2 release or of the architecture-study folder go2_sand_finetune/arch_ablation/ (see README.md).",
  "files": [
   {
    "path": "go2_sand_finetune/arch_ablation/code/go2nrd_abl-go2-arch_564680b.tar.gz",
-   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
    "sha256": "88f7f3f6de4c8de21b96bf717948e216dab545d857b9bb14b4c8cc0431f30261",
    "bytes": 13673847,
    "groups": [
@@ -15,7 +15,7 @@
   },
   {
    "path": "go2_sand_finetune/arch_ablation/gates/FRESH-a/gate_results.json",
-   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
    "sha256": "51c455d6598525f14ad8f96062b08366b488c960b3b92885ce3adf5f3e0a16c4",
    "bytes": 734948,
    "groups": [
@@ -25,7 +25,7 @@
   },
   {
    "path": "go2_sand_finetune/arch_ablation/gates/FRESH-b/gate_results.json",
-   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
    "sha256": "64966b1190d287bc5af9e05760aefaffba89bd47460bf6c0aace76046b9b3ffb",
    "bytes": 735081,
    "groups": [
@@ -35,7 +35,7 @@
   },
   {
    "path": "go2_sand_finetune/arch_ablation/gates/FRESH-c/gate_results.json",
-   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
    "sha256": "160849a8dd063bf81d7f0e9f3ca9a0e686e67a0099be5c69d060e4fc29158a10",
    "bytes": 735086,
    "groups": [
@@ -45,7 +45,7 @@
   },
   {
    "path": "go2_sand_finetune/arch_ablation/gates/FRESH-d/gate_results.json",
-   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
    "sha256": "8ebf2aa00a9bbd0e046e79fc87658c100927d684f728be38446ccdd317cf33e0",
    "bytes": 734611,
    "groups": [
@@ -55,7 +55,7 @@
   },
   {
    "path": "go2_sand_finetune/arch_ablation/gates/flag_agreement/FRESH-b.json",
-   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
    "sha256": "11bbb0d19846bcee2f8b38404bb392875f95b6dae8f6e54da1d2731732895808",
    "bytes": 6323,
    "groups": [
@@ -65,7 +65,7 @@
   },
   {
    "path": "go2_sand_finetune/arch_ablation/gates/flag_agreement/go2_1m_s62.json",
-   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
    "sha256": "030804780358e2de1b403fd9ba9af348b13175d8d397f94e59180559cc65e297",
    "bytes": 6308,
    "groups": [
@@ -75,7 +75,7 @@
   },
   {
    "path": "go2_sand_finetune/arch_ablation/gates/flag_agreement/go2_1t_s62.json",
-   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
    "sha256": "86df07aa843455de74d4e31eb93f1c852ac3bc0781966e70a1cd9fc99bfbd91a",
    "bytes": 6300,
    "groups": [
@@ -85,7 +85,7 @@
   },
   {
    "path": "go2_sand_finetune/arch_ablation/gates/flag_agreement/go2_3m_s62.json",
-   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
    "sha256": "0dd565247a966a8c487ea24257457e20fb25f7d7456b95c4306cc16e4c803d12",
    "bytes": 6320,
    "groups": [
@@ -95,7 +95,7 @@
   },
   {
    "path": "go2_sand_finetune/arch_ablation/gates/go2_1m_s61/gate_results.json",
-   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
    "sha256": "a14579e348ce3e01697cf25303a9a42ff83d7994f4a2c05afdedfbb03edc908a",
    "bytes": 733892,
    "groups": [
@@ -105,7 +105,7 @@
   },
   {
    "path": "go2_sand_finetune/arch_ablation/gates/go2_1m_s62/gate_results.json",
-   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
    "sha256": "7099d19973abca2492ae704f9e205c4e04701359f17097b54a7cb0f731500df6",
    "bytes": 734720,
    "groups": [
@@ -115,7 +115,7 @@
   },
   {
    "path": "go2_sand_finetune/arch_ablation/gates/go2_1m_s63/gate_results.json",
-   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
    "sha256": "f5774f0bcba1dae1bfceeeeb55af74db346959ce7d5ff0faef4159adb910ae91",
    "bytes": 734278,
    "groups": [
@@ -125,7 +125,7 @@
   },
   {
    "path": "go2_sand_finetune/arch_ablation/gates/go2_1m_s64/gate_results.json",
-   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
    "sha256": "49e9274700bc61a1910a92a2553d64dd8e09afc36f01e32c019fe4e38a4498c0",
    "bytes": 733269,
    "groups": [
@@ -135,7 +135,7 @@
   },
   {
    "path": "go2_sand_finetune/arch_ablation/gates/go2_1t_s61/gate_results.json",
-   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
    "sha256": "1753e93f16b1bf2232ca28cdc64903461153c40c4a137745edb71d5e994d8058",
    "bytes": 733130,
    "groups": [
@@ -145,7 +145,7 @@
   },
   {
    "path": "go2_sand_finetune/arch_ablation/gates/go2_1t_s62/gate_results.json",
-   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
    "sha256": "44dcfc5c70f43f635ca83106ff533c2cf62928ba474da21709ae8a59e36f0783",
    "bytes": 733851,
    "groups": [
@@ -155,7 +155,7 @@
   },
   {
    "path": "go2_sand_finetune/arch_ablation/gates/go2_1t_s63/gate_results.json",
-   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
    "sha256": "e57ed7e05a901936646eaed9b1b7c8bf1b89643f3e717ddc3eaf96ac8eb8f856",
    "bytes": 733338,
    "groups": [
@@ -165,7 +165,7 @@
   },
   {
    "path": "go2_sand_finetune/arch_ablation/gates/go2_1t_s64/gate_results.json",
-   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
    "sha256": "e469c1359bd9ff76aa41fe67f30ff737d6ca58bbf79560cedb93426ce653feb4",
    "bytes": 733388,
    "groups": [
@@ -175,7 +175,7 @@
   },
   {
    "path": "go2_sand_finetune/arch_ablation/gates/go2_3m_s61/gate_results.json",
-   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
    "sha256": "f9e87cc9178859640ace189cf014548385e127143996fccd8c6004a0b851a3a1",
    "bytes": 734638,
    "groups": [
@@ -185,7 +185,7 @@
   },
   {
    "path": "go2_sand_finetune/arch_ablation/gates/go2_3m_s62/gate_results.json",
-   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
    "sha256": "2d8a164e3ee38a4a84f5ab8c9904f3420cb0b0447e698af844927ed73de9eadc",
    "bytes": 733935,
    "groups": [
@@ -195,7 +195,7 @@
   },
   {
    "path": "go2_sand_finetune/arch_ablation/gates/go2_3m_s63/gate_results.json",
-   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
    "sha256": "c89cbee377cc4eb6d92e1a85e2997cdf6fe5a7faf39e3d9b373f6c7819665793",
    "bytes": 734927,
    "groups": [
@@ -205,7 +205,7 @@
   },
   {
    "path": "go2_sand_finetune/arch_ablation/gates/go2_3m_s64/gate_results.json",
-   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
    "sha256": "c2862dcb4fefd6b0e5c93d1491b594140ade8fe8be3757dc80c42e95b23b5c34",
    "bytes": 734270,
    "groups": [
@@ -215,7 +215,7 @@
   },
   {
    "path": "go2_sand_finetune/arch_ablation/horizon4s/horizon4s.py",
-   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
    "sha256": "7f3e0528402f7fb6c020d4a370f80c4819b02825c456b09fde182a366cffeab0",
    "bytes": 27655,
    "groups": [
@@ -225,7 +225,7 @@
   },
   {
    "path": "go2_sand_finetune/arch_ablation/horizon4s/horizon4s_errors.json",
-   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
    "sha256": "b2402361d9c8434edc3fc8f95b6b73baf40d9fa486f558281055dc6ed116ce0e",
    "bytes": 7873995,
    "groups": [
@@ -237,7 +237,7 @@
   },
   {
    "path": "go2_sand_finetune/arch_ablation/horizon4s/windows_g1_grid4s.json",
-   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
    "sha256": "3c8ccd3d446ef9fc14636e8d069432d81a2f0aa8393e62ee3a9ceeb3515e2939",
    "bytes": 622447,
    "groups": [
@@ -247,7 +247,7 @@
   },
   {
    "path": "go2_sand_finetune/arch_ablation/nrd/fresh_a/complete.json",
-   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
    "sha256": "e4e95d095ed2d3169a45a0eec4c0e1e1af1b18e29b9acefa772bacab6cd423d8",
    "bytes": 27685,
    "groups": [
@@ -257,7 +257,7 @@
   },
   {
    "path": "go2_sand_finetune/arch_ablation/nrd/fresh_c/complete.json",
-   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
    "sha256": "aa6672ed81e2f76f89b40234aa465d85638522ba5a0583a1ba9d81c65ea55745",
    "bytes": 27677,
    "groups": [
@@ -267,7 +267,7 @@
   },
   {
    "path": "go2_sand_finetune/arch_ablation/nrd/fresh_d/complete.json",
-   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
    "sha256": "2ee72764328dd3f00e91415854d5b140c369cc5693ae6f2e0ee40a37636a05ed",
    "bytes": 27697,
    "groups": [
@@ -277,7 +277,7 @@
   },
   {
    "path": "go2_sand_finetune/arch_ablation/nrd/go2_1m_s61/complete.json",
-   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
    "sha256": "e67877e0385540d39369d430c7b681ece46b7ac72efed146eb5a0b278a10b7ba",
    "bytes": 30667,
    "groups": [
@@ -287,7 +287,7 @@
   },
   {
    "path": "go2_sand_finetune/arch_ablation/nrd/go2_1m_s61/export.json",
-   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
    "sha256": "886c5a2ec345e4ffa492721eb5a1a6cf270205997f391891e24abeadf6c174ad",
    "bytes": 786,
    "groups": [
@@ -297,7 +297,7 @@
   },
   {
    "path": "go2_sand_finetune/arch_ablation/nrd/go2_1m_s62/complete.json",
-   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
    "sha256": "5b0cceadb7dbe752c2001874bda048a7ac79753dd18cb92b4fce75c265c37c77",
    "bytes": 30661,
    "groups": [
@@ -307,7 +307,7 @@
   },
   {
    "path": "go2_sand_finetune/arch_ablation/nrd/go2_1m_s62/export.json",
-   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
    "sha256": "d102dea6e323f4c2425927a528dbe456e3f9bda8eccf22b0506f3390a7b25c93",
    "bytes": 786,
    "groups": [
@@ -317,7 +317,7 @@
   },
   {
    "path": "go2_sand_finetune/arch_ablation/nrd/go2_1m_s63/complete.json",
-   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
    "sha256": "2756ca98a44a77391b72066553e035d0bc93eff35a059d8b47f481cadae8aed4",
    "bytes": 30659,
    "groups": [
@@ -327,7 +327,7 @@
   },
   {
    "path": "go2_sand_finetune/arch_ablation/nrd/go2_1m_s63/export.json",
-   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
    "sha256": "10d3b16537b6193e9fdffd18b54187d6e704863aa3e5dc7bbcb7a67b49b5e36a",
    "bytes": 786,
    "groups": [
@@ -337,7 +337,7 @@
   },
   {
    "path": "go2_sand_finetune/arch_ablation/nrd/go2_1m_s64/complete.json",
-   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
    "sha256": "a00b6c2e9b8608815f1b30255231c91cb96371a93321b4194589e62b9e9fc8f1",
    "bytes": 30679,
    "groups": [
@@ -347,7 +347,7 @@
   },
   {
    "path": "go2_sand_finetune/arch_ablation/nrd/go2_1m_s64/export.json",
-   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
    "sha256": "bf274ee4b2d3f2e28ca5448f2c0da0dd0b8116c8126c6f5580031e681018449f",
    "bytes": 786,
    "groups": [
@@ -357,7 +357,7 @@
   },
   {
    "path": "go2_sand_finetune/arch_ablation/nrd/go2_1t_s61/complete.json",
-   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
    "sha256": "e68435169cb35aab1faa083c97101ac1d80d576d1093fd0ef42ac7cfa8746efe",
    "bytes": 30676,
    "groups": [
@@ -367,7 +367,7 @@
   },
   {
    "path": "go2_sand_finetune/arch_ablation/nrd/go2_1t_s61/export.json",
-   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
    "sha256": "9c2652aa9777f8900bf5bf4e66a37e7d3d02c33a0ebd8d3850b1e59153dfe5ca",
    "bytes": 786,
    "groups": [
@@ -377,7 +377,7 @@
   },
   {
    "path": "go2_sand_finetune/arch_ablation/nrd/go2_1t_s62/complete.json",
-   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
    "sha256": "dee17f78ed2b55faa8eeb6f35b5e1d28d02a1c6e1ecf1e630124fe5f8d1fa32b",
    "bytes": 30670,
    "groups": [
@@ -387,7 +387,7 @@
   },
   {
    "path": "go2_sand_finetune/arch_ablation/nrd/go2_1t_s62/export.json",
-   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
    "sha256": "56d327000cd41e788054aae41ab28ab97321bd2d74a059601a8dc2094b253386",
    "bytes": 786,
    "groups": [
@@ -397,7 +397,7 @@
   },
   {
    "path": "go2_sand_finetune/arch_ablation/nrd/go2_1t_s62/go2_1t_s62_loader.pt",
-   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
    "sha256": "f3a2300dc7ae74e02e452f4d34838835ff7d0dd2ac972a6c0607b3655caadaca",
    "bytes": 10030907,
    "groups": [
@@ -407,7 +407,7 @@
   },
   {
    "path": "go2_sand_finetune/arch_ablation/nrd/go2_1t_s63/complete.json",
-   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
    "sha256": "69151258c8867aa2454825616711e6b2e2b5c5dc2875a5e9779f53eee54972a9",
    "bytes": 30668,
    "groups": [
@@ -417,7 +417,7 @@
   },
   {
    "path": "go2_sand_finetune/arch_ablation/nrd/go2_1t_s63/export.json",
-   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
    "sha256": "b024c2ae239274f59a27c8fd4a952f6e3eacb5f5d3be6e0c29ac1cbf91ebb5be",
    "bytes": 786,
    "groups": [
@@ -427,7 +427,7 @@
   },
   {
    "path": "go2_sand_finetune/arch_ablation/nrd/go2_1t_s64/complete.json",
-   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
    "sha256": "d58a3f0179ba7dd1f9cf357e6170d0fbc01f6676e7db67d310d81f9517ec4742",
    "bytes": 30688,
    "groups": [
@@ -437,7 +437,7 @@
   },
   {
    "path": "go2_sand_finetune/arch_ablation/nrd/go2_1t_s64/export.json",
-   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
    "sha256": "e9197fde0964f6a0e19b649b48db913854e0c52bc3188b1b2227ff5d0d6595dc",
    "bytes": 786,
    "groups": [
@@ -447,7 +447,7 @@
   },
   {
    "path": "go2_sand_finetune/arch_ablation/nrd/go2_3m_s61/complete.json",
-   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
    "sha256": "3c2c828e3dbb8118b14f45993d44abbab3ac74e04496a4c5a471f64839a11223",
    "bytes": 28967,
    "groups": [
@@ -457,7 +457,7 @@
   },
   {
    "path": "go2_sand_finetune/arch_ablation/nrd/go2_3m_s61/export.json",
-   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
    "sha256": "f0a55d02c594953564b93718ab1f4b0621d32aeb050f8b70fd35155c170fc2a9",
    "bytes": 696,
    "groups": [
@@ -467,7 +467,7 @@
   },
   {
    "path": "go2_sand_finetune/arch_ablation/nrd/go2_3m_s62/complete.json",
-   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
    "sha256": "85e2a3f56c790e94dbacf3b82400e6f41b4496c33fa301515d2c7ea54482804f",
    "bytes": 28959,
    "groups": [
@@ -477,7 +477,7 @@
   },
   {
    "path": "go2_sand_finetune/arch_ablation/nrd/go2_3m_s62/export.json",
-   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
    "sha256": "1659561c000203553cf304fca7b9c34d57afaf72f1bbde3f327424dc228812f8",
    "bytes": 696,
    "groups": [
@@ -487,7 +487,7 @@
   },
   {
    "path": "go2_sand_finetune/arch_ablation/nrd/go2_3m_s62/go2_3m_s62_loader.pt",
-   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
    "sha256": "7da4ce7b24d5adb362826a838661f83883bbf19fb727099f7794ed18f03e37ff",
    "bytes": 10121195,
    "groups": [
@@ -497,7 +497,7 @@
   },
   {
    "path": "go2_sand_finetune/arch_ablation/nrd/go2_3m_s63/complete.json",
-   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
    "sha256": "3d38a9261da1e8b19f6bef50c71cdfe734068fe216d96446bda51a879be1bd22",
    "bytes": 28959,
    "groups": [
@@ -507,7 +507,7 @@
   },
   {
    "path": "go2_sand_finetune/arch_ablation/nrd/go2_3m_s63/export.json",
-   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
    "sha256": "67d3f76dccfa9b5b8474872f183b74a9382d74c49044e3df17cfc8af123aeee1",
    "bytes": 696,
    "groups": [
@@ -517,7 +517,7 @@
   },
   {
    "path": "go2_sand_finetune/arch_ablation/nrd/go2_3m_s64/complete.json",
-   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
    "sha256": "f7f4f3e9be663074e729e3e582235d520a8a680c80fe4ccc75ede803895fde4d",
    "bytes": 28979,
    "groups": [
@@ -527,7 +527,7 @@
   },
   {
    "path": "go2_sand_finetune/arch_ablation/nrd/go2_3m_s64/export.json",
-   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
    "sha256": "a771c898d60b6be7a3cf5b867b8661c1996e3f060a85af7edc0a46515ed5ef69",
    "bytes": 696,
    "groups": [
@@ -537,7 +537,7 @@
   },
   {
    "path": "go2_sand_finetune/arch_ablation/selection_suite/aggregate_ablsel1.json",
-   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
    "sha256": "2db7ee50d8ad0643dadbb5683af179eebc9fe0422f5697fc71de9f98f0ca4282",
    "bytes": 1702383,
    "groups": [
@@ -547,7 +547,7 @@
   },
   {
    "path": "go2_sand_finetune/arch_ablation/selection_suite/candidates_abl.json",
-   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
    "sha256": "17edc22d0c74d580b4ee1e52edbe8c85decb8a78f5b6429d5a4f2a4a99fd3e1e",
    "bytes": 13088,
    "groups": [
@@ -557,7 +557,7 @@
   },
   {
    "path": "go2_sand_finetune/arch_ablation/selection_suite/rigid_results_ablsel1.json",
-   "revision": "8eaa4e0540b36158f0f78fbf62eb9b0e40d1ab43",
+   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
    "sha256": "077a6db90856337e86d07858b4a546c59988c289e2df2b4d24f8dbb053ce4705",
    "bytes": 690491,
    "groups": [
@@ -611,16 +611,6 @@
    "revision": "ee97b73e395e690659a50b45db8a32bda97a9575",
    "sha256": "bb04b8b454221d791847a66b0f7957273991f1cb2810ff90ec0f053173016541",
    "bytes": 734705,
-   "groups": [
-    "t1"
-   ],
-   "used_by": "checks/arch_go2.py"
-  },
-  {
-   "path": "go2_sand_finetune/policy/v2n_s81/deploy/legged_rl_deploy_package/policy.onnx",
-   "revision": "ee97b73e395e690659a50b45db8a32bda97a9575",
-   "sha256": "1419d9722698c23a04b8805dd15f6eb25710e1f11860ffbad0cb1a63159674e9",
-   "bytes": 763848,
    "groups": [
     "t1"
    ],

@@ -3,7 +3,7 @@
 Re-runs the acceptance gate of the released Go2 NRD (FRESH-b, three Transformers) with the base policy in the loop,
 on the held-out lateral test windows of Chrono CRM, and compares the result with the released gate record.
 
-It checks the Go2 row of Table 2 (share of stalled 4 s windows, NRD 33.2% / Chrono 54.2%) and the gate numbers of
+It checks the Go2 text of Sec. V-C (share of stalled 4 s windows, NRD 33.2% / Chrono 54.2%) and the gate numbers of
 Appendix B-B (gap 0.210, limit 0.239), on 262 windows of 4 s from 30 parents of the 60 held-out test episodes.
 
 ```
