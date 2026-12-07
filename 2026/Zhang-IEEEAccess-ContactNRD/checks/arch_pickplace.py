@@ -4,7 +4,11 @@ Records:
   so101_pick_place/results/nrd/sealed_test.json             released test record of the 3T (policy NRD c1_s62)
   so101_pick_place/nrd/c1_s62/complete.json                 released policy NRD (SHA-256 of the file the study used)
   so101_pick_place/nrd_data/policy_v3/manifest.json         released data manifest (the seven data policies)
+  so101_pick_place/release_manifest.json                    SHA-256 of the released 3T run-b teacher (second computer)
   so101_pick_place/arch_ablation/...                        the study records (3M, 1T, 1M NRDs, teachers, evaluations)
+  so101_pick_place/arch_ablation/nrd/3m_c1_s62/best.pt      the 3M NRD, read without torch for its tensor shapes only
+  so101_pick_place/arch_ablation/eval/mujoco{,_second_computer}/  per-task MuJoCo records of the twelve teachers (Table 3;
+                                                            second computer)
 
 Labels: 3t = released policy NRD c1_s62; 3m; 1tlt / 1mlt = one network with a trained linear path (the 1T and 1M of
 the tables). The release also holds one-network models without a linear path (1t, 1m) and with a fixed one (1tlf,
@@ -12,7 +16,10 @@ the tables). The release also holds one-network models without a linear path (1t
 """
 import math
 
-from checks.common import eq, load_json, num
+import numpy as np
+
+from checks.arch_justin import torch_dict
+from checks.common import eq, load_json, num, path
 
 A = "so101_pick_place/arch_ablation"
 HELD = "fixed_jaw_cube+moving_jaw_cube"          # cube in both jaws and off the table at the window start
@@ -90,6 +97,18 @@ def run(data_dir):
     rows.append(claim("pp_param_within1", f"{VIA}, pick-and-place 3M and 1M within 1 %", "within 1%",
                       ", ".join(f"{k} {v:+.3f} %" for k, v in small.items()),
                       max(abs(v) for v in small.values()) < 1.0))
+    # Sec. VI-A: 3M trunks, from the tensor shapes of the 3M NRD (read without torch)
+    sd = torch_dict(path(data_dir, f"{A}/nrd/3m_c1_s62/best.pt"))["model_state_dict"]
+    shape = {}
+    for net in ("core", "collision", "contact"):
+        pre = f"{net}.trunk.blocks."
+        blocks = {k[len(pre):].split(".")[0] for k in sd if k.startswith(pre)}
+        width = {sd[k][0] for k in sd if k.startswith(pre) and k.endswith(".ln.weight")} | {sd[f"{net}.trunk.inp.weight"][0]}
+        shape[net] = (len(blocks), width)
+    rows.append(claim("pp_trunk_3m", f"{VIA}, pick-and-place 3M, two-block residual MLP of width 256 in place of each "
+                      "Transformer encoder (core, collision, contact)", "two blocks of width 256",
+                      "; ".join(f"{k} {nb} blocks, width {sorted(w)}" for k, (nb, w) in shape.items()),
+                      all(nb == 2 and w == {256} for nb, w in shape.values())))
 
     # ---------------------------------------------------------------- Sec. VI-F and Fig. 2(e): MLP against Transformer trunks
     vals = {k: (win(model[k])["cube"]["pos_m"]["median"], win(model[k])["cube"]["pos_m"]["p95"],
@@ -157,10 +176,61 @@ def run(data_dir):
         rows.append(num(f"pp_3t_mj_max[{where}]", f"{where}, 3T teachers in MuJoCo, high", "253", max(mj("3t"))))
         rows.append(eq(f"pp_tasks_txt[{where}]", f"{where}, development tasks (of 256)", "256", ntask))
     one_mj = mj("1tlt") + mj("1mlt")
+    # ---------------------------------------------------------------- Sec. VI-D, abstract, Sec. I, Sec. X: second computer
+    # The same MuJoCo evaluation of the twelve teachers on a second computer (eval/mujoco_second_computer/), compared task
+    # by task with the per-task records of Table 3 (eval/mujoco/<label>/). Counts are net: solved there minus solved here.
+    SC = f"{A}/eval/mujoco_second_computer"
+    keys = [(lab, x) for lab in ("3t", "3m", "1tlt", "1mlt") for x in "abc"]
+
+    def gate2(rel):
+        with np.load(path(data_dir, rel), allow_pickle=False) as z:
+            return {k: z[k] for k in ("success", "seeds", "world", "device", "policy_sha256")}
+
+    ref = {k: gate2(f"{A}/eval/mujoco/{k[0]}/tA_{k[0]}_s62_{k[1]}_final_gate2.npz") for k in keys}
+    sec = {k: gate2(f"{SC}/tA_{k[0]}_s62_{k[1]}_final_gate2.npz") for k in keys}
+    ok_ref = all(int(ref[k]["success"][:256].sum()) == t[k[0]][k[1]]["mujoco"]["success"] for k in keys)
+    rows.append(claim("pp_sc_ref_records", f"{POL}, MuJoCo column: the per-task records give the table counts",
+                      "Table 3 counts", f"per-task records eval/mujoco/ equal results.json in {len(keys)} runs: {ok_ref}",
+                      ok_ref))
+    same_in = [k for k in keys if np.array_equal(ref[k]["seeds"], sec[k]["seeds"]) and len(sec[k]["seeds"]) == 256
+               and str(sec[k]["world"]) == "mujoco" and str(sec[k]["device"]) == "cpu"]
+    other_sha = [k for k in keys if str(ref[k]["policy_sha256"]) != str(sec[k]["policy_sha256"])]
+    rel_b = load_json(data_dir, "so101_pick_place/release_manifest.json")["files"][
+        "so101_pick_place/teacher/t0_nC1_s62_b/model_00171.pt"]["sha256"]
+    sec_b = str(sec[("3t", "b")]["policy_sha256"])
+    rows.append(eq("pp_sc_teachers", f"{VID}, second computer: the same MuJoCo evaluation of the twelve teachers "
+                   "(same 256 task seeds, CPU MuJoCo, same teacher file; 3T run b: the released copy "
+                   "so101_pick_place/teacher/t0_nC1_s62_b; SHA-256 checked here)", "12",
+                   len(same_in) if other_sha in ([], [("3t", "b")]) and sec_b == rel_b
+                   else f"{len(same_in)}; other files: {other_sha}; 3T run b {sec_b[:8]}, released copy {rel_b[:8]}"))
+    succ = {k: (ref[k]["success"][:256].astype(bool), sec[k]["success"][:256].astype(bool)) for k in keys}
+    same = {k: int((a == b).sum()) for k, (a, b) in succ.items()}
+    net = {k: int(b.sum()) - int(a.sum()) for k, (a, b) in succ.items()}
+    flips = {k: (int((~a & b).sum()), int((a & ~b).sum())) for k, (a, b) in succ.items()}
+    three = [k for k in keys if k[0] in ("3t", "3m")]
+    rows.append(claim("pp_sc_same_3t3m", f"{VID}, second computer: the 3T and 3M teachers solved the same tasks as in "
+                      "Table 3 (task by task)", "the same tasks",
+                      "tasks with the same outcome (of 256): " + ", ".join(f"{a.upper()} {x} {same[a, x]}" for a, x in three),
+                      all(same[k] == 256 for k in three)))
+    one = [k for k in keys if k[0] in ("1tlt", "1mlt")]
+    more = [k for k in one if net[k] > 0]
+    txt = "; ".join(f"{a} {x} {net[a, x]:+d} (+{flips[a, x][0]} -{flips[a, x][1]})" for a, x in one)
+    rows.append(claim("pp_sc_more_n", f"{VID}, second computer: three of the six one-network teachers solved more tasks, "
+                      "none fewer", "three of six", f"net change per teacher (tasks gained, lost): {txt}",
+                      len(one) == 6 and len(more) == 3 and all(net[k] >= 0 for k in one)))
+    rows.append(eq("pp_sc_more_min", f"{VID}, second computer: one-network teachers, tasks more (net), low", "1",
+                   min(net[k] for k in more) if more else "none"))
+    rows.append(eq("pp_sc_more_max", f"{VID}, second computer: one-network teachers, tasks more (net), high", "3",
+                   max(net[k] for k in more) if more else "none"))
+    best_sc = max(int(succ[k][1].sum()) for k in one)
+    rows.append(eq("pp_sc_at_most", f"{VID}, second computer: one-network teachers, at most", "31", best_sc))
+    best_ref = max(one_mj)
     for where in ("Abstract", INTRO, CONCL):
-        rows.append(num(f"pp_best_one[{where}]", f"{where}, single-network (1T, 1M) teachers in MuJoCo, at most", "29",
-                        max(one_mj)))
-    for where in (VID, INTRO, CONCL):
+        rows.append(claim(f"pp_best_one[{where}]", f"{where}, single-network (1T, 1M) teachers in MuJoCo, 'about 30 at "
+                          "most' (within one task of 30 on both computers)", "about 30 at most",
+                          f"at most {best_ref} (Table 3 records), at most {best_sc} (second computer)",
+                          abs(best_ref - 30) <= 1 and abs(best_sc - 30) <= 1))
+    for where in (VID, INTRO, CONCL, "Abstract"):
         rows.append(num(f"pp_3m_max[{where}]", f"{where}, 3M teachers in MuJoCo, at most", "5", max(mj("3m"))))
     others = max(max(mj(lab)) for lab in ("3m", "1tlt", "1mlt"))
     rows.append(claim("pp_3t_most", f"{INTRO} (contributions), 3T teachers solved the most pick-and-place tasks in MuJoCo",

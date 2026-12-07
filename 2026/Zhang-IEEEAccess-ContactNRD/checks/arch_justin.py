@@ -4,15 +4,14 @@ the abstract, Sec. I and Sec. X).
 Sources (repo paths of the Hugging Face dataset uwsbel/NeDM):
   contact_nrd/arch_ablation/          the 3M, 1T, 1M runs and the error-against-horizon files (rev 3d6517d8)
   contact_nrd/g1_locomotion/models/   training record of the released G1 3T (rev cba82611)
-  contact_nrd/so101_push_t/           push-T test set (contact labels, rev d68fa3c4) and the test record of the
-                                      two scripted-push 3T (rev 881735e8)
+  contact_nrd/so101_push_t/           push-T test set (contact labels, rev d68fa3c4)
   so101_push_rl/nrd/rot_sc8_s61/      the push-T 3T (the model used for PPO, rev 5ea250d5)
   contact_nrd/arch_rescore/           local rescoring of the release: per-shot pool rollouts and per-episode
-                                      G1 whole-episode errors (rev 881735e8, tag nrd-access-2026)
+                                      G1 whole-episode errors (rev ad2172e1, tag nrd-access-2026)
 
 Every value is recomputed from these records with numpy and the standard library. Checkpoints are read with a
 restricted unpickler (no torch): the push-T 3T only for its stored per-episode validation errors, the 3M and 1T
-of contact_nrd/arch_ablation only for the names and shapes of their tensors (trunk blocks, widths, linear path).
+of contact_nrd/arch_ablation only for the names and shapes of their tensors (trunk blocks, widths, layers, linear path).
 """
 import collections
 import json
@@ -266,22 +265,19 @@ def run(data_dir):
     rc3 = load_json(d, "contact_nrd/g1_locomotion/models/seed61_training/run_config.json")["config"]
     rows.append(eq("updates_3t_run", f"{VA}: length of one 3T run (released G1 3T, seed 61: collision + cotrain "
                    "updates)", "150,000", rc3["collision"]["updates"] + rc3["cotrain"]["updates"]))
-    rows.append(eq("updates_3t_collision", f"{VA}: collision updates of one 3T run (released G1 3T, seed 61)", "30,000",
-                   rc3["collision"]["updates"]))
-    rows.append(eq("updates_3t_cotrain", f"{VA}: co-training updates of one 3T run (released G1 3T, seed 61)",
-                   "120,000", rc3["cotrain"]["updates"]))
     short = {"bouncing_ball": "ball", "pool": "pool", "so101_push_t": "push-T", "g1_locomotion": "G1"}
     n3t = {c: sum(1 for k in allh[c]["models"] if k.startswith("3t")) for c in CASES}
-    # push-T: the scripted-push 3T of Sec. V (the 3T of Table 2 is the model used for PPO, note c)
-    n3t["so101_push_t"] = len(load_json(d, "contact_nrd/so101_push_t/results/test_seed61_seed62.json")["models"])
     two = [short[c] for c in CASES if n3t[c] == 2]
+    pt3 = [r["run"] for r in allh["so101_push_t"]["runs"].values() if r["arch"] == "3t"]    # the push-T policy NRD
     one = all(sum(1 for k in allh[c]["models"] if k.startswith(lab.lower())) == 1
               for c in CASES for lab in ["3M", "1T", "1M"])
-    rows.append(eq("seeds", f"{VA}: training seeds (ball, pool, push-T, G1): systems whose 3T has two (push-T: the "
-                   "scripted-push NRDs of Sec. V); 3M, 1T, 1M", "3T two in ball, pool, push-T, G1; others one",
-                   f"3T two in {', '.join(two)}; others {'one' if one else 'not one'}"))
+    rows.append(eq("seeds", f"{VA}: training seeds: systems whose 3T has two (ball, pool, G1); the push-T 3T (the "
+                   "push-T policy NRD, run so101/rot_sc8_s61) one model; 3M, 1T, 1M one",
+                   "3T two in ball, pool, G1; push-T 3T one model; others one",
+                   f"3T two in {', '.join(two)}; push-T 3T "
+                   f"{'one model' if pt3 == ['so101/rot_sc8_s61'] else pt3}; others {'one' if one else 'not one'}"))
 
-    # trunk shapes and linear paths, from the tensor shapes of the released checkpoints
+    # 3M trunks, 1T layers and linear paths, from the tensor shapes of the released checkpoints
     words = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight"]
     trunk3m, layers1t, lin1t = set(), set(), set()
     for c in CASES:
@@ -296,8 +292,8 @@ def run(data_dir):
         layers1t.add(len({k.split(".")[2] for k in sd if k.startswith("backbone.blocks.")}))
         lin1t.add(any(k == "lin" or k.endswith(".lin") for k in sd))
     n_b, w_b = next(iter(trunk3m))
-    rows.append(eq("trunk_3m", f"{VA}: 3M, each MLP trunk (core, collision, contact; ball, pool, push-T, G1)",
-                   "two blocks of width 256",
+    rows.append(eq("trunk_3m", f"{VA}: 3M, two-block residual MLP of width 256 in place of each Transformer encoder "
+                   "(core, collision, contact; ball, pool, push-T, G1)", "two blocks of width 256",
                    f"{words[n_b]} blocks of width {w_b[0]}" if len(trunk3m) == 1 and len(w_b) == 1
                    else str(sorted(trunk3m))))
     rows.append(eq("layers_1t", f"{VA}: 1T, Transformer layers (ball, pool, push-T, G1)", "six layers",
@@ -338,10 +334,6 @@ def run(data_dir):
             rows.append(eq(f"rank1_{c}_{s}", f"{VC}: lowest {s} error, {c}", "3T", o[0]))
             if c != "so101_push_t":
                 rows.append(eq(f"rank2_{c}_{s}", f"{VC}: second lowest {s} error, {c}", "3M", o[1]))
-    for cid, p, c, lab, j in [("ball_3T", "0.90", "bouncing_ball", "3T", 0), ("ball_1T", "7.37", "bouncing_ball", "1T", 0)]:
-        rows.append(num(f"txt_{cid}", f"{VC}: {c}, median, {lab} (mm)", p, val[c][lab][j], mm))
-    rows.append(num("txt_pool_ratio_1T", f"{VC}: pool, ball B at 2 s, 1T median / 3T median", "4.5",
-                    val["pool"]["1T"][0] / val["pool"]["3T"][0]))
     pt = val["so101_push_t"]
     r_med = sorted(pt[lab][0] / pt["3T"][0] for lab in ["1T", "1M"])
     r_p95 = {lab: pt[lab][1] / pt["3T"][1] for lab in ["1T", "1M"]}
@@ -349,9 +341,6 @@ def run(data_dir):
     rows.append(num("txt_pusht_ratio_med_hi", f"{VC}: push-T, one-network median / 3T median, higher", "2.5", r_med[1]))
     for lab in ["1T", "1M"]:
         rows.append(num(f"txt_pusht_ratio_p95_{lab}", f"{VC}: push-T, p95 / 3T p95, {lab}", "1.3", r_p95[lab]))
-    for j, s in enumerate(["median", "p95"]):
-        rows.append(eq(f"txt_pusht_largest_{s}", f"{VC}: push-T, largest {s} error of the four", "3M",
-                       max(LAB, key=lambda lab: pt[lab][j])))
 
     # ---------------- Sec. VI-E text (G1) ----------------
     rows.append(eq("txt_g1_episodes", f"{VE}: G1, all test episodes", "3,608", rep["episodes"]))
@@ -381,20 +370,17 @@ def run(data_dir):
         rows.append(eq(f"trunk_less_{c}", f"{VF}: {short[c]}, 3M less accurate than the 3T (Table 2, {what[c]})",
                        "less accurate",
                        "less accurate" if all(a > b for a, b in zip(e["3M"], e["3T"])) else "not in every error"))
-    for cid, p, v in [("g1_whole_1s", "4.4", curve["3M"][ti[1.0]] / curve["3T"][ti[1.0]]),
-                      ("g1_whole_5s", "2.8", curve["3M"][ti[5.0]] / curve["3T"][ti[5.0]]),
-                      ("g1_whole_10s", "2.7", curve["3M"][ti[10.0]] / curve["3T"][ti[10.0]])]:
-        rows.append(num(f"trunk_{cid}", f"{VF}: 3M / 3T, {cid.replace('_', ' ')}", p, v))
 
-    # ---------------- Abstract, Sec. I, Sec. X: the same pool, ball, and G1 values ----------------
+    # ---------------- Abstract, Sec. I, Sec. X: the same pool values ----------------
     intro = "Sec. I text"
     for wid, where in [("abs", "Abstract"), ("intro", intro), ("concl", "Sec. X (conclusion) text")]:
         rows.append(num(f"{wid}_pool_share_lo", f"{where}: pool, one-network share toward the impact side, lower (%)",
                         "83", min(share["1T"], share["1M"])))
         rows.append(num(f"{wid}_pool_share_hi", f"{where}: pool, one-network share toward the impact side, higher (%)",
                         "84", max(share["1T"], share["1M"])))
-        lab50 = ("share for the three-network models (3T and 3M; %)" if wid == "intro" else
-                 "50% chance level, equal to the share of the three-network models (3T and 3M; %)")
+        lab50 = {"abs": "three networks (3T and 3M) in ...%, the rate of a drift that ignores the shot",
+                 "intro": "share for the three-network models (3T and 3M; %)",
+                 "concl": "50% for a drift that ignores the shot (= share of the 3T and 3M)"}[wid]
         rows.append(num(f"{wid}_pool_share_3", f"{where}: pool, {lab50}", "50",
                         share["3T"] if abs(share["3T"] - share["3M"]) < 1e-9 else -1))
         for lab in ["3T", "3M"]:
@@ -405,12 +391,6 @@ def run(data_dir):
                     min(shift["1T"], shift["1M"])))
     rows.append(num("intro_pool_shift_hi", f"{intro}: pool, one-network sideways shift at the median, higher (mm)", "0.18",
                     max(shift["1T"], shift["1M"])))
-    for lab, p in [("3T", "0.90"), ("1T", "7.37")]:
-        rows.append(num(f"intro_ball_{lab}", f"{intro}: ball at 1.7 s, median, {lab} (mm)", p, val["bouncing_ball"][lab][0], mm))
-    for lab, p in [("1T", "38.7"), ("3T", "61.8")]:
-        rows.append(num(f"intro_g1_1s_{lab}", f"{intro}: G1, p95 root error after 1 s, {lab} (mm)", p, g1[lab], mm))
-    rows.append(eq("concl_ball_lower", "Sec. X (conclusion) text: ball at the end of the shot, lower median error of the "
-                   "3T and the 1T", "3T", min(["3T", "1T"], key=lambda lab: val["bouncing_ball"][lab][0])))
 
     # ---------------- Appendix A ----------------
     rc = load_json(d, "so101_push_rl/nrd/rot_sc8_s61/run_config.json")

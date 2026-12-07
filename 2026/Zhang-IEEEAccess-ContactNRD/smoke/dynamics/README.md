@@ -16,7 +16,7 @@ Counts, flags, labels, NaN or infinite values, and the SHA-256 of the test data 
 must be equal. The
 `data` and `checkpoint` fields (local paths) are not compared. The policy NRD reference was written by the scorer of
 the architecture study, not by `nedm.contact_nrd.test`; the re-run agrees with it to about 1e-5 relative (0.44 / 2.35
-mm of Sec. V-B). The ball, pool and push-T records are at revision `881735e8` (tag `nrd-access-2026`).
+mm of Sec. V-B). The ball, pool and push-T records are at revision `ad2172e1` (tag `nrd-access-2026`).
 
 ## Run
 

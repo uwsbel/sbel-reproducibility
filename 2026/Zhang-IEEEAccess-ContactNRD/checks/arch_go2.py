@@ -2,27 +2,37 @@
 of Table tab:architecture-policies, Fig. fig:architecture (f), and the Go2 values of Secs. VI-A, VI-E, VI-F and App. A.
 
 Records (HF dataset uwsbel/NeDM):
-  go2_sand_finetune/arch_ablation/...                      the Go2 architecture study (rev 881735e8; see its README.md)
+  go2_sand_finetune/arch_ablation/...                      the Go2 architecture study (rev ad2172e1; see its README.md)
   go2_sand_finetune/nrd/gates/candidate_runs/FRESH-b/...   released gate record of the 3T seed-62 NRD (ee97b73e)
   go2_sand_finetune/nrd/fresh_b/export/...loader.pt        released 3T seed-62 NRD (ee97b73e), read without torch
+  go2_sand_finetune/arch_ablation/code/go2nrd_abl-go2-arch_564680b.tar.gz
+                                                           gate spec, windows and gate code of the 16 gate records
+                                                           (read with tarfile; nothing is extracted or run)
 
 3T = FRESH-a..d (training seeds 61-64), 3M / 1T / 1M = go2_<arch>_s61..s64. Policies of Table tab:architecture-policies:
 abl3tctl (3T row; abl3tctl_s81 is the released policy), abl3m, abl1t, abl1m, three PPO runs (seeds 81-83) each.
 """
 import collections
 import hashlib
+import json
 import math
 import pickle
+import tarfile
 import zipfile
 
 import numpy as np
 
 from .common import eq, load_json, num, path
+from .go2 import stall_definition
 
 A = "go2_sand_finetune/arch_ablation"
 FRESHB_GATE = "go2_sand_finetune/nrd/gates/candidate_runs/FRESH-b/gate_results.json"
 FRESHB_LOADER = "go2_sand_finetune/nrd/fresh_b/export/nrd_v3_FRESH-b_loader.pt"
 FRESHB_COMPLETE = "go2_sand_finetune/nrd/fresh_b/complete.json"
+ARCH_TAR = f"{A}/code/go2nrd_abl-go2-arch_564680b.tar.gz"
+ARCH_M = "go2nrd_abl-go2-arch_564680b/arch_ablation/gates/"
+ARCH_GATE = {"gatelib.py": "gatelib.py", "common.py": "diag/common.py", "open_loop.py": "diag/open_loop.py",
+             "gates_v1.json": "gates_v1.json", "windows_v1.json": "windows_v1.json"}
 
 ARCHS = ("3T", "3M", "1T", "1M")
 SEEDS = (61, 62, 63, 64)
@@ -166,6 +176,27 @@ def run(data_dir):
                                                "smallest validation stalled-share gap", used == {g[pick]["checkpoint_sha256"]},
                           f"{pick}, gap {gaps[pick]:.3f}; others " + ", ".join(f"{v:.3f}" for n, v in gaps.items() if n != pick)))
 
+    # ---- the rule behind the 'stalled' field of the 16 records: gate spec, frozen windows and gate code (archive)
+    with tarfile.open(path(d, ARCH_TAR), "r:gz") as t:
+        b = {k: t.extractfile(ARCH_M + v).read() for k, v in ARCH_GATE.items()}
+    sha = {k: hashlib.sha256(v).hexdigest() for k, v in b.items()}
+    ok = all(g[n]["gates_sha256"] == sha["gates_v1.json"] and g[n]["windows_sha256"] == sha["windows_v1.json"]
+             and all(g[n]["code_sha256"][k] == sha[k] for k in ("gatelib.py", "common.py", "open_loop.py")) for n in g)
+    rows.append(claim("go2.stall.code", "Sec. VI-E text: the 16 gate records name the gate spec, windows and gate "
+                      "code of the archive (stalled field)", ok, ", ".join(f"{k} {v[:8]}" for k, v in sha.items())))
+    s = stall_definition(json.loads(b["gates_v1.json"]))
+    W = "Sec. VI-E text, stalled 4 s window as defined in Sec. V-C"
+    rows += [num("go2.stall.window_s", f"{W}: window length (s)", "4", s["window_s"]),
+             num("go2.stall.lat_min", f"{W}: lateral command at least 0.3 m/s", "0.3", s["lat_min"]),
+             num("go2.stall.tol", f"{W}: command within 0.1 of its window mean", "0.1", s["tol"]),
+             num("go2.stall.lead_s", f"{W}: 1 s before the window", "1", s["lead_s"]),
+             num("go2.stall.threshold", f"{W}: below 20% of the commanded lateral speed", "20", s["stall"], 100)]
+    win = json.loads(b["windows_v1.json"])
+    rows.append(eq("go2.stall.val_windows", "Sec. VI-E text: NRD pick on the 245 validation windows (frozen list, "
+                   "and n of g2_val in all 16 records)", "245",
+                   len(win["g2_val"]["4s"]) if all(g[n]["g2_val"]["4s"]["teacher_recorded_noise"]["all"]["n"]
+                                                   == len(win["g2_val"]["4s"]) for n in g) else -1))
+
     # ---- foot-contact flag agreement of the policy NRDs (seed 62), lateral-hold validation windows, 1 s
     fa = {a: load_json(d, f"{A}/gates/flag_agreement/{NRD[a][1]}.json")["sets"]["crm_lateral"]["all"]["1s"]["agreement"]
           for a in ARCHS}
@@ -250,10 +281,7 @@ def run(data_dir):
         rows.append(num(f"go2.stuck.{a}.lo", f"{T6}, {a}, stuck-time ratio, range low", plo, min(sc)))
         rows.append(num(f"go2.stuck.{a}.hi", f"{T6}, {a}, stuck-time ratio, range high", phi, max(sc)))
     rows.append(num("go2.stuck.base", f"{T6}, base, stuck-time ratio", "1", ratio("teacher")))
-    # Sec. VI-E text values that repeat the table, and the worded comparisons
-    for a, p in (("1T", "0.40"), ("3T", "0.25")):
-        rows.append(num(f"go2.text.stuck.{a}", f"Sec. VI-E text: stuck-time ratio {a} (mean 0.40 against 0.25)", p,
-                        np.mean(stuck[a])))
+    # Sec. VI-E text: the worded comparisons
     rng3 = (min(stuck["3T"]), max(stuck["3T"]))
     disjoint = lambda a: max(stuck[a]) < rng3[0] or min(stuck[a]) > rng3[1]
     rows.append(claim("go2.text.only_1t_differs", "Sec. VI-E text: only the range of the 1T does not overlap that of the 3T",
@@ -287,10 +315,12 @@ def run(data_dir):
         widths = {sd[f"{net}.trunk.blocks.{b}.ln.weight"].size[0] for b in blocks} | {sd[f"{net}.trunk.inp.weight"].size[0]}
         shape[net] = (len(blocks), widths)
     same_cfg = len({str(load_json(d, f"{A}/nrd/{n}/complete.json")["lineage"]["arch_config"]) for n in NRD["3M"]}) == 1
-    rows.append(claim("go2.shape.3M", "Sec. VI-A text: Go2 3M, each MLP trunk has two blocks of width 256",
-                      same_cfg and all(nb == 2 and w == {256} for nb, w in shape.values()),
-                      "; ".join(f"{k} {nb} blocks, width {sorted(w)}" for k, (nb, w) in shape.items())))
-    cfg = [load_json(d, f"{A}/nrd/{n}/complete.json")["lineage"]["arch_config"] for n in NRD["1T"]]
+    rows.append(eq("go2.shape.3M", "Sec. VI-A text: Go2 3M, two-block residual MLP of width 256 in place of each "
+                   "Transformer encoder (core, collision, contact)", "two blocks of width 256",
+                   "two blocks of width 256" if same_cfg and all(nb == 2 and w == {256} for nb, w in shape.values())
+                   else f"same arch_config in the four seeds: {same_cfg}; "
+                   + "; ".join(f"{k} {nb} blocks, width {sorted(w)}" for k, (nb, w) in shape.items())))
+    cfg =[load_json(d, f"{A}/nrd/{n}/complete.json")["lineage"]["arch_config"] for n in NRD["1T"]]
     rows.append(claim("go2.shape.1T", "Sec. VI-A text: Go2 1T, causal Transformer with six layers and eight heads",
                       all(c["trunk"] == "transformer" and c["layers"] == 6 and c["heads"] == 8 for c in cfg),
                       ", ".join(f"{c['layers']} layers / {c['heads']} heads" for c in cfg)))

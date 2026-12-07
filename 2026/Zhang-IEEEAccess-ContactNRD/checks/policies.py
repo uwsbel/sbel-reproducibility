@@ -4,13 +4,12 @@ Push-T (Sec. VII-A): the released sealed Chrono test and validation scores (so10
 lists and task-table sidecar (rl_inputs/), and the run files of the selected policy (policy/). The training time, GPU
 and step counts of the push-T and G1 PPO runs are in Table 8 (module discussion).
 G1 (Sec. VII-B): the final-test records (g1_footstep_rl/results/test/: rows and steps of s1, s2 and H-FS), the
-released development records (results/dev/), the run files and checkpoints of the released policies, the H-FS tuning
-table and the course definitions of the evaluation code (github uwsbel/NeDM, src/nedm/g1_footstep_rl/
-footsteps_task.py). The paper gives the policy as the mean of the two PPO seeds s1 and s2: each Table 5 value and each
-percentile statistic of a cell is the mean of the two per-seed values (completion and clean completion have 64
-courses per seed and cell, so the mean is also the pooled rate); the McNemar tests stay per seed. The intro and the
-conclusion repeat the push-T and G1 headline numbers. Every value is recomputed from per-goal, per-course or per-step
-rows where such rows exist.
+run files and checkpoints of the released policies, the H-FS tuning table and the course definitions of the evaluation
+code (github uwsbel/NeDM, src/nedm/g1_footstep_rl/footsteps_task.py). The paper gives the policy as the mean of the two
+PPO seeds s1 and s2: each Table 5 value and each percentile statistic of a course family is the mean of the two
+per-seed values (completion and clean completion have 64 courses per seed and family, so the mean is also the pooled
+rate); the McNemar tests stay per seed. The conclusion repeats the push-T and G1 headline numbers. Every value is
+recomputed from per-goal, per-course or per-step rows where such rows exist.
 """
 import ast
 import collections
@@ -26,10 +25,8 @@ from checks.common import eq, load_json, num, path
 PT = "so101_push_rl/"
 G1 = "g1_footstep_rl/"
 TEST = G1 + "results/test/"
-DEV = G1 + "results/dev/"
 TASK_PY = "github/uwsbel/NeDM/src/nedm/g1_footstep_rl/footsteps_task.py"
 CELLS = ("F1", "F2", "MP", "MN", "ES")
-FLAT, PLANK = ("F1", "F2"), ("MP", "MN", "ES")
 POL = {"s1": "FS_cmd_s1", "s2": "FS_cmd_s2", "hfs": "HFS"}
 SEEDS = ("s1", "s2")                                   # the two PPO seeds of the G1 footstep policy
 
@@ -180,12 +177,8 @@ def pusht(d):
     med_y = [float(np.median([r["yaw_deg"] for r in per[("C1f", c)]])) for c in five]
     out += rng("pusht.txt.medpos", f"{W}, results: median final error per goal type (mm)", "3.0", "5.4", med_p)
     out += rng("pusht.txt.medyaw", f"{W}, results: median final error per goal type (deg)", "0.6", "1.2", med_y)
-    out.append(num("pusht.txt.36", f"{W}, results: 36% of the combined goals", "36", k[("C1f", "CB")] / n[("C1f", "CB")], 100))
-    for where in ("Sec. I introduction", "Sec. X conclusion"):
-        out.append(eq(f"pusht.head.694.{where.split()[1]}", f"{where}: 694 of 784 goals of the trained types", "694/784",
-                      f"{tot[0]}/{tot[1]}"))
-    out.append(eq("pusht.head.46.I", "Sec. I introduction: 46 of 128 goals of the combined type", "46/128",
-                  f"{k[('C1f', 'CB')]}/{n[('C1f', 'CB')]}"))
+    out.append(eq("pusht.head.694.X", "Sec. X conclusion: 694 of 784 goals of the trained types", "694/784",
+                  f"{tot[0]}/{tot[1]}"))
 
     # selection and test rule
     ids_val = load_json(d, PT + "rl_inputs/tasks/eval_ids_val.json")
@@ -196,9 +189,11 @@ def pusht(d):
     best = [a for a in sorted(vk) if vk[a] == max(vk.values())]
     out.append(eq("pusht.sel.rule", f"{W}, selection: the rule selected this policy (most successes on the trained-start "
                   f"validation goals of the five types; candidates {', '.join(sorted(vk))})", "C1f", "/".join(best)))
-    out.append(eq("pusht.test.912", f"{W}, test set: 912 goals", "912", len(ids["all_ids"])))
-    out.append(eq("pusht.test.784", f"{W}, test set: 784 of the five trained types", "784", tot[1]))
-    out.append(eq("pusht.test.128", f"{W}, test set: 128 of the combined type", "128", n[("C1f", "CB")]))
+    out.append(eq("pusht.test.912", "Table 1 (tab:cases), SO101 push-T row: 'Chrono, 912 sealed goals' (test id list)",
+                  "912", len(ids["all_ids"])))
+    out.append(eq("pusht.test.784", f"{W}, outcome: 784 goals of the five trained types ('694 of 784')", "784", tot[1]))
+    out.append(eq("pusht.test.128", f"{W}, outcome: 128 goals of the combined type ('46 of 128')", "128",
+                  n[("C1f", "CB")]))
     pos_tol, yaw_tol = (float(x) for x in score["settings"]["primary"].split("/"))
     out.append(num("pusht.rule.10mm", f"{W}, goal reached within 10 mm", "10", pos_tol))
     out.append(num("pusht.rule.3deg", f"{W}, goal reached within 3 deg", "3", yaw_tol))
@@ -206,15 +201,14 @@ def pusht(d):
                    score["settings"]["settle_steps"] * ctrl))
 
     # task and training
-    tc = load_json(d, PT + "policy/c1f_selected/train_cfg.json")
     b1 = load_json(d, PT + "policy/b1f_fresh_stage12/done.json")
     c1 = load_json(d, PT + "policy/c1f_selected/done.json")
     cur = load_json(d, PT + "policy/b1f_fresh_stage12/curriculum.json")
     starts = load_json(d, PT + "rl_inputs/provenance/starts_manifest_all.json")
     out.append(num("pusht.trn.decision", f"{W}, a decision every 0.1 s", "0.1", env["decoder"]["decision_steps"] * ctrl))
     out.append(num("pusht.trn.ctrl", f"{W}, joint commands every 20 ms", "20", ctrl, 1000))
-    out.append(eq("pusht.trn.envs", f"{W}, 16,384 NRD environments", "16,384", env["num_envs"]))
-    out.append(eq("pusht.trn.48", f"{W}, 48 decisions per update", "48", tc["num_steps_per_env"]))
+    out.append(eq("pusht.trn.envs", "Sec. I introduction: PPO 'in up to 16,384 batched copies of the NRD' (push-T run)",
+                  "16,384", env["num_envs"]))
     out.append(eq("pusht.trn.13", f"{W}, curriculum of 13 stages", "13", len(b1["stage_ends"])))
     out.append(eq("pusht.trn.400", f"{W}, 400 updates (13 stages)", "400", b1["iteration"]))
     tols = [s["env"]["success"]["pos_tol"] for s in cur["stages"]]
@@ -280,7 +274,7 @@ def g1(d):
         out.append(num(f"g1.tab.all.{cid}.hfs", f"{T5}, All 320, {col}, H-FS", vh, rate(R["hfs"], key), 100))
     out.append(eq("g1.tab.all.falls.pol", f"{T5}, All 320, Falls, {PW}", "0", pol(lambda p: sum(bool(r["fell"]) for r in R[p]))))
     out.append(eq("g1.tab.all.falls.hfs", f"{T5}, All 320, Falls, H-FS", "88", sum(bool(r["fell"]) for r in R["hfs"])))
-    out.append(eq("g1.tab.n", f"{T5}, caption: 64 final-test courses per cell", "64",
+    out.append(eq("g1.tab.n", f"{T5}, caption: 64 final-test courses per course family", "64",
                   only(len(cell(p, lv)) for p in R for lv in CELLS)))
     out.append(eq("g1.tab.320", f"{T5}, row 'All 320' (and Table 1 (tab:cases), G1 row: 320 courses)", "320",
                   only(len(R[p]) for p in R)))
@@ -294,67 +288,40 @@ def g1(d):
             base_only += c
     pmax = max(pvals) * 1e15   # the caption gives an upper bound: the smallest one-decimal bound at or above the largest p
     out.append({"id": "g1.tab.mcnemar", "where": f"{T5}, caption: McNemar p <= 7.2e-15 for each seed against H-FS in "
-                "every cell (upper bound of the largest p of the 10 seed-cell pairs, x1e15)", "printed": "7.2",
+                "every family (upper bound of the largest p of the 10 seed-family pairs, x1e15)", "printed": "7.2",
                 "recomputed": f"{pmax:.3f}", "ok": 7.1 < pmax <= 7.2})
 
-    # Outcome and results text (and the same numbers in the introduction and the conclusion)
+    # Outcome and results text (and the same number in the conclusion)
     compl = pol(lambda p: rate(R[p], "completed"))
-    for where in (f"{W}, outcome", "Sec. I introduction", "Sec. X conclusion ('on average')"):
+    for where in (f"{W}, outcome", "Sec. X conclusion ('on average')"):
         out.append(num(f"g1.txt.rate.pol.{where.split()[1].rstrip(',')}", f"{where}: 98.1% of 320 final-test courses "
                        "(mean of two PPO seeds)", "98.1", compl, 100))
-    for where in (f"{W}, outcome", "Sec. I introduction"):
-        out.append(num(f"g1.txt.rate.hfs.{where.split()[1].rstrip(',')}", f"{where}: 7.5% for H-FS", "7.5",
-                       rate(R["hfs"], "completed"), 100))
-    dev = {p: [r for r in load_json(d, f"{DEV}{POL[p]}_dev/rows.json") if r.get("outcome") != "no_plan"] for p in POL}
-    out.append(num("g1.txt.dev.pol", f"{W}, results: development completion, {PW} (%)", "98.0",
-                   pol(lambda p: rate(dev[p], "completed")), 100))
-    out.append(num("g1.txt.dev.hfs", f"{W}, results: development completion, H-FS (%)", "8.8", rate(dev["hfs"], "completed"), 100))
+    out.append(num("g1.txt.rate.hfs.VII-B", f"{W}, outcome: 7.5% for H-FS", "7.5", rate(R["hfs"], "completed"), 100))
     out.append(eq("g1.txt.hfs_only", f"{W}, results: H-FS completes no course that the policy fails (either seed)", "0",
                   base_only))
     for lv, s in (("F1", "30"), ("F2", "32")):
         out.append(eq(f"g1.txt.wrongfoot.{lv}", f"{W}, results: H-FS wrong foot on {lv} (of 64)", s,
                       sum(r["outcome"] == "fail_wrong_foot" for r in cell("hfs", lv))))
-    falls = [sum(bool(r["fell"]) for r in cell("hfs", lv)) for lv in PLANK]
-    out += rng("g1.txt.hfsfalls", f"{W}, results: H-FS falls on planks, 26-33 of 64 per cell", "26", "33", falls)
-    out.append(eq("g1.txt.nofall", f"{W}, results: the policy does not fall (either seed)", "0",
-                  sum(bool(r["fell"]) for p in SEEDS for r in R[p])))
 
-    def p95(p, lv, key):
-        return float(np.percentile([r[key] for r in cell(p, lv) if r.get(key) is not None], 95))
-
-    # percentile statistics: per cell, the mean of the per-seed values; the text gives the range over the cells
-    out += rng("g1.txt.err50", f"{W}, results: footprint error median (cm; per cell, mean of s1 and s2)", "1.3", "2.0",
+    # percentile statistics: per family, the mean of the per-seed values; the text gives the range over the families
+    out += rng("g1.txt.err50", f"{W}, results: footprint error median (cm; per family, mean of s1 and s2)", "1.3", "2.0",
                [pol(lambda p: np.percentile(errs(p, lv), 50)) for lv in CELLS], 100)
-    out += rng("g1.txt.err95", f"{W}, results: footprint error p95 (cm; per cell, mean of s1 and s2)", "3.0", "3.9",
+    out += rng("g1.txt.err95", f"{W}, results: footprint error p95 (cm; per family, mean of s1 and s2)", "3.0", "3.9",
                [pol(lambda p: np.percentile(errs(p, lv), 95)) for lv in CELLS], 100)
-    out.append(num("g1.txt.pelvis", f"{W}, results: pelvis within 6.4 cm of the line (largest p95; per cell, mean of s1 "
-                   "and s2)", "6.4", max(pol(lambda p: p95(p, lv, "max_abs_l")) for lv in CELLS), 100))
-    out += rng("g1.txt.head.flat", f"{W}, results: largest heading error p95, flat (deg; per cell, mean of s1 and s2)",
-               "8.7", "11.0", [pol(lambda p: p95(p, lv, "max_abs_dpsi_deg")) for lv in FLAT])
-    out += rng("g1.txt.head.plank", f"{W}, results: largest heading error p95, planks (deg; per cell, mean of s1 and s2)",
-               "14.2", "14.4", [pol(lambda p: p95(p, lv, "max_abs_dpsi_deg")) for lv in PLANK])
 
     # task, training and evaluation setup
     fs = module_constants(path(d, TASK_PY))
     lev = fs["LEVELS_FS"]
     for p in SEEDS:
         e = load_json(d, f"{G1}policy/fs_cmd_{p}/env_cfg.json")
-        out.append(eq(f"g1.set.envs.{p}", f"{W}, training: 16,384 NRD environments ({p})", "16,384", e["num_envs"]))
+        out.append(eq(f"g1.set.envs.{p}", f"Sec. I introduction: PPO 'in up to 16,384 batched copies of the NRD' (G1 "
+                      f"{p})", "16,384", e["num_envs"]))
     e = load_json(d, f"{G1}policy/fs_cmd_s1/env_cfg.json")
-    a = e["action"]
     out.append(num("g1.set.ctrl", f"{W}, task: command every 20 ms", "20", fs["CONTROL_S"], 1000))
-    out += rng("g1.set.vx", f"{W}, task: forward speed (m/s)", "-0.5", "1.2", a["vx"])
-    out += rng("g1.set.vy", f"{W}, task: sideways speed +-0.5 (m/s)", "-0.5", "0.5", a["vy"])
-    out += rng("g1.set.wz", f"{W}, task: turn rate +-0.8 (rad/s)", "-0.8", "0.8", a["wz"])
-    out.append(num("g1.set.height", f"{W}, task: height command 0.74 m", "0.74", a["height"]))
     out.append(eq("g1.set.next4", f"{W}, task: next four footprints in the observation", "4", e["obs"]["n_targets"]))
     for p in SEEDS:
         sh = pt_shapes(path(d, f"{G1}policy/fs_cmd_{p}/policy.pt"))
         out.append(eq(f"g1.set.obs.{p}", f"{W}, task: it observes 163 values ({p} checkpoint)", "163", sh["actor.0.weight"][1]))
-        for net in ("actor", "critic"):
-            hidden = [sh[f"{net}.{i}.weight"][0] for i in (0, 2, 4)]
-            out.append(eq(f"g1.set.mlp.{net}.{p}", f"{W}, task: {net} MLP 512-256-128 ({p} checkpoint)", "512-256-128",
-                          "-".join(str(h) for h in hidden)))
     ru = e["rules"]
     out.append(num("g1.set.margin", f"{W}, task: plank shrunk by a 2 cm margin", "2", ru["edge_margin"], 100))
     out.append(eq("g1.set.twostate", f"{W}, task: in two consecutive states", "2", 2 if ru["two_state"] else 1))
@@ -366,9 +333,10 @@ def g1(d):
     trained_lv = {lv for s in cur["stages"] for lv in s["levels"]}
     out.append(num("g1.set.gap13", f"{W}, training: plank gaps of up to 13 cm (training levels)", "13",
                    max(lev[lv]["G"][1] for lv in trained_lv if "G" in lev[lv]), 100))
-    out.append(eq("g1.ev.cells", f"{W}, evaluation: five cells", "5", len({r["level"] for r in R["s1"]})))
+    out.append(eq("g1.ev.cells", f"{W}, evaluation: five course families", "5", len({r["level"] for r in R["s1"]})))
     t0, t1 = fs["SEEDS"]["test"]
-    out.append(eq("g1.ev.64", f"{W}, evaluation: 64 final-test courses per cell (seed range)", "64", t1 - t0))
+    out.append(eq("g1.ev.64", f"{W}, evaluation: 64 final-test courses in each course family (seed range)", "64",
+                  t1 - t0))
     out.append(num("g1.ev.F2L", f"{W}, evaluation: F2 step lengths up to 0.34 m", "0.34", lev["F2"]["L"][1]))
     for lv in ("MP", "MN"):
         out.append(eq(f"g1.ev.planks.{lv}", f"{W}, evaluation: {lv} courses of eight planks (rows)", "8",
@@ -385,7 +353,7 @@ def g1(d):
                    [2 * r["half_width"] for p in R for r in cell(p, lv)])
     out += rng("g1.ev.cliff", f"{W}, evaluation: ES ends 2-4 cm before the edge", "2", "4", fs["CLIFF"], 100)
     dv0, dv1 = fs["SEEDS"]["dev"]
-    out.append(eq("g1.ev.dev64", f"{W}, evaluation: 64 development courses per cell", "64", dv1 - dv0))
+    out.append(eq("g1.ev.dev64", f"{W}, evaluation: 64 development courses per family", "64", dv1 - dv0))
     out.append(eq("g1.ev.devseeds", f"{W}, evaluation: development seeds differ from the final-test seeds", "0",
                   len(set(range(dv0, dv1)) & set(range(t0, t1)))))
     stand = R["s1"][0]["hand_over_step"] * fs["CONTROL_S"]

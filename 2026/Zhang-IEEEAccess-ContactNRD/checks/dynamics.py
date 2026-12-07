@@ -175,7 +175,8 @@ def run(data_dir):
                    sysj["bodies"][sysj["target_body"]]["name"]))
     span(rows, "text5a.pool.pos.med", w + ", ball B at 2 s, median (mm)", "0.64", "0.69",
          [stats[s]["pos"][0] for s in SEEDS], 1000)
-    span(rows, "text5a.pool.events", w + ", shots with every recorded event", "4,783", "4,787",
+    span(rows, "text5a.pool.events", w + ", shots with the recorded number of contact events in each of the nine "
+         "pairs", "4,783", "4,787",
          [stats[s]["ev"] for s in SEEDS])
     rows.append(num("text5a.pool.time", w + ", position of ball B at ... s (record: target step x model step)", "2",
                     rec["target_step"] * rec["dt_s"]))
@@ -221,10 +222,6 @@ def run(data_dir):
     rows.append(num("text4.pusht.cmd", w + ", command changes every (ms)", "20", pc["simulation"]["control_step_s"],
                     1000))
     rows.append(num("text4.pusht.duration", w + ", scripted episodes of (s)", "4", pc["simulation"]["duration_s"]))
-    ct = bodies["arm"]["channel_types"]
-    rows.append(eq("text4.rule.arm", "Sec. IV-A text, state of a fixed-base arm: ... per joint (push-T arm: channels / "
-                   "joints)", "2", len(ct) / len(bodies["arm"]["joint_names"])
-                   if set(ct) <= {"angle", "angular_rate"} else "has base channels"))
 
     rec, per, fin = free_case(data_dir, case)
     two_seeds(rows, "text5.pusht.seeds", T5 + ", push-T", p, man, rec, "contact_nrd/" + case)
@@ -242,9 +239,10 @@ def run(data_dir):
     rows.append(num("text5b.time", w + ", after ... s of open-loop rollout (record: target step x model step)", "4",
                     rec["target_step"] * rec["dt_s"]))
     for s in SEEDS:
-        rows.append(eq(f"text5b.{s}.still", f"{w}, episodes in which the T does not move ({MODEL[s]} record)", "181",
-                       len(stats[s]["still"])))
-        rows.append(eq(f"text5b.{s}.moving", f"{w}, other episodes ({MODEL[s]} record)", "819", stats[s]["n_moving"]))
+        rows.append(eq(f"text5b.{s}.still", f"{w}, episodes in which the T stays still (moves < 5 mm and turns "
+                       f"< 0.05 rad) ({MODEL[s]} record)", "181", len(stats[s]["still"])))
+        rows.append(eq(f"text5b.{s}.moving", f"{w}, episodes in which the T moves ({MODEL[s]} record)", "819",
+                       stats[s]["n_moving"]))
     rows.append(eq("text5b.n", w + ", of the ... test episodes", "1,000", len(per["seed61"])))
     span(rows, "text5b.moving.med", w + ", moving episodes, position at 4 s, median (mm)", "0.51", "0.56",
          [stats[s]["moving"][0] for s in SEEDS], 1000)
@@ -311,13 +309,8 @@ def run(data_dir):
     rows.append(num("text4.g1.control", w + ", HOMIE acts every (ms)", "20", sysj["control_step_s"], 1000))
     rows.append(eq("text4.g1.legs", w + ", leg joint targets", "12",
                    int(re.match(r"\[N, T, (\d+)\]", sysj["extras"]["policy_output"]).group(1))))
-    rows.append(num("text4.g1.episode", w + ", task episodes of (s)", "10",
+    rows.append(num("text4.g1.episode", w + ", task episodes of up to ... s", "10",
                     (sysj["records_per_episode"] - 1) * sysj["record_step_s"]))
-    ct = robot["channel_types"]
-    jt = sum(t in ("angle", "angular_rate") for t in ct)
-    rows.append(eq("text4.rule.legged", "Sec. IV-A text, state of a legged robot: ... (G1 robot: base channels, joint "
-                   "channels / joints)", "13 plus 2 per joint",
-                   f"{len(ct) - jt} plus {jt / len(robot['joint_names']):g} per joint"))
     w = "Sec. IV-B text, G1 dynamics rollouts"
     ev = sysj["evaluation"]["windows"]
     rows.append(num("text4b.g1.every", w + ", a window starts every (s)", "0.5", ev["start_every_s"]))
@@ -337,12 +330,9 @@ def run(data_dir):
         g[s] = dict(
             n_task=len(task), n_all=len(per),
             pos=(win["1.0"]["robot"]["pos_m"]["median"], win["1.0"]["robot"]["pos_m"]["p95"]),
-            ang=(win["1.0"]["robot"]["angle_rad"]["median"], win["1.0"]["robot"]["angle_rad"]["p95"]),
-            joint=(win["1.0"]["robot"]["joint_rms_rad"]["median"], win["1.0"]["robot"]["joint_rms_rad"]["p95"]),
             wrong=(c["onset"]["missed"] + c["onset"]["false"] + c["offset"]["missed"] + c["offset"]["false"])
             / (c["onset"]["true"] + c["offset"]["true"]),
             timing=c["timing_s"]["p95"],
-            nominal_p95=m["families"]["nominal"]["windows"]["1.0"]["robot"]["pos_m"]["p95"],
             drift=float(np.median([e["free"]["final"]["robot"]["pos_m"] for e in task])),
             recorded=sum(f["recorded"] for _, f in falls),
             found=sum(f["recorded"] and f["predicted"] for _, f in falls),
@@ -356,18 +346,12 @@ def run(data_dir):
          1000)
     span(rows, "text5c.pos.p95", w + ", root after 1 s, p95 (mm)", "59.8", "60.8", [g[s]["pos"][1] for s in SEEDS],
          1000)
-    span(rows, "text5c.ang.med", w + ", root orientation after 1 s, median (deg; printed once)", "0.68", "0.68",
-         [g[s]["ang"][0] for s in SEEDS], DEG)
-    span(rows, "text5c.joint.med", w + ", joint RMS error after 1 s, median (mrad)", "2.5", "2.6",
-         [g[s]["joint"][0] for s in SEEDS], 1000)
-    span(rows, "text5c.nominal", w + ", nominal family, p95 root error after 1 s (mm)", "16.9", "17.6",
-         [g[s]["nominal_p95"] for s in SEEDS], 1000)
     span(rows, "text5c.wrong", w + ", wrong events per recorded event", "0.097", "0.100",
          [g[s]["wrong"] for s in SEEDS])
     rows.append(num("text5c.timing", w + ", matched events within ... ms at the p95 (larger of the two models)", "20",
                     max(g[s]["timing"] for s in SEEDS), 1000))
     rows.append(num("text5c.step", w + ", one model step (ms)", "20", g["seed61"]["dt"], 1000))
-    rows.append(num("text5c.episode", w + ", over a whole ... s episode", "10",
+    rows.append(num("text5c.episode", w + ", the 2,000 task episodes of up to ... s", "10",
                     (sysj["records_per_episode"] - 1) * sysj["record_step_s"]))
     span(rows, "text5c.drift", w + ", whole-episode root drift, median over task episodes (mm)", "92", "93",
          [g[s]["drift"] for s in SEEDS], 1000)

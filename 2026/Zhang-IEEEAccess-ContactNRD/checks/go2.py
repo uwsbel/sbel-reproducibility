@@ -3,16 +3,19 @@
 Scope: Sec. VIII-B (results_hardware.tex, Go2 subsection) with Table tab:go2 and the captions of Figs. fig:go2 and
 fig:go2-real; Appendix B (app:sel-go2, app:sel-tracker); the Go2 text of Sec. V-C; the Go2 row of Table tab:cases;
 the robot block of Table tab:architecture-policies and the robot paragraph of Sec. VI-E; and the robot crossing times
-in the abstract, the introduction, the conclusion, the discussion and the Fig. 1 label.
+in the abstract, the introduction, the conclusion and the Fig. 1 label.
 
 Records (HF uwsbel/NeDM, go2_sand_finetune/):
   arch_ablation/heldout_suite/   held-out Chrono suite run 'ablq3t' of the released policy (abl3tctl_s81 = 3T, PPO
                                  seed 81): decision_ablq3t.json, episodes_ablq3t.json, RELEASE.json, logs/
   eval/eval_suite_v2/suite_v2.json   held-out suite design (commands, repeats, thresholds, uneven-bed recipe)
   arch_ablation/selection_suite/ MuJoCo rigid check (rigid_results_ablsel1.json), candidates_abl.json
-  arch_ablation/deploy_rigid/    C++ deployment-stack runs in MuJoCo of the released policy
-  arch_ablation/ppo/             PPO runs of the four variants (seed 81): config.json, recipe.json, training log
-  nrd/gates/, nrd/reports/ NRD acceptance gate (gate_results.json, gate_verdict.json of four seeds, waiver)
+  arch_ablation/ppo/             PPO run of the released policy (3T, seed 81): config.json
+  nrd/gates/, nrd/reports/ NRD acceptance gate (gate_results.json, gate_verdict.json of four seeds, waiver, frozen
+                           windows windows_v1.json)
+  code/study_scripts_lateral_stuck_20261108.tar.gz   gate spec and gate code of the stalled-window rule (read with
+                           tarfile; nothing is extracted or run)
+  data/lateral_crm_v2_test_hip/unified_data.npz       the 60 test episodes of the gate (stalled-window rebuild)
   nrd/fresh_b/, data/      NRD run records, split manifest, plan statistics, system.json
   eval/mechanism/          failure mechanism
   robot_20261124/          robot session of 2026-11-24 (tracker CSVs, processing script, processed outputs, session.json)
@@ -26,8 +29,11 @@ import re
 import statistics
 import subprocess
 import sys
+import tarfile
 import tempfile
 from pathlib import Path
+
+import numpy as np
 
 from .common import eq, load_json, num, path
 
@@ -119,9 +125,6 @@ def heldout(d):
         lab = "base" if role == "teacher" else "fine-tuned"
         rows += [num(f"heldout.progress_plus.{role}", f"{T}, progress/command +y, {lab}", pp, prog[role][0]),
                  num(f"heldout.progress_minus.{role}", f"{T}, progress/command -y, {lab}", pm, prog[role][1])]
-    rows.append(claim("heldout.progress_rose", f"{W}, lateral progress per unit command rose in both directions",
-                      prog[REL][0] > prog["teacher"][0] and prog[REL][1] > prog["teacher"][1],
-                      f"+y {prog['teacher'][0]:.3f} -> {prog[REL][0]:.3f}, -y {prog['teacher'][1]:.3f} -> {prog[REL][1]:.3f}"))
     # soft stress cells: wrong-way segments toward -y and early stops
     soft = [e for e in eps if e["soil"] == "soft"]
     for role, pw in (("teacher", 0), (REL, 4)):
@@ -171,14 +174,11 @@ def heldout(d):
     g = dec["gates"][REL]
     th = suite["thresholds"]
     rows += [eq("heldout.G1", f"{W}, stuck-time gate passed", True, bool(g["G1"].get("pass", g["G1"]["ratio"] <= th["G1"]["ratio_max"]))),
-             eq("heldout.failed_gates", f"{W}, wrong-way (G2) and early-termination (G3) gates failed, cost limit (S1) exceeded",
-                "G2,G3,S1", ",".join(g["failed_gates"])),
+             eq("heldout.failed_gates", f"{W}, the gate on wrong-way motion on soft sand (G2) and the gate on early stops "
+                "(G3) failed; cost limit (S1) exceeded", "G2,G3,S1", ",".join(g["failed_gates"])),
              eq("heldout.verdict", f"{W}, suite does not confirm the policy", "NOT_CONFIRMED", g["verdict"]),
              num("heldout.cost_limit", f"{W}, cost limit 1.25", "1.25", th["S1"]["power_ratio_max"]),
              num("heldout.cost_limit_ar", f"{W}, cost limit 1.25 (action rate)", "1.25", th["S1"]["action_rate_ratio_max"])]
-    # base stuck share of the planned lateral time
-    rows.append(num("heldout.base_stuck_share", "Sec. VIII-B 'The failure', base stuck for 0.85 of the planned lateral time",
-                    "0.85", sum(b["e1"] for b, _ in pairs) / (len(pairs) * P)))
     # suite design
     e1_cases = [k for k, v in suite["commands"].items() if k in suite["endpoints"]["E1"]]
     lat = [abs(s[3]) for k in e1_cases for s in suite["commands"][k]["segments"]]
@@ -201,8 +201,7 @@ def heldout(d):
         rows.append(num(f"suite.phase_shift_{p}ms", f"{W}, repeats shift the policy phase by 0, 5, and 15 ms", p, v))
     rows += [num("suite.stuck_threshold", f"{W}, lateral speed below 40% of the command", "40", 100 * th["stuck_ratio"]),
              num("suite.window", f"{W}, 1 s windows", "1", th["window_s"])]
-    for where in (f"{W}, 136 s of lateral time", f"{T} caption, 136 s of planned lateral time",
-                  "Fig. 4 (fig:go2) caption (b), 136 s"):
+    for where in (f"{T} caption, 136 s of planned lateral time", "Fig. 4 (fig:go2) caption (b), 136 s"):
         rows.append(num("suite.planned_s", where, "136", planned))
     rows.append(num("suite.planned_s.decision", f"{T} caption, 136 s (decision record)", "136", P))
     return rows
@@ -231,7 +230,8 @@ def nrd(d):
     rows += [num("gate.gap", f"{A}, gap 0.210", "0.210", s["abs_gap"]),
              num("gate.gap.verdict", f"{A}, gap 0.210 (verdict record)", "0.210", v["b"]["primary"]["new"]),
              num("gate.limit", f"{A}, limit 0.239", "0.239", v["b"]["primary"]["threshold"]),
-             eq("gate.seeds_passing", f"{R}, the only one of four training seeds to meet the gate", 1,
+             eq("gate.seeds_passing", f"{R}, passed the rule on the share of stalled 4 s windows, the only one of four "
+                "training seeds of the same recipe to do so", 1,
                 sum(x["primary"]["status"] == "pass" for x in v.values())),
              eq("gate.seeds", f"{R}, four training seeds of the same recipe", 4, len(v)),
              eq("gate.passing_seed_is_fresh_b", f"{R}, the seed that met it is the released NRD", "pass",
@@ -247,19 +247,32 @@ def nrd(d):
     waiver = load_json(d, G + "nrd/gates/waiver_v1.json")
     rows.append(eq("gate.waiver", f"{A} and {R}, used under a written waiver (waiver names the FRESH-b loader)",
                    True, "501c9b8d" in waiver["nrd"] and gr["checkpoint_sha256"].startswith("501c9b8d")))
-    # NRD fall share of 4 s rollouts (G5 loop of the gate) and over-estimate of the PPO gains
+    # NRD falls in the 4 s rollouts of the part of the gate that ranks policies (G5), and over-estimate of the PPO gains
     g5 = gr["g5"]
-    falls = [g5[soil][p]["falls"] for soil in ("soft", "medium", "firm") for p in g5[soil]]
-    H = "Sec. VIII-B held-out text, NRD: 0.0-0.3% of the 4 s rollouts of its acceptance gate end in a fall"
-    rows += [num("gate.g5_falls_min", f"{H} (low end)", "0.0", min(falls), 100),
-             num("gate.g5_falls_max", f"{H} (high end; FRESH-b G5 records)", "0.3", max(falls), 100)]
+    soils = [s for s, v in g5.items() if isinstance(v, dict) and isinstance(v.get("teacher"), dict)]   # 3 soils
+    pols = sorted(set.intersection(*(set(g5[s]) for s in soils)))
+    ns = {g5[s][p]["n"] for s in soils for p in pols}
+    falls = {(s, p): g5[s][p]["falls"] * g5[s][p]["n"] for s in soils for p in pols}  # share x rollouts = count
+    whole = all(abs(v - round(v)) < 1e-6 for v in falls.values())
+    fell = sorted(f"{p} on {s}" for (s, p), v in falls.items() if round(v))
+    H = "Sec. VIII-B held-out text, NRD, the part of its acceptance gate that ranks policies (G5 records)"
+    rows += [eq("gate.g5_others", f"{H}: the base policy and ten other PPO fine-tunes", 10,
+                len(pols) - 1 if "teacher" in pols else f"no base policy in {pols}"),
+             eq("gate.g5_n", f"{H}: 384 NRD rollouts on each soil", 384, ns.pop() if len(ns) == 1 else str(sorted(ns))),
+             eq("gate.g5_soils", f"{H}: three soils", 3, len(soils)),
+             eq("gate.g5_rollouts", f"{H}: 12,672 rollouts", "12,672", sum(g5[s][p]["n"] for s in soils for p in pols)),
+             eq("gate.g5_falls", f"{H}: only one of these rollouts ended in a fall", 1,
+                round(sum(falls.values())) if whole else f"{sum(falls.values())} (not whole counts)"),
+             eq("gate.g5_fall_where", f"{H}: the fall was by the base policy on soft soil", "teacher on soft",
+                ", ".join(fell))]
     cells = g5["physics"]["cells"]
     bias = [c["nrd_gain"][p] - c["chrono_gain"][p] for c in cells.values() for p in c["nrd_gain"]]
     bias_soft = [c["nrd_gain"][p] - c["chrono_gain"][p] for k, c in cells.items() if k.startswith("soft")
                  for p in c["nrd_gain"]]
     L = "Sec. VIII-B, last paragraph"
-    rows += [eq("gate.gain_policies", f"{L}, the acceptance gate scored ten other PPO policies in the NRD and in Chrono "
-                "CRM (G5 records)", 10, len({p for c in cells.values() for p in c["nrd_gain"]})),
+    rows += [eq("gate.gain_policies", "Sec. VIII-B falls paragraph and last paragraph: ten other PPO fine-tunes of the "
+                "base policy, run in the NRD and in Chrono CRM (G5 records)", 10,
+                len({p for c in cells.values() for p in c["nrd_gain"]})),
              num("gate.gain_bias", f"{L}, NRD overestimated their gains in lateral progress per unit command by 0.28 "
                  "on average", "0.28", statistics.fmean(bias)),
              num("gate.gain_bias_soft", f"{L}, by 0.49 on soft sand", "0.49", statistics.fmean(bias_soft))]
@@ -272,7 +285,7 @@ def nrd(d):
              eq("nrd.updates", f"{R}, 13,500 updates", "13,500", comp["update"]),
              eq("nrd.schedule_total", f"{R}, 13,500 updates (schedule)", "13,500", sum(int(x) for x in sched)),
              eq("nrd.last_updates", f"{R}, the last 1,500 updates (stages B + C)", "1,500", sum(int(x) for x in sched[1:])),
-             eq("nrd.lean_stall_terms", f"{R}, additional lean and stall terms", True,
+             eq("nrd.lean_stall_terms", f"{R}, the last 1,500 updates add loss terms on lean and on stalls", True,
                 lin["run_config"]["short"]["lean_weight"] > 0 and lin["run_config"]["short"]["stall_weight"] > 0)]
     plan = load_json(d, G + "data/reports/lateral_v2/plan_stats_v2.json")
     lift = plan["lateral_stuck_20261108_crm_v2"]["stats"]["v2_episodes"]          # the training plan, not _test
@@ -295,6 +308,99 @@ def nrd(d):
     return rows
 
 
+# --------------------------------------------------------------------------- stalled 4 s window (Sec. V-C): the rule
+GATE_RECORD = G + "nrd/gates/candidate_runs/FRESH-b/gate_results.json"
+STUDY_TAR = G + "code/study_scripts_lateral_stuck_20261108.tar.gz"
+STUDY_M = "study_scripts_lateral_stuck_20261108/studies/lateral_stuck_20261108/"
+GATE_CODE = {"gatelib.py": "nrd_v3/gates/gatelib.py", "common.py": "diag/nrd_lateral_fidelity/common.py",
+             "open_loop.py": "diag/nrd_lateral_fidelity/open_loop.py"}
+
+
+def tar_members(p, names):
+    """{name: bytes} of archive members; read only, nothing is extracted or run."""
+    with tarfile.open(p, "r:gz") as t:
+        return {n: t.extractfile(n).read() for n in names}
+
+
+def stall_definition(spec):
+    """Constants of the stalled-window rule in the registered gate spec gates_v1.json (definitions, primary rule)."""
+    c, r = spec["definitions"]["command"], spec["definitions"]["ratio"]
+    p1 = next(x for x in spec["rules"] if x["id"] == spec["primary_rule"])
+    f = lambda pat, s: float(re.search(pat, s).group(1))                       # noqa: E731
+    return {"lat_min": f(r"window-mean \|vy\| >= ([0-9.]+) and >= \|vx\|", c),
+            "tol": f(r"within ([0-9.]+) of the window mean", c),
+            "lead_s": f(r"of the ([0-9.]+) s lead-in", c),
+            "stall": f(r"stalled: ratio < ([0-9.]+)", r),
+            "window_s": f(r"^g2_test\.([0-9]+)s\.", p1["path"]),
+            "quantity": p1["path"]}
+
+
+def stall_rule(d):
+    """Sec. V-C definition of a stalled 4 s window, from the registered gate spec and the gate code that the
+    released gate record names (study archive, read with tarfile)."""
+    rows = []
+    V = "Sec. V-C 'Go2 on sand', stalled 4 s window"
+    gr = load_json(d, GATE_RECORD)
+    names = {**{k: STUDY_M + v for k, v in GATE_CODE.items()}, "gates_v1.json": STUDY_M + "nrd_v3/gates/gates_v1.json"}
+    b = tar_members(path(d, STUDY_TAR), names.values())
+    sha = {k: hashlib.sha256(b[v]).hexdigest() for k, v in names.items()}
+    rows.append(claim("stall.spec_of_record", f"{V}: rule = registered gate spec named by the gate record",
+                      sha["gates_v1.json"] == gr["gates_sha256"], f"gates_v1.json {sha['gates_v1.json'][:8]}"))
+    rows.append(claim("stall.code_of_record", f"{V}: the archive holds the gate code that wrote the record's "
+                      "'stalled' field", all(sha[k] == gr["code_sha256"][k] for k in GATE_CODE),
+                      ", ".join(f"{k} {sha[k][:8]}" for k in GATE_CODE)))
+    s = stall_definition(json.loads(b[names["gates_v1.json"]]))
+    rows += [eq("stall.quantity", f"{V}: the printed shares are the primary gate quantity (base policy in closed "
+                "loop)", "g2_test.4s.teacher_recorded_noise.all.stalled.abs_gap", s["quantity"]),
+             num("stall.window_s", f"{V}: window length (s)", "4", s["window_s"]),
+             num("stall.lat_min", f"{V}: mean commanded lateral speed at least 0.3 m/s (and at least the forward "
+                 "speed)", "0.3", s["lat_min"]),
+             num("stall.tol", f"{V}: each command part within 0.1 m/s (0.1 rad/s) of its window mean", "0.1", s["tol"]),
+             num("stall.lead_s", f"{V}: over the window and the 1 s before it", "1", s["lead_s"]),
+             num("stall.threshold", f"{V}: stalled below 20% of the commanded lateral speed", "20", s["stall"], 100)]
+    return rows
+
+
+def stall_windows(d):
+    """Sec. V-C: the printed rule, applied to the released test export, selects the frozen gate windows and gives the
+    Chrono share of stalled windows of the gate record (numpy only; the NRD share needs smoke/go2)."""
+    V = "Sec. V-C 'Go2 on sand'"
+    with np.load(path(d, G + "data/lateral_crm_v2_test_hip/unified_data.npz"), allow_pickle=False) as z:
+        cmd, L, fam, act, rob, par = (z[k] for k in ("command", "lengths", "family", "action", "robot",
+                                                     "parent_episode_id"))
+    idx = load_json(d, G + "data/splits/splits_lateral_v2.json")["heldout_test"]["crm_lat_v2_test_hip"]["indices"]
+    frozen = {(w["row"], w["start_record"]) for w in load_json(d, G + "nrd/gates/windows_v1.json")["g2_test"]["4s"]}
+    chrono = load_json(d, GATE_RECORD)["g2_test"]["4s"]["teacher_recorded_noise"]["all"]["stalled"]["true"]
+    H, lead = 400, 100                       # records of 10 ms: 4 s window, 1 s lead-in; control steps of 20 ms
+    win = {}
+    for e in map(int, idx):
+        if int(fam[e]) in (2, 3):            # probe families (gatelib.PROBE_FAMILIES; none in the test rows)
+            continue
+        c = cmd[e].astype(np.float64)
+        for r in range(110, int(L[e]) - H, 50):          # starts of gatelib.lateral_windows: 1.1 s + 0.5 s j
+            ctrl, ld = r + 2 * np.arange(H // 2), r - lead + 2 * np.arange(lead // 2)
+            m = c[ctrl].mean(0)
+            if abs(m[1]) < 0.3 or abs(m[1]) < abs(m[0]) or (np.abs(c[np.r_[ld, ctrl]] - m).max(0) > 0.1).any() \
+                    or not np.isfinite(act[e, ctrl]).all():
+                continue
+            st = rob[e, r + 2 * np.arange(H // 2 + 1)].astype(np.float64)
+            q = st[:, 3:7]                                 # w, x, y, z
+            yaw = np.arctan2(2 * (q[:, 0] * q[:, 3] + q[:, 1] * q[:, 2]), 1 - 2 * (q[:, 2] ** 2 + q[:, 3] ** 2))[:-1]
+            v = np.diff(st[:, :2], axis=0) / 0.02
+            vy = -np.sin(yaw) * v[:, 0] + np.cos(yaw) * v[:, 1]      # heading-frame lateral speed of the base
+            win[(e, r)] = (int(par[e]), (vy * (1.0 if m[1] >= 0 else -1.0)).mean() / abs(m[1]))
+    share = np.mean([x < 0.2 for _, x in win.values()])
+    return [eq("stall.rebuilt.windows", f"{V}: 262 settled lateral 4 s windows", "262", len(win)),
+            eq("stall.rebuilt.parents", f"{V}: from 30 of the 60 episodes", "30", len({p for p, _ in win.values()})),
+            claim("stall.rebuilt.frozen", f"{V}: the printed rule selects exactly the frozen gate windows",
+                  set(win) == frozen, f"{len(set(win) & frozen)} of {len(frozen)} frozen windows, "
+                                      f"{len(set(win) - frozen)} extra"),
+            num("stall.rebuilt.chrono", f"{V}: stalled in 54.2% of the windows in Chrono (ratio < 0.2)", "54.2", share,
+                100),
+            claim("stall.rebuilt.record", f"{V}: equal to the Chrono share of the gate record", share == chrono,
+                  f"{share:.6f} vs {chrono:.6f}")]
+
+
 # --------------------------------------------------------------------------------- PPO recipe and released policy
 def policy(d):
     rows = []
@@ -302,21 +408,13 @@ def policy(d):
     cfg = load_json(d, P + PPO_RUNS["3T"] + "/config.json")
     F = "Sec. VIII-B 'Fine-tuning'"
     starts = cfg["env"]["start"]["groups"]["share"]
-    mix = cfg["env"]["commands"]["lateral_mix"]
-    rows += [eq("ppo.freeze_normalizers", f"{F}, normalizers stayed frozen", True, cfg["runner"]["freeze_normalizers"]),
-             eq("ppo.critic_only", f"{F}, the first 25 iterations trained only the critic", 25, cfg["runner"]["warmup_iterations"]),
-             num("ppo.std_cap", f"{F}, action standard deviation capped at 0.2", "0.2", cfg["ppo"]["std_max"]),
-             num("ppo.lateral", f"{F}, 50% lateral commands", "50", 100 * mix["lateral"]),
-             num("ppo.diagonal", f"{F}, 15% diagonal commands", "15", 100 * mix["diagonal"]),
-             num("ppo.stuck_starts", f"{F}, 30% of the CRM episodes from stuck states", "30",
-                 100 * (starts["stuck"] + starts["stuck_drag"])),
+    rows += [num("ppo.stuck_starts", f"{F}, 30% of the NRD episodes with the CRM ground code start from recorded Chrono "
+                 "states in which the base policy was stuck", "30", 100 * (starts["stuck"] + starts["stuck_drag"])),
              num("ppo.soft_starts", f"{F}, 15% from soft-soil states", "15", 100 * starts["soft"]),
              eq("ppo.anchor", f"{F}, weakened anchor for lateral commands", True,
                 cfg["rewards"]["anchor"]["command_scale"]["lateral"] < cfg["rewards"]["anchor"]["command_scale"]["other"]),
              eq("ppo.gait_terms", f"{F}, swing, foot-drag and lateral-shortfall terms", True,
-                all(k in cfg["rewards"]["gait_terms"] for k in ("swing_peak", "foot_drag", "lateral_shortfall"))),
-             eq("ppo.iterations", f"{F}, 300 iterations", 300, cfg["runner"]["max_iterations"]),
-             eq("ppo.envs", f"{F}, 1,024 NRD environments", "1,024", cfg["env"]["num_envs"])]
+                all(k in cfg["rewards"]["gait_terms"] for k in ("swing_peak", "foot_drag", "lateral_shortfall")))]
     # the released policy (Sec. VIII-B 'Fine-tuning', App. B-B)
     A = "App. B-B (app:sel-go2)"
     rel = released_onnx(d)
@@ -327,16 +425,6 @@ def policy(d):
                       "3T, in the released NRD", len(runs3t) == 3 and runs3t[0][1] == REL and cand[REL]["expect_sha256"] == rel
                       and all(cand[n]["nrd_sha256"] == freshb for _, n in runs3t) and cfg["seed"] == runs3t[0][0],
                       f"3T runs {', '.join(f'{n} (seed {s})' for s, n in runs3t)}; released ONNX {rel[:8]}; NRD {freshb[:8]}"))
-    code, gpu = {}, {}
-    for a, run in PPO_RUNS.items():
-        log = next(path(d, P + run).glob("train_*.log")).read_text()
-        code[a] = sorted(set(re.findall(r"/ppo/code/([0-9a-f]{12})/", log)))
-        gpu[a] = load_json(d, P + run + "/recipe.json")["gpu"]
-    rows.append(claim("rel.same_code_hardware", f"{A}, same code and hardware as the runs of the other variants "
-                      "(code snapshot in the training log, GPU in recipe.json; seed-81 runs)",
-                      len({tuple(v) for v in code.values()}) == 1 and all(len(v) == 1 for v in code.values())
-                      and len(set(gpu.values())) == 1,
-                      f"code {code['3T']}, GPU {sorted(set(gpu.values()))}"))
     # fixed as the released policy before its held-out results were known; ran the held-out suite once
     entry = next(r for r in load_json(d, HO + "RELEASE.json")["released"] if r["name"] == REL)
     fixed = datetime.datetime.fromisoformat(entry["released_at"])
@@ -352,7 +440,7 @@ def policy(d):
                       "command)", len(keys) == len(set(keys)) and len({e["tag"] for e in eps}) == 1
                       and {e["model_sha256"] for e in eps} == {rel},
                       f"{len(keys)} episodes, tags {sorted({e['tag'] for e in eps})}"))
-    # rigid-ground and C++ deploy checks of the released policy
+    # rigid-ground check of the released policy
     W = "Sec. VIII-B held-out text, rigid ground in MuJoCo"
     rig = load_json(d, G + "arch_ablation/selection_suite/rigid_results_ablsel1.json")
     p = rig["pairs"][REL]
@@ -365,16 +453,6 @@ def policy(d):
              num("rigid.power", f"{W}, 1.21 times the power", "1.21", p["extra_metrics"]["extra/mech_power_w"]["ratio"]),
              eq("rigid.onnx", f"{W}: the rigid check ran the released ONNX", True,
                 rig["roles"][REL]["onnx_sha256"] == rel)]
-    DR = G + f"arch_ablation/deploy_rigid/{REL}/"
-    ok, onnx = [], set()
-    for prof in ("demo_final_r1", "stress_r1"):
-        info = load_json(d, DR + prof + "/run_info.json")
-        onnx.add(info["model_sha256"])
-        if re.search(r"- fell: \*\*False\*\*", path(d, DR + prof + ".log").read_text()):
-            ok.append(prof)
-    rows += [eq("deploy.profiles", "Sec. VIII-B, two command profiles without a fall through the C++ deployment stack in "
-                "MuJoCo", 2, len(ok)),
-             eq("deploy.onnx", "Sec. VIII-B, C++ deployment-stack runs of the released ONNX", True, onnx == {rel})]
     return rows
 
 
@@ -410,15 +488,9 @@ def mechanism(d):
              num("mech.reach_sand", f"{M}, leading feet travel 1.8 cm per step on medium sand at 0.3 m/s", "1.8",
                  lt("step_reach_u", 100)[0]),
              num("mech.reach_rigid", f"{M}, against 10.2 cm on rigid ground", "10.2",
-                 rigid("lateral foot travel per step, lead / trail (cm)")[0]),
-             num("mech.revisit", f"{M}, 81% of the steps land within 5 cm of the previous footprint", "81",
-                 lt("revisit_share")[0], 100),
-             num("mech.persist", f"{M}, 95% of the steps that land in a footprint are followed by another",
-                 "95", res["persistence"]["teacher_0.3"]["p_revisit_after_revisit"], 100)]
+                 rigid("lateral foot travel per step, lead / trail (cm)")[0])]
     ds = res["direction_speed"]["medium"]["teacher"]["+y0.3"]
-    rows += [num("mech.ratio_early", f"{M}, speed/command 0.48 in the first 2 s", "0.48", ds["ratio_early"]),
-             num("mech.ratio_late", f"{M}, 0.08 after 6 s", "0.08", ds["ratio_late"]),
-             num("mech.reach_sand.ds", f"{M}, leading feet 1.8 cm (direction_speed record)", "1.8", ds["reach_lead_cm"])]
+    rows += [num("mech.reach_sand.ds", f"{M}, leading feet 1.8 cm (direction_speed record)", "1.8", ds["reach_lead_cm"])]
     return rows
 
 
@@ -472,12 +544,11 @@ def robot(d):
             rows += [num("robot.ft_max_observed", f"{where}, every observed fine-tuned crossing at most 5.2 s", mx, ft_max_obs),
                      num("robot.base_min", f"{where}, every base crossing at least 8.6 s", mn, base_min)]
     rows.append(num("robot.band_cm", "Sec. VIII-B robot test, 70 cm", "70", band[1] - band[0]))
-    rows.append(eq("robot.all_faster", "Sec. VIII-B 'Outcome' and Secs. IX-A, IX-C: the fine-tuned policies crossed "
-                   "faster than the base policy in every observed hold", True, ft_max_obs < base_min))
+    rows.append(eq("robot.all_faster", "Sec. VIII-B 'Outcome' and Sec. I contributions: the fine-tuned policies "
+                   "crossed faster than the base policy in every observed hold", True, ft_max_obs < base_min))
     three_fastest = max(med["3T"], med["3M"]) < min(med["1T"], med["1M"])
-    for where in ("Sec. VI-E robot paragraph", "Sec. VIII-B robot results", "Sec. I contributions", "Sec. X conclusion"):
-        rows.append(claim("robot.three_fastest", f"{where}: the policies from the three-network NRDs were the fastest",
-                          three_fastest, ", ".join(f"{x} {med[x]:.2f} s" for x in FT)))
+    rows.append(claim("robot.three_fastest", "Sec. VI-E robot paragraph: the policies from the three-network NRDs had "
+                      "shorter crossing times (Table 3)", three_fastest, ", ".join(f"{x} {med[x]:.2f} s" for x in FT)))
     # Table tab:architecture-policies, Go2 robot block
     TA = "Table 3 (tab:architecture-policies), Go2, real robot"
     printed = {"3T": (2, "2.5", "2.3", "2.6", "0.27"), "3M": (2, "2.0", "1.9", "2.0", "0.22"),
@@ -489,18 +560,6 @@ def robot(d):
                  num(f"robot.min.{lab}", f"{TA}, {lab}, range low (s)", lo, min(scored[lab])),
                  num(f"robot.max.{lab}", f"{TA}, {lab}, range high (s)", hi, max(scored[lab])),
                  num(f"robot.ratio.{lab}", f"{TA}, {lab}, ratio to base", r, med[lab] / med["Base"])]
-    # Sec. VI-E robot paragraph
-    S6 = "Sec. VI-E 'Go2 policies' robot paragraph"
-    three = [e for x in ("3M", "3T") for e in holds(x) if e["scored"] == "True"]
-    rows += [num("robot.s6.3t", f"{S6}, 2.5 s (3T)", "2.5", med["3T"]), num("robot.s6.3m", f"{S6}, 2.0 s (3M)", "2.0", med["3M"]),
-             num("robot.s6.1t", f"{S6}, 4.3 s (1T)", "4.3", med["1T"]), num("robot.s6.1m", f"{S6}, 4.3 s (1M)", "4.3", med["1M"]),
-             num("robot.s6.base", f"{S6}, 8.9 s (base)", "8.9", med["Base"]),
-             num("robot.s6.three_max", f"{S6}, every scored hold of the three-network policies at most 2.6 s", "2.6",
-                 max(f(e, "out_10_80_fill_time_s") for e in three)),
-             num("robot.s6.three_bound", f"{S6}, 3.4 s at the upper bound of one hold with a tracker gap", "3.4",
-                 max(f(e, "out_10_80_time_hi_s") for e in three)),
-             num("robot.s6.one_min", f"{S6}, every tracked hold of the one-network policies, scored or not, at least 3.6 s",
-                 "3.6", min(f(e, "out_10_80_time_lo_s") for x in ("1M", "1T") for e in crossed[x]))]
     # Sec. VIII-B robot text and Fig. go2-real caption
     R, FR = "Sec. VIII-B robot text", "Fig. 5 (fig:go2-real) caption"
     base = holds("Base")
@@ -511,11 +570,6 @@ def robot(d):
     unshown = [e for x in FT for e in crossed[x] if e["shown"] != "True"]
     rows += [num("robot.base_lo", f"{R}, base 8.6-9.1 s (low end)", "8.6", min(scored["Base"])),
              num("robot.base_hi", f"{R}, base 8.6-9.1 s (high end)", "9.1", max(scored["Base"])),
-             num("robot.first40_lo", f"{R}, base crossed the first 40 cm in 2.3-3.2 s (low end)", "2.3",
-                 min(f(e, "out_10_50_time_s") for e in base)),
-             num("robot.first40_hi", f"{R}, first 40 cm (high end)", "3.2", max(f(e, "out_10_50_time_s") for e in base)),
-             num("robot.last30_lo", f"{R}, the last 30 cm in 5.4-6.8 s (low end)", "5.4", min(f(e, "out_50_80_time_s") for e in base)),
-             num("robot.last30_hi", f"{R}, last 30 cm (high end)", "6.8", max(f(e, "out_50_80_time_s") for e in base)),
              num("robot.ft_scored_max", f"{R}, fine-tuned at most 4.8 s in every scored hold", "4.8",
                  max(v for x in FT for v in scored[x])),
              num("robot.ratio_lo", f"{R}, medians 0.22-0.49 times that of the base policy (low end)", "0.22",
@@ -633,4 +687,4 @@ def robot(d):
 
 def run(data_dir):
     d = Path(data_dir)
-    return heldout(d) + nrd(d) + policy(d) + mechanism(d) + robot(d)
+    return heldout(d) + nrd(d) + stall_rule(d) + stall_windows(d) + policy(d) + mechanism(d) + robot(d)

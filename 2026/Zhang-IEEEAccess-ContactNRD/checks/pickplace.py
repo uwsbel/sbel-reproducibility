@@ -5,7 +5,9 @@ pick-and-place paragraph of Sec. V-C, and the 36 of 50 of the abstract, Sec. I a
 Records: HF dataset uwsbel/NeDM, folder so101_pick_place/, data revision dcb873bc, code overlay revision 6039542e
 (files/pickplace.json). Python stdlib and numpy only. Also: the six robot session logs of the stress test
 (robot/logs/<session>/session.json: logged image size, recount of the placements) and the run configs of the two
-NRDs (nrd/<model>/run_config.json: state history, Sec. IV-B).
+NRDs (nrd/<model>/run_config.json: state history, Sec. IV-B). Also: the run records of the four PPO stages of the
+second teacher (teacher/<stage>/args.json) and of the six camera students (student/<s>/args.json,
+student/s5_v12_tb10_s1210/meta.json).
 
 Not checked here (see the README): the 24,576 episodes that the first PPO teacher generated (they are only in the
 833 MB teacher/t1_expert_data/, 3 files of 8,192 episodes), and the 30 mm size of the real cube (no robot record
@@ -116,15 +118,13 @@ def robot(data_dir):
     ex = [x for x in r["excluded"] if x["session"] in sessions]
     rows.append(eq("hw_excluded", f"{S_HW}, Robot test: starts excluded (no policy step)", "1",
                    sum("no policy step" in x["why"] for x in ex)))
-    by_start = sorted(sessions, key=lambda x: r["sessions"][x]["start"])
-    got = [f"{sum(e['place'] for e in E if e['session'] == x)}/{sum(e['session'] == x for e in E)}" for x in by_start]
-    for i, (p, v) in enumerate(zip(["8/10", "2/2", "5/8", "7/10", "8/10", "6/10"], got)):
-        rows.append(eq(f"hw_session{i + 1}", f"{S_HW}, Results: score of session {i + 1}", p, v))
-    rows.append(eq("hw_fail_norel", f"{S_HW}, Results: 'five of the six carries without release', six", "6",
+    rows.append(eq("hw_fail_norel", f"{S_HW}, Results: 'Five of the six episodes in which the arm carried the cube "
+                   "without releasing it', six", "6",
                    count("carried without release")))
     rows.append(eq("hw_fail_norel_right", f"{S_HW}, Results: ... five of them with the plate to the right", "5",
                    count("carried without release", [e for e in fails if e["dir"] == PLATE_RIGHT])))
-    rows.append(eq("hw_fail_short", f"{S_HW}, Results: 'all three short releases', three", "3", count("released short")))
+    rows.append(eq("hw_fail_short", f"{S_HW}, Results: 'all three in which it released the cube short of the plate', "
+                   "three", "3", count("released short")))
     rows.append(eq("hw_fail_short_right", f"{S_HW}, Results: released short with the plate to the right (all)", "3",
                    count("released short", [e for e in fails if e["dir"] == PLATE_RIGHT])))
     # "Placements succeeded less often with the plate to the right of the cube and for cubes close to the base"
@@ -147,7 +147,8 @@ def robot(data_dir):
     chosen = {e["student"] for e in E}
     assert len(chosen) == 1
     chosen = chosen.pop()
-    rows.append(eq("hw_sel_students", f"{S_HW}, Selection: candidate students in the robot screen", "7", len(screen)))
+    rows.append(eq("hw_sel_students", f"{S_HW}, Selection: new candidate students in the robot screen (besides the "
+                   "previous robot student D)", "6", len(screen) - 1 if "D" in screen else f"no D in {sorted(screen)}"))
     rows.append(eq("hw_sel_new", f"{S_HW}, Selection: stress episodes", "50", len(E)))
     others = sorted({n for k, (_, n) in screen.items() if k != "D"})
     rows.append(eq("app_eps_each", f"{APP}: episodes per candidate (all but the previous student)", "4",
@@ -217,7 +218,8 @@ def chain(data_dir):
     pairs = [p["name"] for p in system["pair_metadata"]]
 
     rows.append(eq("hw_base", f"{S_HW}, Training chain: base NRD scripted episodes", "37,500", base))
-    rows.append(eq("hw_base_fam", f"{S_HW}, Training chain: grasp families", "12", len(fams)))
+    rows.append(eq("hw_base_fam", f"{S_HW}, Training chain: families of the base data (seven grasp and five probe)",
+                   "12", len(fams)))
     rows.append(eq("hw_noisy", f"{S_HW}, Training chain: episodes with command noise", "10,000", add["noisy_v1"]))
     rows.append(eq("hw_expert", f"{S_HW}, Training chain: scripted expert episodes", "26,763", add["expert_v2"]))
     rows.append(eq("hw_policy", f"{S_HW}, Training chain: PPO-policy episodes", "19,231", add["policy_v3"]))
@@ -257,8 +259,75 @@ def chain(data_dir):
 
     rows.append(eq("sc_joints", f"{S_CASES}: joints of the arm", "6", len(bodies["arm"]["joint_names"])))
     rows.append(num("sc_cube", f"{S_CASES}: cube size (mm)", "30", 1000 * test["config"]["cube"]["size_m"]))
-    rows.append(num("sc_len", f"{S_CASES}: episode length (s)", "4", system["target_time_s"]))
-    rows.append(eq("sc_fam", f"{S_CASES}: grasp families", "12", len(fams)))
+    sel = {f["name"]: f["select"] for f in system["families"]}         # select: true = grasp family, scored
+    grasp, probe = [f for f in fams if sel.get(f) is True], [f for f in fams if sel.get(f) is False]
+    split = len(grasp) + len(probe) == len(fams)
+    rows.append(eq("sc_fam_grasp", f"{S_CASES}: grasp families of the base data (system.json select true)", "7",
+                   len(grasp) if split else f"unclassified: {sorted(fams - set(grasp) - set(probe))}"))
+    rows.append(eq("sc_fam_probe", f"{S_CASES}: probe families of the base data (system.json select false)", "5",
+                   len(probe) if split else f"unclassified: {sorted(fams - set(grasp) - set(probe))}"))
+    return rows
+
+
+STAGES = ("t3_jt_b140", "t4_jt_h110", "t5_tppo_roll_v8_s21", "t6_tppo_v12_fr10_s122")   # PPO stages 1-4, teacher/
+STUDENTS = ("s0_v2_start_s2", "s1_v2_online_s18", "s2_v2_online2_s28", "s3_v4_relabel_s63", "s4_v8_roll_s801",
+            "s5_v12_tb10_s1210")                                                       # camera students, student/
+
+
+def teacher_stages(data_dir):
+    """Training chain (Sec. VIII-A): the four PPO stages of the second teacher and the stage that labeled each
+    student. Parent of each stage: teacher/<stage>/args.json 'init' (the first from the cloned teacher t2_bc_all).
+    Env config of each stage: scripts/so101_pick_place/reproduce.sh of the code overlay (t3 and t4 ran with copies of
+    env_jt_b140.json / env_jt_h110.json that differ only in the start-bank path; t5 and t6 args.json name their
+    config). Carry limit: the config's task.hold_cap_s, else TaskConfig.hold_cap_s of task.py; episode length:
+    the config's horizon, else JointEnvConfig.horizon, in 20 ms control steps. Labels: student/<s>/args.json 'jt';
+    for the released student also its meta.json jt.sha256 against the teacher checkpoints of release_manifest.json."""
+    rows = []
+    args = [load_json(data_dir, P + f"teacher/{s}/args.json") for s in STAGES]
+    with tarfile.open(path(data_dir, P + "code/source.tar.gz"), "r:gz") as tar:
+        src = lambda n: tar.extractfile("source/" + n).read().decode()       # noqa: E731
+        sh, task_py, env_py = (src(n) for n in ("scripts/so101_pick_place/reproduce.sh",
+                                                "src/nedm/so101_policy/task.py", "src/nedm/so101_policy/joint_env.py"))
+    cfg_of = dict(re.findall(r'teacher_ppo (t\d_\w+) "\$\(ckpt t\d\)" (configs/\S+\.json)', sh))
+    cfgs = [overlay_json(data_dir, cfg_of[s]) for s in STAGES]
+    cap0 = float(re.search(r"^    hold_cap_s: float = ([\d.]+)", task_py, re.M).group(1))
+    h0 = int(re.search(r"^    horizon: int = (\d+)", env_py, re.M).group(1))
+    caps = [c.get("task", {}).get("hold_cap_s", cap0) for c in cfgs]
+    secs = [0.02 * c.get("horizon", h0) for c in cfgs]
+    stage_no = lambda cond: ", ".join(str(i + 1) for i, c in enumerate(cfgs) if cond(c))   # noqa: E731
+
+    parents = ("t2_bc_all",) + STAGES[:-1]
+    chain = sum(a["cmd"] == "ppo" and p.split("_", 1)[1] in a["init"] for a, p in zip(args, parents))
+    rows.append(eq("hw_stages", f"{S_HW}, Training chain: PPO stages of the second teacher (each starts from the "
+                   "one before, the first from the cloned teacher)", "4", chain))
+    same = all(args[i]["env_config"] == cfg_of[STAGES[i]] for i in (2, 3))
+    rows.append(eq("hw_stage_cfgs", f"{S_HW}, Training chain: run records of stages 3-4 name the overlay configs",
+                   "True", str(same)))
+    r_ = eq("hw_hold_stage", f"{S_HW}, Training chain: the 2.5 s carry limit, used in the second stage only", "2",
+            stage_no(lambda c: c.get("task", {}).get("hold_cap_s", cap0) == 2.5))
+    r_["recomputed"] += (f" (carry limit per stage {', '.join(f'{x:g}' for x in caps)} s; "
+                         f"episodes {', '.join(f'{x:g}' for x in secs)} s)")
+    rows.append(r_)
+    rows.append(eq("hw_roll_stage", f"{S_HW}, Training chain: the wrist-roll limit added in stage", "3",
+                   stage_no(lambda c: "roll_hi_deg" in c).split(", ")[0]))
+    rows.append(eq("hw_table_stage", f"{S_HW}, Training chain: the lower table added in stage", "4",
+                   stage_no(lambda c: "floor_raise" in c).split(", ")[0]))
+
+    by = [next((i + 1 for i, s in enumerate(STAGES) if s.split("_", 1)[1] in
+                load_json(data_dir, P + f"student/{x}/args.json")["jt"]), None) for x in STUDENTS]
+    r_ = eq("hw_label_all", f"{S_HW}, Training chain: the second teacher labeled every camera student of this chain",
+            "True", str(None not in by))
+    r_["recomputed"] += f" (S0-S5 labeled by stages {', '.join(map(str, by))})"
+    rows.append(r_)
+    files = load_json(data_dir, P + "release_manifest.json")["files"]
+    sha = lambda k: files[P + k]["sha256"]                                    # noqa: E731
+    released = load_json(data_dir, P + "results/robot/results.json")["students"]["tb10"]["student_sha256"]
+    assert sha(f"student/{STUDENTS[-1]}/it_01000.pt") == released                   # S5 is the robot's student
+    jt = load_json(data_dir, P + f"student/{STUDENTS[-1]}/meta.json")["jt"]["sha256"]
+    rows.append(eq("hw_label_released", f"{S_HW}, Training chain: PPO stage that labeled the released student", "4",
+                   next((i + 1 for i, s in enumerate(STAGES)
+                         if any(k.startswith(f"{P}teacher/{s}/model_") and v["sha256"] == jt
+                                for k, v in files.items())), "not found")))
     return rows
 
 
@@ -300,4 +369,4 @@ def dynamics(data_dir):
 
 
 def run(data_dir):
-    return robot(data_dir) + selection_sim(data_dir) + chain(data_dir) + dynamics(data_dir)
+    return robot(data_dir) + selection_sim(data_dir) + chain(data_dir) + teacher_stages(data_dir) + dynamics(data_dir)

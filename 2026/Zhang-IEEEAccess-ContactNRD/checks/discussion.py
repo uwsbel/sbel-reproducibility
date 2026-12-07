@@ -2,13 +2,13 @@
 
 Covers the numbers printed in sections/discussion.tex: every cell of Table 8 and the count of its footnote (the
 footnote's run times, 5.7 h and 59 to 67 min, have no released record), the Computational Cost text (rate range of
-the PPO runs, E2 speed, E1 MuJoCo Warp comparison, E4 render benchmark), the Data Coverage text (E3, the study
-without policy episodes) and the G1 falls of the Limitations.
+the PPO runs, E2 speed, E1 MuJoCo Warp comparison), the Data Coverage text (E3, the study without policy episodes)
+and the G1 falls of the Limitations.
 
 Records: released files of uwsbel/NeDM (Hugging Face) at their pinned revisions, the study READMEs on GitHub
 uwsbel/NeDM main (for times that have no released log), and the Discussion records under
 so101_pick_place/discussion/ and the Go2 PPO run go2_sand_finetune/arch_ablation/ppo/go2ppo_3t_ctl_s81/ (revision
-881735e8, tag nrd-access-2026).
+ad2172e1, tag nrd-access-2026).
 """
 import csv
 import io
@@ -236,20 +236,6 @@ def run(data):
     add(num_u("cc_rate_max", f"{CC}, 3,520 simulated s per s (fastest PPO run: {fast}; training time as in Table 8 "
                              "rows)", "3,520", max(rates)))
 
-    # ---------------- E4: render benchmark (MI350X, 1,024 worlds, tiled 8x8, shadows on) ----------------
-    bench = _jsonl(data, f"{D}/e4_render_benchmark/records/bench_gfx950.jsonl")
-    sel = [r for r in bench if r["worlds"] == 1024 and r.get("order") == "tiled" and r["shadows"]]
-    vps = [(r["worlds"] * len(r["cameras"]) / (r["ms_median"] / 1000), r) for r in sel]
-    lo, hi = min(vps, key=lambda x: x[0]), max(vps, key=lambda x: x[0])
-    add(num_u("e4_vps_min", f"{CC}, E4 render: 2,500 views/s (worlds x cameras / median call time)", "2,500", lo[0]))
-    add(num_u("e4_vps_max", f"{CC}, E4 render: 4,060 views/s", "4,060", hi[0]))
-    add(eq("e4_res_min", f"{CC}, E4 render: '288' px at the low end", "288", str(lo[1]["res"])))
-    add(eq("e4_res_max", f"{CC}, E4 render: '128' px at the high end", "128", str(hi[1]["res"])))
-    add(eq("e4_cameras", f"{CC}, E4 render: 'an external and a wrist camera'", "external + wrist",
-           "external + wrist" if all(r["cameras"] == ["top", "wrist"] for r in sel) else "other"))
-    add(eq("e4_gpu", f"{CC}, E4 render: 'one AMD MI350X'", "MI350X",
-           "MI350X" if all(r["device"] == "AMD Instinct MI350X" for r in sel) else "other"))
-
     # ---------------- E2: MuJoCo Warp and NRD speed on the RTX 5090 ----------------
     mjw = _json(data, f"{D}/e2_speed/records/mjwarp_grasp_5090_b.json")
     gr = _json(data, f"{D}/e2_speed/rebench_c1_s62/gpu_ratio_c1_s62_5090.json")
@@ -278,13 +264,11 @@ def run(data):
     # ---------------- E1: preliminary comparison on 200 new MuJoCo tasks ----------------
     st = {k: _npz(data, f"{D}/e1_mjwarp_comparison/records/state/{k}_test200.npz")
           for k in ("nC1_s62_a", "nC1_s62_b", "nC1_s62_c", "w5_dc", "w5_dc_s2", "kC", "kC_s2", "kC_s3")}
-    vi = {k: _npz(data, f"{D}/e1_mjwarp_comparison/records/vision/{k}_test200.npz")
-          for k in ("fullnrd_scratch_ps1", "fullnrd_ps1", "mj_ps1", "mj_ps1_s1", "mj_ps1_s2")}
-    seeds = [np.asarray(z["seeds"]) for z in list(st.values()) + list(vi.values())]
+    seeds = [np.asarray(z["seeds"]) for z in st.values()]
     same = all(np.array_equal(seeds[0], s) for s in seeds) and len(np.unique(seeds[0])) == len(seeds[0])
-    add(eq("e1_tasks", f"{CC}, E1: '200 new MuJoCo tasks' (same task seeds in all 13 records)", "200",
+    add(eq("e1_tasks", f"{CC}, E1: '200 new MuJoCo tasks' (same task seeds in all 8 state records)", "200",
            len(seeds[0]) if same else -1))
-    pct = {k: 100 * float(np.mean(z["success"])) for k, z in {**st, **vi}.items()}
+    pct = {k: 100 * float(np.mean(z["success"])) for k, z in st.items()}
     for k, p in (("nC1_s62_a", "96.5"), ("nC1_s62_b", "97.0"), ("nC1_s62_c", "97.5")):
         add(num(f"e1_nrd_{k[-1]}", f"{CC}, E1: state policy trained from scratch in the policy NRD, seed {k[-1]}",
                 p, pct[k]))
@@ -313,27 +297,6 @@ def run(data):
     overlap = any(((seeds[0] >= a) & (seeds[0] <= b)).any() for a, b in ranges)
     add(eq("e1_other_tasks", f"{CC}, E1: policy_v3 episodes are 'on other tasks' (start-seed ranges vs test seeds)",
            "other tasks", "overlap" if overlap else "other tasks"))
-    add(num("e1_cam_nrd_scratch", f"{CC}, E1: camera student distilled in the NRD (teacher trained in it)", "89.5",
-            pct["fullnrd_scratch_ps1"]))
-    add(num("e1_cam_nrd_ft", f"{CC}, E1: camera student distilled in the NRD (teacher fine-tuned in it)", "93.5",
-            pct["fullnrd_ps1"]))
-    tch = {k: json.loads(str(z["teacher"])) for k, z in vi.items()}
-    nrd_t = {tch[k]["sha256"] for k in ("fullnrd_scratch_ps1", "fullnrd_ps1")}
-    add(eq("e1_cam_nrd_teachers", f"{CC}, E1: NRD camera students 'from two teachers' (distinct teacher sha256; one "
-                                  "is the released T0)", "two",
-           "two" if len(nrd_t) == 2 and t0_sha in nrd_t else f"{len(nrd_t)}"))
-    mj = [pct[k] for k in ("mj_ps1", "mj_ps1_s1", "mj_ps1_s2")]
-    add(num("e1_cam_mj_min", f"{CC}, E1: camera students distilled in MuJoCo, lowest of three seeds", "91.0", min(mj)))
-    add(num("e1_cam_mj_max", f"{CC}, E1: camera students distilled in MuJoCo, highest of three seeds", "92.5", max(mj)))
-    mj_keys = ("mj_ps1", "mj_ps1_s1", "mj_ps1_s2")
-    mj_t = {tch[k]["sha256"] for k in mj_keys}
-    n_students = len({str(vi[k]["policy"]) for k in mj_keys})
-    one_mjw = len(mj_t) == 1 and sha_fam.get(next(iter(mj_t))) == "policy_mjwarp"
-    add(eq("e1_cam_mj_teacher", f"{CC}, E1: MuJoCo camera students, 'three seeds' from 'a MuJoCo Warp teacher' "
-                                "(distinct students; one teacher sha256 of family policy_mjwarp)",
-           "three seeds, one MuJoCo Warp teacher",
-           ("three" if n_students == 3 else str(n_students)) + " seeds, "
-           + ("one MuJoCo Warp teacher" if one_mjw else "other teacher")))
 
     # ---------------- E3: study without the policy episodes (Sec. IX-B) ----------------
     add(eq("e3_policy_eps", f"{DC}, '19,231 policy episodes' (policy_v3 manifest)", "19,231", pv3["episodes"]))
@@ -373,10 +336,11 @@ def run(data):
             100 * float(lb.mean())))
     je = _text(data, f"{GH}/src/nedm/so101_policy/joint_env.py")
     (half,) = _grep(je, r"^BLOCK_HALF = ([\d.]+)")
-    add(num("e3_block_mm", f"{DC}, '50 mm goal block' of the lenient success (2 x BLOCK_HALF, joint_env.py)", "50",
+    add(num("e3_block_mm", f"{DC}, lenient rule: cube center inside a '50 mm square around the goal' (2 x BLOCK_HALF, "
+                           "joint_env.py)", "50",
             2 * float(half), 1000))
 
-    # ---------------- Sec. IX-D (Limitations): G1 NRD falls on the sealed test ----------------
+    # ---------------- Sec. IX-D (Limitations): G1 NRD falls in whole-episode rollouts of the G1 test ----------------
     g1t = _json(data, "contact_nrd/g1_locomotion/results/sealed_test_seed61_seed62.json")["models"]
     falls = [g1t[m]["free"]["flags"]["fall"] for m in ("seed61", "seed62")]
     found = [f["matched"] for f in falls]
@@ -385,6 +349,7 @@ def run(data):
     add(eq("lim_g1_falls_min", f"{LIM}, G1 NRD 'found 12' of the recorded falls (fewer of the two seeds)", "12",
            min(found)))
     add(eq("lim_g1_falls_max", f"{LIM}, G1 NRD found '23' (more of the two seeds)", "23", max(found)))
-    add(eq("lim_g1_falls_rec", f"{LIM}, '36 recorded falls' (sealed G1 test)", "36",
+    add(eq("lim_g1_falls_rec", f"{LIM}, 'the 36 recorded falls' (whole-episode rollouts of the G1 test episodes; file "
+                                "sealed_test_seed61_seed62.json)", "36",
            rec.pop() if len(rec) == 1 else -1))
     return rows

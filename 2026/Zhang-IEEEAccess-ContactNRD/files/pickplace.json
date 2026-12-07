@@ -114,7 +114,7 @@
    "groups": [
     "t1"
    ],
-   "used_by": "Table 1 (tab:cases) / Sec. IV-A / Sec. VIII-A: 12 grasp families, 28,500 episodes"
+   "used_by": "Table 1 (tab:cases) / Sec. IV-A / Sec. VIII-A: base families (7 grasp, 5 probe; with nrd_test/system.json), 28,500 of the 37,500 base episodes"
   },
   {
    "path": "so101_pick_place/nrd_data/production_plus/extra_manifest.json",
@@ -316,6 +316,116 @@
     "t2-pickplace"
    ],
    "used_by": "code overlay (configs for Sec. VIII-A training-chain values; applied over NeDM dacc6496 for T2)"
+  },
+  {
+   "path": "so101_pick_place/teacher/t3_jt_b140/args.json",
+   "revision": "dcb873bc5da3da8ad5abdec6137c77ef46038f43",
+   "sha256": "519a50c9e025ab27a529a5c873d0f9a0c5310f0c2563350fa6f307670e6a2769",
+   "bytes": 877,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "Sec. VIII-A training chain: PPO stage 1 starts from t2_bc_all/bc.pt (init)"
+  },
+  {
+   "path": "so101_pick_place/teacher/t4_jt_h110/args.json",
+   "revision": "dcb873bc5da3da8ad5abdec6137c77ef46038f43",
+   "sha256": "a183efca0ad6f2207d45f11d4b80d171853cc783653868e80864ebdcac4bed1f",
+   "bytes": 885,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "Sec. VIII-A training chain: PPO stage 2 starts from jt_b140 (init)"
+  },
+  {
+   "path": "so101_pick_place/teacher/t5_tppo_roll_v8_s21/args.json",
+   "revision": "dcb873bc5da3da8ad5abdec6137c77ef46038f43",
+   "sha256": "d39784de3557c18ad37ac474fdf34653384eb2058cf58b3a0d50775e18753dbb",
+   "bytes": 890,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "Sec. VIII-A training chain: PPO stage 3 starts from jt_h110; env_config teacher_roll_v8.json"
+  },
+  {
+   "path": "so101_pick_place/teacher/t6_tppo_v12_fr10_s122/args.json",
+   "revision": "dcb873bc5da3da8ad5abdec6137c77ef46038f43",
+   "sha256": "8be75f9e369e6ef726ef3c61ee773a11abe429ce309e727c3dc3bdac49f2fb64",
+   "bytes": 997,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "Sec. VIII-A training chain: PPO stage 4 starts from tppo_roll_v8_s21; env_config teacher_roll_v12_fr10.json"
+  },
+  {
+   "path": "so101_pick_place/student/s0_v2_start_s2/args.json",
+   "revision": "dcb873bc5da3da8ad5abdec6137c77ef46038f43",
+   "sha256": "1ea8f2aff0f301c7bdb4532325c7cd1f739225258a6c1a5f383c6feb8e3b11d0",
+   "bytes": 1454,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "Sec. VIII-A training chain: labeling teacher (jt) of S0"
+  },
+  {
+   "path": "so101_pick_place/student/s1_v2_online_s18/args.json",
+   "revision": "dcb873bc5da3da8ad5abdec6137c77ef46038f43",
+   "sha256": "3583b2733796971d7c9fdcca1c7d9aa0b10c305dd639a3b32ed6a9aed7c06c24",
+   "bytes": 1332,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "Sec. VIII-A training chain: labeling teacher (jt) of S1"
+  },
+  {
+   "path": "so101_pick_place/student/s2_v2_online2_s28/args.json",
+   "revision": "dcb873bc5da3da8ad5abdec6137c77ef46038f43",
+   "sha256": "6dce4b1fc4203f2986b050e1736618126795e30f18680b3bb10c0326b38b1996",
+   "bytes": 1341,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "Sec. VIII-A training chain: labeling teacher (jt) of S2"
+  },
+  {
+   "path": "so101_pick_place/student/s3_v4_relabel_s63/args.json",
+   "revision": "dcb873bc5da3da8ad5abdec6137c77ef46038f43",
+   "sha256": "c9d5c63eac6c51cc43e151fe8405c934fe8e9052b2d1652415482bdf2a5b8bb1",
+   "bytes": 1371,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "Sec. VIII-A training chain: labeling teacher (jt) of S3"
+  },
+  {
+   "path": "so101_pick_place/student/s4_v8_roll_s801/args.json",
+   "revision": "dcb873bc5da3da8ad5abdec6137c77ef46038f43",
+   "sha256": "5b30a730f86ca32082cc232162767a3f885a813cc67798f06981b83fa1e0934e",
+   "bytes": 1472,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "Sec. VIII-A training chain: labeling teacher (jt) of S4"
+  },
+  {
+   "path": "so101_pick_place/student/s5_v12_tb10_s1210/args.json",
+   "revision": "dcb873bc5da3da8ad5abdec6137c77ef46038f43",
+   "sha256": "723cac29a47c7c195cab28d9d48119d50c0e88c27aabe5ea7022f744091e9797",
+   "bytes": 1594,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "Sec. VIII-A training chain: labeling teacher (jt) of S5 (released student)"
+  },
+  {
+   "path": "so101_pick_place/student/s5_v12_tb10_s1210/meta.json",
+   "revision": "dcb873bc5da3da8ad5abdec6137c77ef46038f43",
+   "sha256": "c8a170dc83687d09fb7630aeaea779f06623fc7131fb94766d1a3a639fa48896",
+   "bytes": 5364,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "Sec. VIII-A training chain: jt.sha256 of the released student = the stage-4 teacher checkpoint (release_manifest.json)"
   }
  ]
 }

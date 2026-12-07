@@ -1,7 +1,7 @@
 {
  "repo": "uwsbel/NeDM",
  "repo_type": "dataset",
- "note": "discussion: Table 8 (tab:compute) and the numbers of Sec. IX. Released files at their pinned revisions; GitHub READMEs of uwsbel/NeDM main (times without a released log) and one source file of branch so101-pick-place-study; Discussion records of so101_pick_place/discussion/ and the Go2 PPO run go2_sand_finetune/arch_ablation/ppo/go2ppo_3t_ctl_s81/ at 881735e8 (tag nrd-access-2026).",
+ "note": "discussion: Table 8 (tab:compute) and the numbers of Sec. IX. Released files at their pinned revisions; GitHub READMEs of uwsbel/NeDM main (times without a released log) and one source file of branch so101-pick-place-study; Discussion records of so101_pick_place/discussion/ and the Go2 PPO run go2_sand_finetune/arch_ablation/ppo/go2ppo_3t_ctl_s81/ at ad2172e1 (tag nrd-access-2026).",
  "files": [
   {
    "path": "contact_nrd/g1_locomotion/models/seed61_training/train_log.jsonl",
@@ -41,7 +41,7 @@
    "groups": [
     "t1"
    ],
-   "used_by": "checks/discussion.py: Sec. IX-D G1 NRD falls (12 to 23 of 36)"
+   "used_by": "checks/discussion.py: Sec. IX-D G1 NRD falls (12 and 23 of the 36 recorded falls)"
   },
   {
    "path": "so101_push_rl/policy/b1f_fresh_stage12/done.json",
@@ -405,7 +405,7 @@
   },
   {
    "path": "go2_sand_finetune/arch_ablation/ppo/go2ppo_3t_ctl_s81/metrics.jsonl",
-   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
+   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
    "sha256": "b4bb521aa26d3d6c1f49e032fec3ee7ef0b37988c329eea431ed5d364bd75eb5",
    "bytes": 3766199,
    "groups": [
@@ -415,7 +415,7 @@
   },
   {
    "path": "go2_sand_finetune/arch_ablation/ppo/go2ppo_3t_ctl_s81/start.json",
-   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
+   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
    "sha256": "4829e5b11060b5114fbbeb7bfccf6296bebd2b4d50d1cd9ccdb12ae290f30e15",
    "bytes": 4990,
    "groups": [
@@ -425,7 +425,7 @@
   },
   {
    "path": "go2_sand_finetune/arch_ablation/ppo/go2ppo_3t_ctl_s81/config.json",
-   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
+   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
    "sha256": "22b346d3fb78a6b749dce432dfd38af89419e4034ee43487cd1062e32b29f430",
    "bytes": 9548,
    "groups": [
@@ -435,7 +435,7 @@
   },
   {
    "path": "go2_sand_finetune/arch_ablation/ppo/go2ppo_3t_ctl_s81/complete.json",
-   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
+   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
    "sha256": "83e81dffaf84cbdca58cfaa86bcbedbe299af489e0ad61c20d3fb7fc27f524e2",
    "bytes": 270,
    "groups": [
@@ -445,7 +445,7 @@
   },
   {
    "path": "go2_sand_finetune/arch_ablation/ppo/go2ppo_3t_ctl_s81/recipe.json",
-   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
+   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
    "sha256": "4863e5d6412a9054a44bf322218cead21e160051d06ee95b29698aced30ad9f4",
    "bytes": 2595,
    "groups": [
@@ -503,7 +503,7 @@
   },
   {
    "path": "so101_pick_place/discussion/e1_mjwarp_comparison/records/state/nC1_s62_a_test200.npz",
-   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
+   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
    "sha256": "88f0e8bd72c81866c91dad83bb1ea566090438e5fbc8e34da883bcc21ab29615",
    "bytes": 4724245,
    "groups": [
@@ -513,7 +513,7 @@
   },
   {
    "path": "so101_pick_place/discussion/e1_mjwarp_comparison/records/state/nC1_s62_b_test200.npz",
-   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
+   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
    "sha256": "4a0a466ce7a4c990dacfcf3440f596297523947777e92c4190fe15ceae0c1b0e",
    "bytes": 4698339,
    "groups": [
@@ -523,7 +523,7 @@
   },
   {
    "path": "so101_pick_place/discussion/e1_mjwarp_comparison/records/state/nC1_s62_c_test200.npz",
-   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
+   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
    "sha256": "9f9d1e0312628b22b50e120e626d53b6e217e6a1c2519b8eb7da761465ce1934",
    "bytes": 4752243,
    "groups": [
@@ -533,7 +533,7 @@
   },
   {
    "path": "so101_pick_place/discussion/e1_mjwarp_comparison/records/state/w5_dc_test200.npz",
-   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
+   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
    "sha256": "162364d0ba03400955ca92790e4330dc81462425c31ad4c6dd95db4062568418",
    "bytes": 4712125,
    "groups": [
@@ -543,7 +543,7 @@
   },
   {
    "path": "so101_pick_place/discussion/e1_mjwarp_comparison/records/state/w5_dc_s2_test200.npz",
-   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
+   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
    "sha256": "84a8c51383b7188af29e2c54b39472bbf4996ae2b25d494dc5196725beecc3c1",
    "bytes": 4695898,
    "groups": [
@@ -553,7 +553,7 @@
   },
   {
    "path": "so101_pick_place/discussion/e1_mjwarp_comparison/records/state/kC_test200.npz",
-   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
+   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
    "sha256": "e38811ffc457d06ea9e77239a5a6c547d6b3878547ea0e5d0ecb78e758015d88",
    "bytes": 4740374,
    "groups": [
@@ -563,7 +563,7 @@
   },
   {
    "path": "so101_pick_place/discussion/e1_mjwarp_comparison/records/state/kC_s2_test200.npz",
-   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
+   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
    "sha256": "d4f9404011fd9ff03f9ebfb854c3157991cb411a52f1b477340fe38f1ea5ab6b",
    "bytes": 4742197,
    "groups": [
@@ -573,7 +573,7 @@
   },
   {
    "path": "so101_pick_place/discussion/e1_mjwarp_comparison/records/state/kC_s3_test200.npz",
-   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
+   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
    "sha256": "79f0fc9f7f67d61f043c894832d7925d12c4e428fe495eb12904238fdb4e7a9d",
    "bytes": 4750247,
    "groups": [
@@ -583,57 +583,47 @@
   },
   {
    "path": "so101_pick_place/discussion/e1_mjwarp_comparison/records/vision/fullnrd_scratch_ps1_test200.npz",
-   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
+   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
    "sha256": "d852a2e98990b0f8dc2f9b5f425882516170f65f307449c232081ab8d504e6e9",
    "bytes": 5226762,
-   "groups": [
-    "t1"
-   ],
-   "used_by": "checks/discussion.py: E1 (Sec. IX-C)"
+   "groups": [],
+   "used_by": "not read by the checks (the paper no longer reports the E1 camera students)"
   },
   {
    "path": "so101_pick_place/discussion/e1_mjwarp_comparison/records/vision/fullnrd_ps1_test200.npz",
-   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
+   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
    "sha256": "9437f6989b2cc5da73bc44dda2b1634d8a4b8af1f76c23dede512de9140aeca8",
    "bytes": 5149154,
-   "groups": [
-    "t1"
-   ],
-   "used_by": "checks/discussion.py: E1 (Sec. IX-C)"
+   "groups": [],
+   "used_by": "not read by the checks (the paper no longer reports the E1 camera students)"
   },
   {
    "path": "so101_pick_place/discussion/e1_mjwarp_comparison/records/vision/mj_ps1_test200.npz",
-   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
+   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
    "sha256": "5e4f5d2eb1f205e710b372ad86cc1b4d7bf4da536ca33a56bd0c0bf0db142f7a",
    "bytes": 5160971,
-   "groups": [
-    "t1"
-   ],
-   "used_by": "checks/discussion.py: E1 (Sec. IX-C)"
+   "groups": [],
+   "used_by": "not read by the checks (the paper no longer reports the E1 camera students)"
   },
   {
    "path": "so101_pick_place/discussion/e1_mjwarp_comparison/records/vision/mj_ps1_s1_test200.npz",
-   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
+   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
    "sha256": "9f540f349bea7fb24f110bdaf8bdf874184035acd1e28fabdb02ba7f62619248",
    "bytes": 5154369,
-   "groups": [
-    "t1"
-   ],
-   "used_by": "checks/discussion.py: E1 (Sec. IX-C)"
+   "groups": [],
+   "used_by": "not read by the checks (the paper no longer reports the E1 camera students)"
   },
   {
    "path": "so101_pick_place/discussion/e1_mjwarp_comparison/records/vision/mj_ps1_s2_test200.npz",
-   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
+   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
    "sha256": "73d45b9e4cc09e7f976a46be7a06ba92bad47e45ab6642942fd74741e68394b2",
    "bytes": 5151205,
-   "groups": [
-    "t1"
-   ],
-   "used_by": "checks/discussion.py: E1 (Sec. IX-C)"
+   "groups": [],
+   "used_by": "not read by the checks (the paper no longer reports the E1 camera students)"
   },
   {
    "path": "so101_pick_place/discussion/e2_speed/records/mjwarp_grasp_5090_b.json",
-   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
+   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
    "sha256": "7f4cfb1d6022dc50caf53526a6d4f3b2419993480685d882be5e289e2b56ae29",
    "bytes": 1074,
    "groups": [
@@ -643,7 +633,7 @@
   },
   {
    "path": "so101_pick_place/discussion/e3_no_policy_episodes/records/teacher_dev256/nC1np_s62_a_model_00287_gate2.npz",
-   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
+   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
    "sha256": "031bc2e0afe26413f67cc79fd87c80d21d34c6461c1019ad66726e2aeb04a7aa",
    "bytes": 5932122,
    "groups": [
@@ -653,7 +643,7 @@
   },
   {
    "path": "so101_pick_place/discussion/e3_no_policy_episodes/records/teacher_dev256/nC1np_s62_b_model_00166_gate2.npz",
-   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
+   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
    "sha256": "7001e352e28d341c1fdadb661b3ec12d3804c59de30dedf076ccf37d0e6a2564",
    "bytes": 5916928,
    "groups": [
@@ -663,7 +653,7 @@
   },
   {
    "path": "so101_pick_place/discussion/e3_no_policy_episodes/records/teacher_dev256/nC1np_s62_c_model_00169_gate2.npz",
-   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
+   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
    "sha256": "d6abc5e076af12db8692f3372fb67eded86b3a8a0f1a8ef9e64c2b545ec6d67d",
    "bytes": 6145632,
    "groups": [
@@ -673,7 +663,7 @@
   },
   {
    "path": "so101_pick_place/discussion/e3_no_policy_episodes/records/teacher_dev256/nC1np_s61_a_model_00164_gate2.npz",
-   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
+   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
    "sha256": "d9d02a2c68d6ac7652f0fee6fd02150098b20c993882147818cea716e4f23228",
    "bytes": 6071718,
    "groups": [
@@ -683,7 +673,7 @@
   },
   {
    "path": "so101_pick_place/discussion/e3_no_policy_episodes/records/teacher_dev256/nC1_s62_a_final_gate2.npz",
-   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
+   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
    "sha256": "bf71415da04d43d4081888cf7582be800be8e5b43a6e394fa3f42d807ec72118",
    "bytes": 6038948,
    "groups": [
@@ -693,7 +683,7 @@
   },
   {
    "path": "so101_pick_place/discussion/e3_no_policy_episodes/records/teacher_dev256/nC1_s62_b_final_gate2.npz",
-   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
+   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
    "sha256": "60b0d0ff9ad24ca5ab4d628f764cba8759b74c64e83728bb899226a0d06d1747",
    "bytes": 6001588,
    "groups": [
@@ -703,7 +693,7 @@
   },
   {
    "path": "so101_pick_place/discussion/e3_no_policy_episodes/records/teacher_dev256/nC1_s62_c_final_gate2.npz",
-   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
+   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
    "sha256": "a68fac25fb71dbdfd83a435bda8e374e1bf680c696b0e40b6eaf2bba700300ef",
    "bytes": 6072662,
    "groups": [
@@ -713,7 +703,7 @@
   },
   {
    "path": "so101_pick_place/discussion/e3_no_policy_episodes/records/student/np_o17_o5_jl0_it02000/fresh_mujoco.npz",
-   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
+   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
    "sha256": "2c8c020e5b937562cf0d41db28af2ac405a4fa0c3f0aa57ddc71f0cc677b6a78",
    "bytes": 1642585,
    "groups": [
@@ -723,7 +713,7 @@
   },
   {
    "path": "so101_pick_place/discussion/e3_no_policy_episodes/records/student/np_o17_o5_jl0_it02000/fresh300_mujoco.npz",
-   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
+   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
    "sha256": "bab7cc20dfca80733fc8025c81119e66e57547c5d0ed25994f85586742b21be5",
    "bytes": 4896359,
    "groups": [
@@ -733,7 +723,7 @@
   },
   {
    "path": "so101_pick_place/discussion/e3_no_policy_episodes/records/student/o17_it03000/fresh_mujoco.npz",
-   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
+   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
    "sha256": "3d463d8cc4157edbe947df117e6061e4d3dbeeb4cc52993077ee196e8f83b4d9",
    "bytes": 1418793,
    "groups": [
@@ -743,7 +733,7 @@
   },
   {
    "path": "so101_pick_place/discussion/e3_no_policy_episodes/records/student/o17_it03000/fresh300_mujoco.npz",
-   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
+   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
    "sha256": "baa5c195ca94d22470fcbef8f26a93b709a2f6632e70aae941ce497247d9303a",
    "bytes": 4290088,
    "groups": [
@@ -753,17 +743,15 @@
   },
   {
    "path": "so101_pick_place/discussion/e4_render_benchmark/records/bench_gfx950.jsonl",
-   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
+   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
    "sha256": "ce7b47eabaf089a62d23c578c365ef78af6439906bd76140f57eee49697a2ab3",
    "bytes": 16134,
-   "groups": [
-    "t1"
-   ],
-   "used_by": "checks/discussion.py: E4 (Sec. IX-C)"
+   "groups": [],
+   "used_by": "not read by the checks (the paper no longer reports the E4 render benchmark)"
   },
   {
    "path": "so101_pick_place/discussion/e2_speed/rebench_c1_s62/gpu_ratio_c1_s62_5090.json",
-   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
+   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
    "sha256": "2416e58487b56b1de2258100f35a067903aabf3bf2700b73313a671073428776",
    "bytes": 637,
    "groups": [
@@ -773,7 +761,7 @@
   },
   {
    "path": "so101_pick_place/discussion/e2_speed/rebench_c1_s62/bench_c1_s62_5090.json",
-   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
+   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
    "sha256": "8c52da5907b2cd9f5f7107b5520d081da54536ce9ff2964c0f405d7cad86057d",
    "bytes": 2026,
    "groups": [

@@ -14,7 +14,7 @@
   },
   {
    "path": "go2_sand_finetune/arch_ablation/heldout_suite/decision_ablq3t.json",
-   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
+   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
    "sha256": "d8743192275a61b2e5a0ceee245e929ac6477013742fc0d09ea8b975d901d3a2",
    "bytes": 16258,
    "groups": [
@@ -24,7 +24,7 @@
   },
   {
    "path": "go2_sand_finetune/arch_ablation/heldout_suite/episodes_ablq3t.json",
-   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
+   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
    "sha256": "49440fc0dccc8708502d38e4a03bfbd6203b10516571b293e32cf9e4aee08c4a",
    "bytes": 1299044,
    "groups": [
@@ -34,7 +34,7 @@
   },
   {
    "path": "go2_sand_finetune/arch_ablation/heldout_suite/RELEASE.json",
-   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
+   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
    "sha256": "f44815d7c0606824978f96e075877b3cc9382ab71a82d23b3455d90d024e0851",
    "bytes": 1895,
    "groups": [
@@ -44,7 +44,7 @@
   },
   {
    "path": "go2_sand_finetune/arch_ablation/heldout_suite/logs/sacct_ablq3t.txt",
-   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
+   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
    "sha256": "de6fa06c53ef9ecd25f76ff2ba4b3074b93dfaa837ee637394738050fbe75557",
    "bytes": 2640,
    "groups": [
@@ -54,7 +54,7 @@
   },
   {
    "path": "go2_sand_finetune/arch_ablation/selection_suite/rigid_results_ablsel1.json",
-   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
+   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
    "sha256": "077a6db90856337e86d07858b4a546c59988c289e2df2b4d24f8dbb053ce4705",
    "bytes": 690491,
    "groups": [
@@ -64,7 +64,7 @@
   },
   {
    "path": "go2_sand_finetune/arch_ablation/selection_suite/candidates_abl.json",
-   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
+   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
    "sha256": "17edc22d0c74d580b4ee1e52edbe8c85decb8a78f5b6429d5a4f2a4a99fd3e1e",
    "bytes": 13088,
    "groups": [
@@ -74,47 +74,39 @@
   },
   {
    "path": "go2_sand_finetune/arch_ablation/deploy_rigid/abl3tctl_s81/demo_final_r1/run_info.json",
-   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
+   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
    "sha256": "ccdbdb4985d65b672d91b788f7c369173fec58f3143332202ecd914b83bf7698",
    "bytes": 638,
-   "groups": [
-    "t1"
-   ],
-   "used_by": "C++ deploy check of the released policy (ONNX)"
+   "groups": [],
+   "used_by": "not read by the checks (the paper no longer reports the C++ deployment-stack runs of the released policy)"
   },
   {
    "path": "go2_sand_finetune/arch_ablation/deploy_rigid/abl3tctl_s81/demo_final_r1.log",
-   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
+   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
    "sha256": "3eae9caff485a978bcf040068f6eaa8814d0e7848f813b5866f1b6849ea2a851",
    "bytes": 6455,
-   "groups": [
-    "t1"
-   ],
-   "used_by": "C++ deploy check of the released policy (no fall)"
+   "groups": [],
+   "used_by": "not read by the checks (the paper no longer reports the C++ deployment-stack runs of the released policy)"
   },
   {
    "path": "go2_sand_finetune/arch_ablation/deploy_rigid/abl3tctl_s81/stress_r1/run_info.json",
-   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
+   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
    "sha256": "8cc7bda6409468490a7371fdfbc5c1e5a8516580cb05e9372058276b505e3b94",
    "bytes": 634,
-   "groups": [
-    "t1"
-   ],
-   "used_by": "C++ deploy check of the released policy (ONNX)"
+   "groups": [],
+   "used_by": "not read by the checks (the paper no longer reports the C++ deployment-stack runs of the released policy)"
   },
   {
    "path": "go2_sand_finetune/arch_ablation/deploy_rigid/abl3tctl_s81/stress_r1.log",
-   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
+   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
    "sha256": "b127429f2470c325c9789077bf5c962328a08db8d9f9e6271c7f0ff643473e92",
    "bytes": 6434,
-   "groups": [
-    "t1"
-   ],
-   "used_by": "C++ deploy check of the released policy (no fall)"
+   "groups": [],
+   "used_by": "not read by the checks (the paper no longer reports the C++ deployment-stack runs of the released policy)"
   },
   {
    "path": "go2_sand_finetune/arch_ablation/ppo/go2ppo_3t_ctl_s81/config.json",
-   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
+   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
    "sha256": "22b346d3fb78a6b749dce432dfd38af89419e4034ee43487cd1062e32b29f430",
    "bytes": 9548,
    "groups": [
@@ -124,83 +116,67 @@
   },
   {
    "path": "go2_sand_finetune/arch_ablation/ppo/go2ppo_3t_ctl_s81/recipe.json",
-   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
+   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
    "sha256": "4863e5d6412a9054a44bf322218cead21e160051d06ee95b29698aced30ad9f4",
    "bytes": 2595,
-   "groups": [
-    "t1"
-   ],
-   "used_by": "App. sel-go2: GPU of the seed-81 PPO runs (same hardware)"
+   "groups": [],
+   "used_by": "not read by checks/go2.py (the paper no longer reports that the seed-81 PPO runs of the four variants used the same code and hardware); checks/discussion.py reads it for Table 8 (files/discussion.json)"
   },
   {
    "path": "go2_sand_finetune/arch_ablation/ppo/go2ppo_3t_ctl_s81/train_123531.log",
-   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
+   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
    "sha256": "bd7d2515ba90d84aeae963bc64c455657ca92e7225b58e3e4b8a40078c6918be",
    "bytes": 54620,
-   "groups": [
-    "t1"
-   ],
-   "used_by": "App. sel-go2: code snapshot of the seed-81 PPO runs (same code)"
+   "groups": [],
+   "used_by": "not read by the checks (the paper no longer reports that the seed-81 PPO runs of the four variants used the same code and hardware)"
   },
   {
    "path": "go2_sand_finetune/arch_ablation/ppo/go2ppo_3m_s81/recipe.json",
-   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
+   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
    "sha256": "497ff36bf383b48118c200b35ed610e76fc63f70f34833fab16c60a114d643b9",
    "bytes": 2595,
-   "groups": [
-    "t1"
-   ],
-   "used_by": "App. sel-go2: GPU of the seed-81 PPO runs (same hardware)"
+   "groups": [],
+   "used_by": "not read by the checks (the paper no longer reports that the seed-81 PPO runs of the four variants used the same code and hardware)"
   },
   {
    "path": "go2_sand_finetune/arch_ablation/ppo/go2ppo_3m_s81/train_123516.log",
-   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
+   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
    "sha256": "60b6321d6c0d762d903582e6ce18dac6bc2c771053c3c312c6517d5d2dd42ff8",
    "bytes": 54616,
-   "groups": [
-    "t1"
-   ],
-   "used_by": "App. sel-go2: code snapshot of the seed-81 PPO runs (same code)"
+   "groups": [],
+   "used_by": "not read by the checks (the paper no longer reports that the seed-81 PPO runs of the four variants used the same code and hardware)"
   },
   {
    "path": "go2_sand_finetune/arch_ablation/ppo/go2ppo_1t_s81/recipe.json",
-   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
+   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
    "sha256": "c0c8fdd83a21852a970a113f178de4cdab31bba6b32e8f337f7b2e383b2137bd",
    "bytes": 2590,
-   "groups": [
-    "t1"
-   ],
-   "used_by": "App. sel-go2: GPU of the seed-81 PPO runs (same hardware)"
+   "groups": [],
+   "used_by": "not read by the checks (the paper no longer reports that the seed-81 PPO runs of the four variants used the same code and hardware)"
   },
   {
    "path": "go2_sand_finetune/arch_ablation/ppo/go2ppo_1t_s81/train_123519.log",
-   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
+   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
    "sha256": "c6e52fa22c947130b5ecbcaab3ec4221d997c42a13beab084559738cb0718158",
    "bytes": 54580,
-   "groups": [
-    "t1"
-   ],
-   "used_by": "App. sel-go2: code snapshot of the seed-81 PPO runs (same code)"
+   "groups": [],
+   "used_by": "not read by the checks (the paper no longer reports that the seed-81 PPO runs of the four variants used the same code and hardware)"
   },
   {
    "path": "go2_sand_finetune/arch_ablation/ppo/go2ppo_1m_s81/recipe.json",
-   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
+   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
    "sha256": "dabf9c3df791d9ba0d7703599a12d3bfdc4586b308f4d97f228f023942355545",
    "bytes": 2590,
-   "groups": [
-    "t1"
-   ],
-   "used_by": "App. sel-go2: GPU of the seed-81 PPO runs (same hardware)"
+   "groups": [],
+   "used_by": "not read by the checks (the paper no longer reports that the seed-81 PPO runs of the four variants used the same code and hardware)"
   },
   {
    "path": "go2_sand_finetune/arch_ablation/ppo/go2ppo_1m_s81/train_123522.log",
-   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
+   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
    "sha256": "9e82fa1d2d5422fea52890928e36c2213fefa6370e852f725a522f779358d41d",
    "bytes": 54531,
-   "groups": [
-    "t1"
-   ],
-   "used_by": "App. sel-go2: code snapshot of the seed-81 PPO runs (same code)"
+   "groups": [],
+   "used_by": "not read by the checks (the paper no longer reports that the seed-81 PPO runs of the four variants used the same code and hardware)"
   },
   {
    "path": "go2_sand_finetune/nrd/gates/candidate_runs/FRESH-b/gate_results.json",
@@ -211,7 +187,7 @@
     "t1",
     "t2-go2"
    ],
-   "used_by": "Sec. V-C Go2 text; NRD fall share; gain bias; released NRD SHA-256"
+   "used_by": "Sec. V-C Go2 text and the stall.* rows (stalled-window shares; gates_sha256 and code_sha256 links); Sec. VIII-B G5 rollouts and falls (gate.g5_*); gain bias; released NRD SHA-256"
   },
   {
    "path": "go2_sand_finetune/nrd/gates/candidate_runs/FRESH-b/gate_verdict.json",
@@ -271,7 +247,7 @@
    "groups": [
     "t1"
    ],
-   "used_by": "failure mechanism (ratio early/late, persistence)"
+   "used_by": "failure mechanism (leading-foot travel per step, direction_speed record)"
   },
   {
    "path": "go2_sand_finetune/eval/mechanism/data/episodes.json",
@@ -351,9 +327,10 @@
    "sha256": "5ba3b8c4330110b089f7d2639527b1f1a56b74d05367ef953bbe9e7eb6d587d4",
    "bytes": 13016731,
    "groups": [
+    "t1",
     "t2-go2"
    ],
-   "used_by": "T2: gate code (run_gates.py, gatelib.py, scoring.py, diag/nrd_lateral_fidelity)"
+   "used_by": "T1: stalled-window rule and gate code (checks/go2.py stall.*); T2: gate code (run_gates.py, gatelib.py, scoring.py, diag/nrd_lateral_fidelity)"
   },
   {
    "path": "go2_sand_finetune/code/ppo_snapshot_8e08e2544f0d.tar.gz",
@@ -391,9 +368,10 @@
    "sha256": "fe496a064e918b3923977d962971bb373e1226b1851918b286e95d597fda55fc",
    "bytes": 2600646,
    "groups": [
+    "t1",
     "t2-go2"
    ],
-   "used_by": "T2: frozen gate windows"
+   "used_by": "T1: frozen gate windows (checks/go2.py stall.rebuilt.*); T2: frozen gate windows"
   },
   {
    "path": "go2_sand_finetune/nrd/gates/gates_v1.json",
@@ -411,9 +389,10 @@
    "sha256": "e1f18d4814353a5ff0dbf6b86771896b1cdd68c3243e21731676013a868e5701",
    "bytes": 38062158,
    "groups": [
+    "t1",
     "t2-go2"
    ],
-   "used_by": "T2: held-out lateral test episodes (Chrono CRM)"
+   "used_by": "T1: rebuild of the 262 stalled-rule windows (checks/go2.py stall.rebuilt.*); T2: held-out lateral test episodes (Chrono CRM)"
   },
   {
    "path": "go2_sand_finetune/data/lateral_crm_v2_test_hip/manifest.json",
@@ -427,7 +406,7 @@
   },
   {
    "path": "go2_sand_finetune/robot_20261124/session.json",
-   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
+   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
    "sha256": "a408f9b11ed2ace11660c9ac146442fa360ac5405fddb8d0e0c3a903f386b5a6",
    "bytes": 9482,
    "groups": [
@@ -437,7 +416,7 @@
   },
   {
    "path": "go2_sand_finetune/robot_20261124/go2_real_lateral.py",
-   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
+   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
    "sha256": "09424ed675a9a6b27a21349f54ed1cec5a8c46d988294d2cee9426bbfd56c4c8",
    "bytes": 18464,
    "groups": [
@@ -447,7 +426,7 @@
   },
   {
    "path": "go2_sand_finetune/robot_20261124/tracker/1m24_11_2026_17_42_13.csv",
-   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
+   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
    "sha256": "168ee97f2b264bd3cae092aaf999d23d36489caa60caed1da76b4dcb25c77b7d",
    "bytes": 765628,
    "groups": [
@@ -457,7 +436,7 @@
   },
   {
    "path": "go2_sand_finetune/robot_20261124/tracker/1t24_11_2026_17_43_30.csv",
-   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
+   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
    "sha256": "802b3dc85353982ee0458f916c27b33a01513dd3f5f90a052b0599aa7f307c1e",
    "bytes": 836718,
    "groups": [
@@ -467,7 +446,7 @@
   },
   {
    "path": "go2_sand_finetune/robot_20261124/tracker/3m24_11_2026_17_44_57.csv",
-   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
+   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
    "sha256": "c9feb7cd434643c78eeab2b2d170ea9b9696afa752979888ae09ae359b69b107",
    "bytes": 619046,
    "groups": [
@@ -477,7 +456,7 @@
   },
   {
    "path": "go2_sand_finetune/robot_20261124/tracker/3t24_11_2026_17_46_03.csv",
-   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
+   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
    "sha256": "e3511941d788859c9092419c16ed612e7d8cd23a3e5b12acc04fd15c41ed2574",
    "bytes": 936798,
    "groups": [
@@ -487,7 +466,7 @@
   },
   {
    "path": "go2_sand_finetune/robot_20261124/tracker/base24_11_2026_17_40_58.csv",
-   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
+   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
    "sha256": "0ebdc8e0d60e584d6c205fff756f00e890823d35f99354730fdf18b951fd67a1",
    "bytes": 649653,
    "groups": [
@@ -497,7 +476,7 @@
   },
   {
    "path": "go2_sand_finetune/robot_20261124/processed/1m_timeseries.csv",
-   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
+   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
    "sha256": "530ed5cc872059ef379678025a30a6cec1031f45f2f8b1177c5adbe2f544467c",
    "bytes": 238702,
    "groups": [
@@ -507,7 +486,7 @@
   },
   {
    "path": "go2_sand_finetune/robot_20261124/processed/1t_timeseries.csv",
-   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
+   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
    "sha256": "46bebd11e17d5f95a4d451ffa1d46a7d4b2e1decde006a82953589dd3a111950",
    "bytes": 254904,
    "groups": [
@@ -517,7 +496,7 @@
   },
   {
    "path": "go2_sand_finetune/robot_20261124/processed/3m_timeseries.csv",
-   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
+   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
    "sha256": "eaa7cf85d75808a00e88705dacc3c66474675534e7731f7656ab0744988db079",
    "bytes": 188426,
    "groups": [
@@ -527,7 +506,7 @@
   },
   {
    "path": "go2_sand_finetune/robot_20261124/processed/3t_timeseries.csv",
-   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
+   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
    "sha256": "32853e04cf7cbbcc1011a165187ef03216c2ffb5c71cc3b79a39cf12eb16a5a3",
    "bytes": 210714,
    "groups": [
@@ -537,7 +516,7 @@
   },
   {
    "path": "go2_sand_finetune/robot_20261124/processed/base_timeseries.csv",
-   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
+   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
    "sha256": "93845cae96e8195ea74a27c848e7d4aefbe2a90aa1b06a1e7bd502a9219312d2",
    "bytes": 194804,
    "groups": [
@@ -547,7 +526,7 @@
   },
   {
    "path": "go2_sand_finetune/robot_20261124/processed/excursions.csv",
-   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
+   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
    "sha256": "ecc486024570a94801ef4f12b12a08d93a19ea5447e8683846ed7e8ccd8f0db7",
    "bytes": 8484,
    "groups": [
@@ -557,7 +536,7 @@
   },
   {
    "path": "go2_sand_finetune/robot_20261124/processed/summary.json",
-   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
+   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
    "sha256": "8dbba147dc1ddda1c4ef87126fa97cfaca2ad34cbc3426bf34b7708163fc6323",
    "bytes": 22684,
    "groups": [
@@ -687,7 +666,7 @@
   },
   {
    "path": "go2_sand_finetune/robot_20261124/video/base.mov",
-   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
+   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
    "sha256": "7cc48d40778a10e864b04121420fb9827d9d6caa41a34c16914c85211bce0571",
    "bytes": 54070851,
    "groups": [
@@ -697,7 +676,7 @@
   },
   {
    "path": "go2_sand_finetune/robot_20261124/video/1m.mov",
-   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
+   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
    "sha256": "06f7a8a1dcbe4ed53409364ffe857359ec9c20e4a601b348cabeea413908b8b0",
    "bytes": 63691297,
    "groups": [
@@ -707,7 +686,7 @@
   },
   {
    "path": "go2_sand_finetune/robot_20261124/video/1t.mov",
-   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
+   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
    "sha256": "2e78c403af9d259ed2181f068c100530d1686feffa69ca8bc2b10db20ad039be",
    "bytes": 63512634,
    "groups": [
@@ -717,7 +696,7 @@
   },
   {
    "path": "go2_sand_finetune/robot_20261124/video/3m.mov",
-   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
+   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
    "sha256": "c7151b434fcfc9d87fde4df992eadeed9961f19a703b6ab9f6864f1a7c636ddf",
    "bytes": 50001368,
    "groups": [
@@ -727,7 +706,7 @@
   },
   {
    "path": "go2_sand_finetune/robot_20261124/video/3t.mov",
-   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
+   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
    "sha256": "40d4c45660941b3b43566e30581a9fb13057edf624def0d9c25e8363e6bb8796",
    "bytes": 56762474,
    "groups": [
@@ -737,7 +716,7 @@
   },
   {
    "path": "go2_sand_finetune/robot_rigid/video/3t_rigid.mov",
-   "revision": "881735e859493b7176ab6b409e01fc24ae9e9cdb",
+   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
    "sha256": "fe30168ba5beb329034856f9b20a8e6f02d6954edbc0012de09a114f35dc982d",
    "bytes": 67081640,
    "groups": [
