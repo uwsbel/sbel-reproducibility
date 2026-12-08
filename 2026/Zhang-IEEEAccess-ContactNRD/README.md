@@ -12,6 +12,54 @@ The data, models, policies and records are too large for this repository. They a
 pinned revisions. This folder lists each file with its SHA-256, downloads only the files that a check needs, and
 recomputes the printed values from them.
 
+## Media
+
+<img src="media/fig1_overview.webp" width="800" alt="Fig. 1 of the paper. Top: one NRD step, in which a core network, a collision network and a contact network update the velocities, and the two policy-learning paths, state policies with PPO and camera policies. Bottom: source simulators (Chrono CRM Go2 on sand, ball, pool, push-T, G1 footsteps, pick-and-place), the NRD worlds, and the real Go2 and SO101.">
+
+Fig. 1 of the paper: one NRD step, the two policy-learning paths, and the path from the source simulators through the
+NRD to the real robots.
+
+### Real robots
+
+<img src="media/go2_robot_sand.webp" width="800" alt="Two videos side by side of a real Unitree Go2 on a sand bed, walking sideways to its left while an operator holds a safety strap. Left, the base policy, which moves slowly. Right, the fine-tuned policy, which crosses the bed quickly.">
+
+Real Go2 on sand, session of 2026-11-24. Left: base policy, hold 2. Right: released policy (3T, fine-tuned with PPO
+in the NRD), hold 4. Both clips start at the start of the hold (the last pass through 10 cm), the frames of
+Fig. 4 (c), and play in real time. In these two holds the robot crossed 10 to 80 cm in 8.9 s (base) and 2.6 s (3T).
+The operator commanded the holds with a joystick and held a safety strap. The joystick command was not recorded, so
+the two holds are not under the same command. Full videos (HEVC, 1920 x 1080):
+[`base.mov`](https://huggingface.co/datasets/uwsbel/NeDM/blob/nrd-access-2026/go2_sand_finetune/robot_20261124/video/base.mov),
+[`3t.mov`](https://huggingface.co/datasets/uwsbel/NeDM/blob/nrd-access-2026/go2_sand_finetune/robot_20261124/video/3t.mov),
+the other three policies in
+[`robot_20261124/video/`](https://huggingface.co/datasets/uwsbel/NeDM/tree/nrd-access-2026/go2_sand_finetune/robot_20261124/video),
+and the released policy on a rigid floor in
+[`robot_rigid/video/3t_rigid.mov`](https://huggingface.co/datasets/uwsbel/NeDM/blob/nrd-access-2026/go2_sand_finetune/robot_rigid/video/3t_rigid.mov).
+`python fetch.py --group media-go2` downloads all six and checks their SHA-256.
+
+<img src="media/pickplace_robot_stress.webp" width="800" alt="A grid of 50 small video tiles, each one episode of the real SO101 arm picking a green cube and placing it on a red plate, seen through an external camera above and a wrist camera below. At the end each tile gets a green check (placed) or a red cross (not placed): 36 checks and 14 crosses.">
+
+Real SO101 arm, stress test of the released camera student (S5): all 50 episodes, each shown as the student's own
+input images as logged (external camera above, wrist camera below, 112 px). At the end, a green check marks a placed
+cube and a red cross a failure: 36 of 50 placed, as in Table 6. The preview plays at twice the speed of the full
+video, [`media/pickplace_robot_stress.mp4`](media/pickplace_robot_stress.mp4) (1280 x 720). One video per episode and a
+compilation are in
+[`so101_pick_place/robot/videos/`](https://huggingface.co/datasets/uwsbel/NeDM/tree/nrd-access-2026/so101_pick_place/robot/videos).
+
+### Simulation
+
+<table>
+<tr>
+<td width="50%" valign="top"><img src="media/sim_go2_sand.webp" width="384" alt="A three by three grid of Go2 robots walking on brown sand."><br><sub><b>Go2 on sand, Chrono CRM.</b> Nine recorded Chrono CRM episodes of the Go2 data set, replayed and drawn by the batch renderer. The sand is drawn as a fixed surface, so it does not deform here.</sub></td>
+<td width="50%" valign="top"><img src="media/sim_g1_footsteps.webp" width="384" alt="Four views of a Unitree G1 humanoid walking on a checkered floor over a row of orange and blue footprint boxes."><br><sub><b>G1 footsteps, inside the NRD.</b> The G1 footstep policy of PPO seed s1, one of the two seeds of Table 5, in four NRD worlds. The boxes are the next four footprints, orange for the left foot and blue for the right. The last one stepped on turns green for a hit and red for a miss.</sub></td>
+</tr>
+<tr>
+<td valign="top"><img src="media/sim_pusht.webp" width="384" alt="Four views of an SO101 arm on a table pushing an orange T block toward a flat blue T."><br><sub><b>SO101 push-T, inside the NRD.</b> The selected push-T policy (C1f of Table 4) in four NRD worlds. The flat blue T marks the goal and turns green once the block reaches it.</sub></td>
+<td valign="top"><img src="media/sim_pickplace_cameras.webp" width="384" alt="Two rows of two camera views of a white SO101 arm over a dark mat, picking a green cube and setting it on a red square: an external view and a wrist view."><br><sub><b>SO101 pick-and-place, inside the NRD.</b> The released camera student (S5) in two NRD worlds, one per row, as it saw them: the external and wrist images, ray-traced from NRD poses with the fisheye lenses, light box and mat of the real setup.</sub></td>
+</tr>
+</table>
+
+The files in `media/` are illustrations. No check reads them.
+
 ## Where the material is
 
 | What | Where |
@@ -136,6 +184,7 @@ more (`docs/arch_pickplace.md`).
 | `smoke/` | T2: one folder per part (`run.sh`, `compare.py`, `README.md`) |
 | `figures/` | plot scripts |
 | `docs/` | for each part: paper item, files, command, tested simulator commands |
+| `media/` | Fig. 1 and the robot and simulation clips of the Media section (WebP previews, one MP4) |
 
 ## Citation
 
