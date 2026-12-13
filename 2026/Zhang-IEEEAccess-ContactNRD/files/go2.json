@@ -14,7 +14,7 @@
   },
   {
    "path": "go2_sand_finetune/arch_ablation/heldout_suite/decision_ablq3t.json",
-   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
+   "revision": "074e8fe087f289f6e4bad41458a41a4306ee0053",
    "sha256": "d8743192275a61b2e5a0ceee245e929ac6477013742fc0d09ea8b975d901d3a2",
    "bytes": 16258,
    "groups": [
@@ -24,7 +24,7 @@
   },
   {
    "path": "go2_sand_finetune/arch_ablation/heldout_suite/episodes_ablq3t.json",
-   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
+   "revision": "074e8fe087f289f6e4bad41458a41a4306ee0053",
    "sha256": "49440fc0dccc8708502d38e4a03bfbd6203b10516571b293e32cf9e4aee08c4a",
    "bytes": 1299044,
    "groups": [
@@ -34,7 +34,7 @@
   },
   {
    "path": "go2_sand_finetune/arch_ablation/heldout_suite/RELEASE.json",
-   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
+   "revision": "074e8fe087f289f6e4bad41458a41a4306ee0053",
    "sha256": "f44815d7c0606824978f96e075877b3cc9382ab71a82d23b3455d90d024e0851",
    "bytes": 1895,
    "groups": [
@@ -44,7 +44,7 @@
   },
   {
    "path": "go2_sand_finetune/arch_ablation/heldout_suite/logs/sacct_ablq3t.txt",
-   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
+   "revision": "074e8fe087f289f6e4bad41458a41a4306ee0053",
    "sha256": "de6fa06c53ef9ecd25f76ff2ba4b3074b93dfaa837ee637394738050fbe75557",
    "bytes": 2640,
    "groups": [
@@ -54,7 +54,7 @@
   },
   {
    "path": "go2_sand_finetune/arch_ablation/selection_suite/rigid_results_ablsel1.json",
-   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
+   "revision": "074e8fe087f289f6e4bad41458a41a4306ee0053",
    "sha256": "077a6db90856337e86d07858b4a546c59988c289e2df2b4d24f8dbb053ce4705",
    "bytes": 690491,
    "groups": [
@@ -64,7 +64,7 @@
   },
   {
    "path": "go2_sand_finetune/arch_ablation/selection_suite/candidates_abl.json",
-   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
+   "revision": "074e8fe087f289f6e4bad41458a41a4306ee0053",
    "sha256": "17edc22d0c74d580b4ee1e52edbe8c85decb8a78f5b6429d5a4f2a4a99fd3e1e",
    "bytes": 13088,
    "groups": [
@@ -74,7 +74,7 @@
   },
   {
    "path": "go2_sand_finetune/arch_ablation/deploy_rigid/abl3tctl_s81/demo_final_r1/run_info.json",
-   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
+   "revision": "074e8fe087f289f6e4bad41458a41a4306ee0053",
    "sha256": "ccdbdb4985d65b672d91b788f7c369173fec58f3143332202ecd914b83bf7698",
    "bytes": 638,
    "groups": [],
@@ -82,7 +82,7 @@
   },
   {
    "path": "go2_sand_finetune/arch_ablation/deploy_rigid/abl3tctl_s81/demo_final_r1.log",
-   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
+   "revision": "074e8fe087f289f6e4bad41458a41a4306ee0053",
    "sha256": "3eae9caff485a978bcf040068f6eaa8814d0e7848f813b5866f1b6849ea2a851",
    "bytes": 6455,
    "groups": [],
@@ -90,7 +90,7 @@
   },
   {
    "path": "go2_sand_finetune/arch_ablation/deploy_rigid/abl3tctl_s81/stress_r1/run_info.json",
-   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
+   "revision": "074e8fe087f289f6e4bad41458a41a4306ee0053",
    "sha256": "8cc7bda6409468490a7371fdfbc5c1e5a8516580cb05e9372058276b505e3b94",
    "bytes": 634,
    "groups": [],
@@ -98,7 +98,7 @@
   },
   {
    "path": "go2_sand_finetune/arch_ablation/deploy_rigid/abl3tctl_s81/stress_r1.log",
-   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
+   "revision": "074e8fe087f289f6e4bad41458a41a4306ee0053",
    "sha256": "b127429f2470c325c9789077bf5c962328a08db8d9f9e6271c7f0ff643473e92",
    "bytes": 6434,
    "groups": [],
@@ -106,7 +106,7 @@
   },
   {
    "path": "go2_sand_finetune/arch_ablation/ppo/go2ppo_3t_ctl_s81/config.json",
-   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
+   "revision": "074e8fe087f289f6e4bad41458a41a4306ee0053",
    "sha256": "22b346d3fb78a6b749dce432dfd38af89419e4034ee43487cd1062e32b29f430",
    "bytes": 9548,
    "groups": [
@@ -116,7 +116,7 @@
   },
   {
    "path": "go2_sand_finetune/arch_ablation/ppo/go2ppo_3t_ctl_s81/recipe.json",
-   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
+   "revision": "074e8fe087f289f6e4bad41458a41a4306ee0053",
    "sha256": "4863e5d6412a9054a44bf322218cead21e160051d06ee95b29698aced30ad9f4",
    "bytes": 2595,
    "groups": [],
@@ -124,7 +124,7 @@
   },
   {
    "path": "go2_sand_finetune/arch_ablation/ppo/go2ppo_3t_ctl_s81/train_123531.log",
-   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
+   "revision": "074e8fe087f289f6e4bad41458a41a4306ee0053",
    "sha256": "bd7d2515ba90d84aeae963bc64c455657ca92e7225b58e3e4b8a40078c6918be",
    "bytes": 54620,
    "groups": [],
@@ -132,7 +132,7 @@
   },
   {
    "path": "go2_sand_finetune/arch_ablation/ppo/go2ppo_3m_s81/recipe.json",
-   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
+   "revision": "074e8fe087f289f6e4bad41458a41a4306ee0053",
    "sha256": "497ff36bf383b48118c200b35ed610e76fc63f70f34833fab16c60a114d643b9",
    "bytes": 2595,
    "groups": [],
@@ -140,7 +140,7 @@
   },
   {
    "path": "go2_sand_finetune/arch_ablation/ppo/go2ppo_3m_s81/train_123516.log",
-   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
+   "revision": "074e8fe087f289f6e4bad41458a41a4306ee0053",
    "sha256": "60b6321d6c0d762d903582e6ce18dac6bc2c771053c3c312c6517d5d2dd42ff8",
    "bytes": 54616,
    "groups": [],
@@ -148,7 +148,7 @@
   },
   {
    "path": "go2_sand_finetune/arch_ablation/ppo/go2ppo_1t_s81/recipe.json",
-   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
+   "revision": "074e8fe087f289f6e4bad41458a41a4306ee0053",
    "sha256": "c0c8fdd83a21852a970a113f178de4cdab31bba6b32e8f337f7b2e383b2137bd",
    "bytes": 2590,
    "groups": [],
@@ -156,7 +156,7 @@
   },
   {
    "path": "go2_sand_finetune/arch_ablation/ppo/go2ppo_1t_s81/train_123519.log",
-   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
+   "revision": "074e8fe087f289f6e4bad41458a41a4306ee0053",
    "sha256": "c6e52fa22c947130b5ecbcaab3ec4221d997c42a13beab084559738cb0718158",
    "bytes": 54580,
    "groups": [],
@@ -164,7 +164,7 @@
   },
   {
    "path": "go2_sand_finetune/arch_ablation/ppo/go2ppo_1m_s81/recipe.json",
-   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
+   "revision": "074e8fe087f289f6e4bad41458a41a4306ee0053",
    "sha256": "dabf9c3df791d9ba0d7703599a12d3bfdc4586b308f4d97f228f023942355545",
    "bytes": 2590,
    "groups": [],
@@ -172,7 +172,7 @@
   },
   {
    "path": "go2_sand_finetune/arch_ablation/ppo/go2ppo_1m_s81/train_123522.log",
-   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
+   "revision": "074e8fe087f289f6e4bad41458a41a4306ee0053",
    "sha256": "9e82fa1d2d5422fea52890928e36c2213fefa6370e852f725a522f779358d41d",
    "bytes": 54531,
    "groups": [],
@@ -405,144 +405,202 @@
    "used_by": "T2: test export manifest (sha256 checked by the gate code)"
   },
   {
-   "path": "go2_sand_finetune/robot_20261124/session.json",
-   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
-   "sha256": "a408f9b11ed2ace11660c9ac146442fa360ac5405fddb8d0e0c3a903f386b5a6",
-   "bytes": 9482,
+   "path": "go2_sand_finetune/robot_20261211/session.json",
+   "revision": "074e8fe087f289f6e4bad41458a41a4306ee0053",
+   "sha256": "f00142c306cfc751bf95d7d5876a5728874576a21faf0de94355781a9777a4b8",
+   "bytes": 11942,
    "groups": [
     "t1"
    ],
-   "used_by": "robot test (Sec. go2 robot text, Fig. go2-real, Table tab:architecture-policies robot block, abstract/intro/conclusion/Fig. 1)"
+   "used_by": "robot test (Sec. go2 robot text, Fig. go2-real, Table tab:architecture-policies robot block, abstract/intro/conclusion/Fig. 1, Fig. go2 (c) labels, App. app:sel-tracker)"
   },
   {
-   "path": "go2_sand_finetune/robot_20261124/go2_real_lateral.py",
-   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
-   "sha256": "09424ed675a9a6b27a21349f54ed1cec5a8c46d988294d2cee9426bbfd56c4c8",
-   "bytes": 18464,
+   "path": "go2_sand_finetune/robot_20261211/go2_real_traverse.py",
+   "revision": "074e8fe087f289f6e4bad41458a41a4306ee0053",
+   "sha256": "e5196812c5450e0807a2c421ef55278e8be85192be4a4ff1bb5c522ba4a85577",
+   "bytes": 14730,
    "groups": [
     "t1"
    ],
-   "used_by": "robot test (Sec. go2 robot text, Fig. go2-real, Table tab:architecture-policies robot block, abstract/intro/conclusion/Fig. 1)"
+   "used_by": "robot test (Sec. go2 robot text, Fig. go2-real, Table tab:architecture-policies robot block, abstract/intro/conclusion/Fig. 1, Fig. go2 (c) labels, App. app:sel-tracker)"
   },
   {
-   "path": "go2_sand_finetune/robot_20261124/tracker/1m24_11_2026_17_42_13.csv",
-   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
-   "sha256": "168ee97f2b264bd3cae092aaf999d23d36489caa60caed1da76b4dcb25c77b7d",
-   "bytes": 765628,
+   "path": "go2_sand_finetune/robot_20261211/tracker/1m11_12_2026_21_26_51.csv",
+   "revision": "074e8fe087f289f6e4bad41458a41a4306ee0053",
+   "sha256": "ed8ffcc47f419e5c3da7cfea9a35e8d7624f92accf39ff9628bf268582c6c199",
+   "bytes": 712595,
    "groups": [
     "t1"
    ],
-   "used_by": "robot test (Sec. go2 robot text, Fig. go2-real, Table tab:architecture-policies robot block, abstract/intro/conclusion/Fig. 1)"
+   "used_by": "robot test (Sec. go2 robot text, Fig. go2-real, Table tab:architecture-policies robot block, abstract/intro/conclusion/Fig. 1, Fig. go2 (c) labels, App. app:sel-tracker)"
   },
   {
-   "path": "go2_sand_finetune/robot_20261124/tracker/1t24_11_2026_17_43_30.csv",
-   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
-   "sha256": "802b3dc85353982ee0458f916c27b33a01513dd3f5f90a052b0599aa7f307c1e",
-   "bytes": 836718,
+   "path": "go2_sand_finetune/robot_20261211/tracker/1t11_12_2026_21_32_34.csv",
+   "revision": "074e8fe087f289f6e4bad41458a41a4306ee0053",
+   "sha256": "c16490542ad211161c2390c40f7ca8fffb69e52506ba4a5e9a85fd2a221efb52",
+   "bytes": 653492,
    "groups": [
     "t1"
    ],
-   "used_by": "robot test (Sec. go2 robot text, Fig. go2-real, Table tab:architecture-policies robot block, abstract/intro/conclusion/Fig. 1)"
+   "used_by": "robot test (Sec. go2 robot text, Fig. go2-real, Table tab:architecture-policies robot block, abstract/intro/conclusion/Fig. 1, Fig. go2 (c) labels, App. app:sel-tracker)"
   },
   {
-   "path": "go2_sand_finetune/robot_20261124/tracker/3m24_11_2026_17_44_57.csv",
-   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
-   "sha256": "c9feb7cd434643c78eeab2b2d170ea9b9696afa752979888ae09ae359b69b107",
-   "bytes": 619046,
+   "path": "go2_sand_finetune/robot_20261211/tracker/3m11_12_2026_21_35_28.csv",
+   "revision": "074e8fe087f289f6e4bad41458a41a4306ee0053",
+   "sha256": "c37049d8c0907e677e5f69bbfc51d0e7304e302f9f11aebb4ddc6bd0716a7cf2",
+   "bytes": 389123,
    "groups": [
     "t1"
    ],
-   "used_by": "robot test (Sec. go2 robot text, Fig. go2-real, Table tab:architecture-policies robot block, abstract/intro/conclusion/Fig. 1)"
+   "used_by": "robot test (Sec. go2 robot text, Fig. go2-real, Table tab:architecture-policies robot block, abstract/intro/conclusion/Fig. 1, Fig. go2 (c) labels, App. app:sel-tracker)"
   },
   {
-   "path": "go2_sand_finetune/robot_20261124/tracker/3t24_11_2026_17_46_03.csv",
-   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
-   "sha256": "e3511941d788859c9092419c16ed612e7d8cd23a3e5b12acc04fd15c41ed2574",
-   "bytes": 936798,
+   "path": "go2_sand_finetune/robot_20261211/tracker/3t11_12_2026_21_38_36.csv",
+   "revision": "074e8fe087f289f6e4bad41458a41a4306ee0053",
+   "sha256": "baab1a565090e4c5e8bb8aba6b40b113d6cc89071bb94e94d98d7610a91200a9",
+   "bytes": 393469,
    "groups": [
     "t1"
    ],
-   "used_by": "robot test (Sec. go2 robot text, Fig. go2-real, Table tab:architecture-policies robot block, abstract/intro/conclusion/Fig. 1)"
+   "used_by": "robot test (Sec. go2 robot text, Fig. go2-real, Table tab:architecture-policies robot block, abstract/intro/conclusion/Fig. 1, Fig. go2 (c) labels, App. app:sel-tracker)"
   },
   {
-   "path": "go2_sand_finetune/robot_20261124/tracker/base24_11_2026_17_40_58.csv",
-   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
-   "sha256": "0ebdc8e0d60e584d6c205fff756f00e890823d35f99354730fdf18b951fd67a1",
-   "bytes": 649653,
+   "path": "go2_sand_finetune/robot_20261211/tracker/base11_12_2026_21_23_03.csv",
+   "revision": "074e8fe087f289f6e4bad41458a41a4306ee0053",
+   "sha256": "24d7aa3b2dfb7d090ddcac640e24dbe9ce110d494a58d60d05029cbb4ebc45db",
+   "bytes": 789089,
    "groups": [
     "t1"
    ],
-   "used_by": "robot test (Sec. go2 robot text, Fig. go2-real, Table tab:architecture-policies robot block, abstract/intro/conclusion/Fig. 1)"
+   "used_by": "robot test (Sec. go2 robot text, Fig. go2-real, Table tab:architecture-policies robot block, abstract/intro/conclusion/Fig. 1, Fig. go2 (c) labels, App. app:sel-tracker)"
   },
   {
-   "path": "go2_sand_finetune/robot_20261124/processed/1m_timeseries.csv",
-   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
-   "sha256": "530ed5cc872059ef379678025a30a6cec1031f45f2f8b1177c5adbe2f544467c",
-   "bytes": 238702,
+   "path": "go2_sand_finetune/robot_20261211/processed/base_timeseries.csv",
+   "revision": "074e8fe087f289f6e4bad41458a41a4306ee0053",
+   "sha256": "16b4258ed7a520220287db282ef7787d4243d9b5a0d3ff1955d4db71226b41e7",
+   "bytes": 179977,
    "groups": [
     "t1"
    ],
-   "used_by": "robot test (Sec. go2 robot text, Fig. go2-real, Table tab:architecture-policies robot block, abstract/intro/conclusion/Fig. 1)"
+   "used_by": "robot test (Sec. go2 robot text, Fig. go2-real, Table tab:architecture-policies robot block, abstract/intro/conclusion/Fig. 1, Fig. go2 (c) labels, App. app:sel-tracker)"
   },
   {
-   "path": "go2_sand_finetune/robot_20261124/processed/1t_timeseries.csv",
-   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
-   "sha256": "46bebd11e17d5f95a4d451ffa1d46a7d4b2e1decde006a82953589dd3a111950",
-   "bytes": 254904,
+   "path": "go2_sand_finetune/robot_20261211/processed/1m_timeseries.csv",
+   "revision": "074e8fe087f289f6e4bad41458a41a4306ee0053",
+   "sha256": "a82a58bb2df06cca7b150ed6c048688985a4e433710841cfcac228c0aa00b2e8",
+   "bytes": 158740,
    "groups": [
     "t1"
    ],
-   "used_by": "robot test (Sec. go2 robot text, Fig. go2-real, Table tab:architecture-policies robot block, abstract/intro/conclusion/Fig. 1)"
+   "used_by": "robot test (Sec. go2 robot text, Fig. go2-real, Table tab:architecture-policies robot block, abstract/intro/conclusion/Fig. 1, Fig. go2 (c) labels, App. app:sel-tracker)"
   },
   {
-   "path": "go2_sand_finetune/robot_20261124/processed/3m_timeseries.csv",
-   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
-   "sha256": "eaa7cf85d75808a00e88705dacc3c66474675534e7731f7656ab0744988db079",
-   "bytes": 188426,
+   "path": "go2_sand_finetune/robot_20261211/processed/1t_timeseries.csv",
+   "revision": "074e8fe087f289f6e4bad41458a41a4306ee0053",
+   "sha256": "5339946c6a8052e529af6711a4f9dbbc6044e9d7cf30c4bc08840e26e671d284",
+   "bytes": 151575,
    "groups": [
     "t1"
    ],
-   "used_by": "robot test (Sec. go2 robot text, Fig. go2-real, Table tab:architecture-policies robot block, abstract/intro/conclusion/Fig. 1)"
+   "used_by": "robot test (Sec. go2 robot text, Fig. go2-real, Table tab:architecture-policies robot block, abstract/intro/conclusion/Fig. 1, Fig. go2 (c) labels, App. app:sel-tracker)"
   },
   {
-   "path": "go2_sand_finetune/robot_20261124/processed/3t_timeseries.csv",
-   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
-   "sha256": "32853e04cf7cbbcc1011a165187ef03216c2ffb5c71cc3b79a39cf12eb16a5a3",
-   "bytes": 210714,
+   "path": "go2_sand_finetune/robot_20261211/processed/3m_timeseries.csv",
+   "revision": "074e8fe087f289f6e4bad41458a41a4306ee0053",
+   "sha256": "c538b64c577e1bb25827e1af66c7ce89563edd6e5db8855a19d22e9ee80cbe3d",
+   "bytes": 88262,
    "groups": [
     "t1"
    ],
-   "used_by": "robot test (Sec. go2 robot text, Fig. go2-real, Table tab:architecture-policies robot block, abstract/intro/conclusion/Fig. 1)"
+   "used_by": "robot test (Sec. go2 robot text, Fig. go2-real, Table tab:architecture-policies robot block, abstract/intro/conclusion/Fig. 1, Fig. go2 (c) labels, App. app:sel-tracker)"
   },
   {
-   "path": "go2_sand_finetune/robot_20261124/processed/base_timeseries.csv",
-   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
-   "sha256": "93845cae96e8195ea74a27c848e7d4aefbe2a90aa1b06a1e7bd502a9219312d2",
-   "bytes": 194804,
+   "path": "go2_sand_finetune/robot_20261211/processed/3t_timeseries.csv",
+   "revision": "074e8fe087f289f6e4bad41458a41a4306ee0053",
+   "sha256": "74fb760d46b841bf0cd5f91a33754ed84e4890e538e11914bc4a16fb8cdc1f41",
+   "bytes": 88375,
    "groups": [
     "t1"
    ],
-   "used_by": "robot test (Sec. go2 robot text, Fig. go2-real, Table tab:architecture-policies robot block, abstract/intro/conclusion/Fig. 1)"
+   "used_by": "robot test (Sec. go2 robot text, Fig. go2-real, Table tab:architecture-policies robot block, abstract/intro/conclusion/Fig. 1, Fig. go2 (c) labels, App. app:sel-tracker)"
   },
   {
-   "path": "go2_sand_finetune/robot_20261124/processed/excursions.csv",
-   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
-   "sha256": "ecc486024570a94801ef4f12b12a08d93a19ea5447e8683846ed7e8ccd8f0db7",
-   "bytes": 8484,
+   "path": "go2_sand_finetune/robot_20261211/processed/traverses.csv",
+   "revision": "074e8fe087f289f6e4bad41458a41a4306ee0053",
+   "sha256": "849cd1ada63f9c4cc05bc388e53ea625059267bb096c9c16db40519e46795bc2",
+   "bytes": 1729,
    "groups": [
     "t1"
    ],
-   "used_by": "robot test (Sec. go2 robot text, Fig. go2-real, Table tab:architecture-policies robot block, abstract/intro/conclusion/Fig. 1)"
+   "used_by": "robot test (Sec. go2 robot text, Fig. go2-real, Table tab:architecture-policies robot block, abstract/intro/conclusion/Fig. 1, Fig. go2 (c) labels, App. app:sel-tracker)"
   },
   {
-   "path": "go2_sand_finetune/robot_20261124/processed/summary.json",
-   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
-   "sha256": "8dbba147dc1ddda1c4ef87126fa97cfaca2ad34cbc3426bf34b7708163fc6323",
-   "bytes": 22684,
+   "path": "go2_sand_finetune/robot_20261211/processed/summary.json",
+   "revision": "074e8fe087f289f6e4bad41458a41a4306ee0053",
+   "sha256": "1c76efc5b51935ee4bae6ebb4032ed6512bf94a07f63f17b0aa65dd1145b9703",
+   "bytes": 6316,
    "groups": [
     "t1"
    ],
-   "used_by": "robot test (Sec. go2 robot text, Fig. go2-real, Table tab:architecture-policies robot block, abstract/intro/conclusion/Fig. 1)"
+   "used_by": "robot test (Sec. go2 robot text, Fig. go2-real, Table tab:architecture-policies robot block, abstract/intro/conclusion/Fig. 1, Fig. go2 (c) labels, App. app:sel-tracker)"
+  },
+  {
+   "path": "go2_sand_finetune/robot_20261211/processed/video_sync.json",
+   "revision": "074e8fe087f289f6e4bad41458a41a4306ee0053",
+   "sha256": "0cc7b59d24815b0ff673ad9be3c16b92d4cac7bf88b92b9bfaf3cf05c7380846",
+   "bytes": 4508,
+   "groups": [
+    "t1"
+   ],
+   "used_by": "robot test (Sec. go2 robot text, Fig. go2-real, Table tab:architecture-policies robot block, abstract/intro/conclusion/Fig. 1, Fig. go2 (c) labels, App. app:sel-tracker)"
+  },
+  {
+   "path": "go2_sand_finetune/robot_20261211/video_sync.py",
+   "revision": "074e8fe087f289f6e4bad41458a41a4306ee0053",
+   "sha256": "eaebd688507759997142569afd2764a81a077d88553cfe314fdba73e84cf8a25",
+   "bytes": 9937,
+   "groups": [],
+   "used_by": "not read by the checks (time alignment of the videos; made processed/video_sync.json)"
+  },
+  {
+   "path": "go2_sand_finetune/robot_20261211/processed/base_video_track.csv",
+   "revision": "074e8fe087f289f6e4bad41458a41a4306ee0053",
+   "sha256": "03e551a58d7ebfb0dc1cdfeb6caddd3e0c60916806fbe3bf987f9f9590bb3750",
+   "bytes": 75732,
+   "groups": [],
+   "used_by": "not read by the checks (head-lamp track of the video, output of video_sync.py)"
+  },
+  {
+   "path": "go2_sand_finetune/robot_20261211/processed/1m_video_track.csv",
+   "revision": "074e8fe087f289f6e4bad41458a41a4306ee0053",
+   "sha256": "c3cac198378f8796ae80132cee2ffa31365fc5d24952a1209ba90b2e1634c3ec",
+   "bytes": 51038,
+   "groups": [],
+   "used_by": "not read by the checks (head-lamp track of the video, output of video_sync.py)"
+  },
+  {
+   "path": "go2_sand_finetune/robot_20261211/processed/1t_video_track.csv",
+   "revision": "074e8fe087f289f6e4bad41458a41a4306ee0053",
+   "sha256": "ad6d35ec01582a190af47eb65484867378c31c5c15085be411418264f2c1c992",
+   "bytes": 45441,
+   "groups": [],
+   "used_by": "not read by the checks (head-lamp track of the video, output of video_sync.py)"
+  },
+  {
+   "path": "go2_sand_finetune/robot_20261211/processed/3m_video_track.csv",
+   "revision": "074e8fe087f289f6e4bad41458a41a4306ee0053",
+   "sha256": "5f2106be4dd40283886d41eb253168ca9ce2c2540895080aaded29684edc2eab",
+   "bytes": 32359,
+   "groups": [],
+   "used_by": "not read by the checks (head-lamp track of the video, output of video_sync.py)"
+  },
+  {
+   "path": "go2_sand_finetune/robot_20261211/processed/3t_video_track.csv",
+   "revision": "074e8fe087f289f6e4bad41458a41a4306ee0053",
+   "sha256": "b86f7efed21a65117a2100d8396f6f2277e8289c5404c95885ea4b7de7267863",
+   "bytes": 37234,
+   "groups": [],
+   "used_by": "not read by the checks (head-lamp track of the video, output of video_sync.py)"
   },
   {
    "source": "github",
@@ -554,7 +612,7 @@
    "groups": [
     "t1"
    ],
-   "used_by": "robot policy identity (session.json) and the 0.5 m/s joystick limit"
+   "used_by": "robot policy identity (session.json) and the 0.5 m/s limit of the lateral command"
   },
   {
    "source": "github",
@@ -566,7 +624,7 @@
    "groups": [
     "t1"
    ],
-   "used_by": "robot policy identity (session.json) and the 0.5 m/s joystick limit"
+   "used_by": "robot policy identity (session.json) and the 0.5 m/s limit of the lateral command"
   },
   {
    "source": "github",
@@ -578,7 +636,7 @@
    "groups": [
     "t1"
    ],
-   "used_by": "robot policy identity (session.json) and the 0.5 m/s joystick limit"
+   "used_by": "robot policy identity (session.json) and the 0.5 m/s limit of the lateral command"
   },
   {
    "source": "github",
@@ -590,7 +648,7 @@
    "groups": [
     "t1"
    ],
-   "used_by": "robot policy identity (session.json) and the 0.5 m/s joystick limit"
+   "used_by": "robot policy identity (session.json) and the 0.5 m/s limit of the lateral command"
   },
   {
    "source": "github",
@@ -602,7 +660,7 @@
    "groups": [
     "t1"
    ],
-   "used_by": "robot policy identity (session.json) and the 0.5 m/s joystick limit"
+   "used_by": "robot policy identity (session.json) and the 0.5 m/s limit of the lateral command"
   },
   {
    "source": "github",
@@ -614,7 +672,7 @@
    "groups": [
     "t1"
    ],
-   "used_by": "robot policy identity (session.json) and the 0.5 m/s joystick limit"
+   "used_by": "robot policy identity (session.json) and the 0.5 m/s limit of the lateral command"
   },
   {
    "source": "github",
@@ -626,7 +684,7 @@
    "groups": [
     "t1"
    ],
-   "used_by": "robot policy identity (session.json) and the 0.5 m/s joystick limit"
+   "used_by": "robot policy identity (session.json) and the 0.5 m/s limit of the lateral command"
   },
   {
    "source": "github",
@@ -638,7 +696,7 @@
    "groups": [
     "t1"
    ],
-   "used_by": "robot policy identity (session.json) and the 0.5 m/s joystick limit"
+   "used_by": "robot policy identity (session.json) and the 0.5 m/s limit of the lateral command"
   },
   {
    "source": "github",
@@ -650,7 +708,7 @@
    "groups": [
     "t1"
    ],
-   "used_by": "robot policy identity (session.json) and the 0.5 m/s joystick limit"
+   "used_by": "robot policy identity (session.json) and the 0.5 m/s limit of the lateral command"
   },
   {
    "source": "github",
@@ -662,61 +720,61 @@
    "groups": [
     "t1"
    ],
-   "used_by": "robot policy identity (session.json) and the 0.5 m/s joystick limit"
+   "used_by": "robot policy identity (session.json) and the 0.5 m/s limit of the lateral command"
   },
   {
-   "path": "go2_sand_finetune/robot_20261124/video/base.mov",
-   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
-   "sha256": "7cc48d40778a10e864b04121420fb9827d9d6caa41a34c16914c85211bce0571",
-   "bytes": 54070851,
+   "path": "go2_sand_finetune/robot_20261211/video/base.mov",
+   "revision": "074e8fe087f289f6e4bad41458a41a4306ee0053",
+   "sha256": "7662ce24884a84cda920f730579a0b7e13d6a257e739fe29a9cd4a09255b922d",
+   "bytes": 62617394,
    "groups": [
     "media-go2"
    ],
-   "used_by": "Sec. VIII-B robot test: video of the base run (no policy fell; safety strap; Fig. 4(c) frames)"
+   "used_by": "Sec. VIII-B robot test: video of the base run (no policy fell; safety strap; three frames of Fig. 4(c))"
   },
   {
-   "path": "go2_sand_finetune/robot_20261124/video/1m.mov",
-   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
-   "sha256": "06f7a8a1dcbe4ed53409364ffe857359ec9c20e4a601b348cabeea413908b8b0",
-   "bytes": 63691297,
+   "path": "go2_sand_finetune/robot_20261211/video/1m.mov",
+   "revision": "074e8fe087f289f6e4bad41458a41a4306ee0053",
+   "sha256": "030d39bb3021f0fe81b890e027f911fa9c336f3ceb9005e495eed808202b8f6f",
+   "bytes": 42352237,
    "groups": [
     "media-go2"
    ],
-   "used_by": "Sec. VIII-B robot test: video of the 1m run (no policy fell; safety strap; Fig. 4(c) frames)"
+   "used_by": "Sec. VIII-B robot test: video of the 1m run (no policy fell; safety strap)"
   },
   {
-   "path": "go2_sand_finetune/robot_20261124/video/1t.mov",
-   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
-   "sha256": "2e78c403af9d259ed2181f068c100530d1686feffa69ca8bc2b10db20ad039be",
-   "bytes": 63512634,
+   "path": "go2_sand_finetune/robot_20261211/video/1t.mov",
+   "revision": "074e8fe087f289f6e4bad41458a41a4306ee0053",
+   "sha256": "c3a2914231d877960a4fcd38e953769680538fb19adde35cd6159b09746b978f",
+   "bytes": 37322848,
    "groups": [
     "media-go2"
    ],
-   "used_by": "Sec. VIII-B robot test: video of the 1t run (no policy fell; safety strap; Fig. 4(c) frames)"
+   "used_by": "Sec. VIII-B robot test: video of the 1t run (no policy fell; safety strap)"
   },
   {
-   "path": "go2_sand_finetune/robot_20261124/video/3m.mov",
-   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
-   "sha256": "c7151b434fcfc9d87fde4df992eadeed9961f19a703b6ab9f6864f1a7c636ddf",
-   "bytes": 50001368,
+   "path": "go2_sand_finetune/robot_20261211/video/3m.mov",
+   "revision": "074e8fe087f289f6e4bad41458a41a4306ee0053",
+   "sha256": "424217ade5cb48da25b3c0ef36b6517b2301dbc89b53dc86748d6cc140eb3b7c",
+   "bytes": 26826432,
    "groups": [
     "media-go2"
    ],
-   "used_by": "Sec. VIII-B robot test: video of the 3m run (no policy fell; safety strap; Fig. 4(c) frames)"
+   "used_by": "Sec. VIII-B robot test: video of the 3m run (no policy fell; safety strap)"
   },
   {
-   "path": "go2_sand_finetune/robot_20261124/video/3t.mov",
-   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
-   "sha256": "40d4c45660941b3b43566e30581a9fb13057edf624def0d9c25e8363e6bb8796",
-   "bytes": 56762474,
+   "path": "go2_sand_finetune/robot_20261211/video/3t.mov",
+   "revision": "074e8fe087f289f6e4bad41458a41a4306ee0053",
+   "sha256": "f2feea82985b0901527c6acbf8ed939e9e6cb9807e0955cbf07ad717d4b8b768",
+   "bytes": 30982211,
    "groups": [
     "media-go2"
    ],
-   "used_by": "Sec. VIII-B robot test: video of the 3t run (no policy fell; safety strap; Fig. 4(c) frames)"
+   "used_by": "Sec. VIII-B robot test: video of the 3t run (no policy fell; safety strap; two frames of Fig. 4(c) and the frame of Fig. 1)"
   },
   {
    "path": "go2_sand_finetune/robot_rigid/video/3t_rigid.mov",
-   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
+   "revision": "074e8fe087f289f6e4bad41458a41a4306ee0053",
    "sha256": "fe30168ba5beb329034856f9b20a8e6f02d6954edbc0012de09a114f35dc982d",
    "bytes": 67081640,
    "groups": [

@@ -64,7 +64,7 @@
   },
   {
    "path": "so101_pick_place/arch_ablation/results/sealed_test_stage2.json",
-   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
+   "revision": "074e8fe087f289f6e4bad41458a41a4306ee0053",
    "sha256": "6a82a7e3742f412fa0a61df2e1d44eee30683090af32ea1bfd77de72be9521a8",
    "bytes": 27286214,
    "groups": [
@@ -74,7 +74,7 @@
   },
   {
    "path": "so101_pick_place/arch_ablation/results/sealed_test_linmap_allsteps_stage2.json",
-   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
+   "revision": "074e8fe087f289f6e4bad41458a41a4306ee0053",
    "sha256": "42dc8ef75b1f1ebb5cf0ddb2238505bb3320e43f5fc8eae64d4bbc48afe1e838",
    "bytes": 20478150,
    "groups": [
@@ -85,7 +85,7 @@
   },
   {
    "path": "so101_pick_place/arch_ablation/horizon/horizon_errors.json",
-   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
+   "revision": "074e8fe087f289f6e4bad41458a41a4306ee0053",
    "sha256": "43b7b4ea46a9070b35c53afdd6bb3d8f4c42f5391b57ac12f5d12f0e9204cdb2",
    "bytes": 2736346,
    "groups": [
@@ -96,7 +96,7 @@
   },
   {
    "path": "so101_pick_place/arch_ablation/horizon/horizon_errors_linmap_allsteps.json",
-   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
+   "revision": "074e8fe087f289f6e4bad41458a41a4306ee0053",
    "sha256": "33d49876aa5c19f0c9c8835292eb2c5395cc81ef5424afaa2896d931ee775f99",
    "bytes": 1382515,
    "groups": [
@@ -106,7 +106,7 @@
   },
   {
    "path": "so101_pick_place/arch_ablation/eval/chrono/results.json",
-   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
+   "revision": "074e8fe087f289f6e4bad41458a41a4306ee0053",
    "sha256": "ce1ca40e4c19f8244ddce37cca4ce19800ff664c054a5293e8979da2ed0ed08a",
    "bytes": 68181,
    "groups": [
@@ -116,7 +116,7 @@
   },
   {
    "path": "so101_pick_place/arch_ablation/eval/own_nrd/own_nrd_success.json",
-   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
+   "revision": "074e8fe087f289f6e4bad41458a41a4306ee0053",
    "sha256": "c0aacadcc1ed4755a7f497896e920a559061bbbaa03022e7cee27a3f5c0d804a",
    "bytes": 46123,
    "groups": [
@@ -126,7 +126,7 @@
   },
   {
    "path": "so101_pick_place/arch_ablation/mechanism/metrics.json",
-   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
+   "revision": "074e8fe087f289f6e4bad41458a41a4306ee0053",
    "sha256": "984aac75967f87efa2b1888c29ec0007ad3eba4c7d2b20bd1b13cdb75f8d5221",
    "bytes": 17094,
    "groups": [
@@ -136,7 +136,7 @@
   },
   {
    "path": "so101_pick_place/arch_ablation/mechanism/3m_verify/v8_jump.json",
-   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
+   "revision": "074e8fe087f289f6e4bad41458a41a4306ee0053",
    "sha256": "529fded465645e994c85b098842db6a27683a11c669351fca86c0df4b8fd4d0a",
    "bytes": 1450,
    "groups": [
@@ -146,7 +146,7 @@
   },
   {
    "path": "so101_pick_place/arch_ablation/nrd/3m_c1_s62/complete.json",
-   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
+   "revision": "074e8fe087f289f6e4bad41458a41a4306ee0053",
    "sha256": "184f15cd2204a25862948a876ccc6449f6847d576817c1ac7af002279f670c3e",
    "bytes": 1941,
    "groups": [
@@ -156,7 +156,7 @@
   },
   {
    "path": "so101_pick_place/arch_ablation/nrd/1tlt_c1_s62/complete.json",
-   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
+   "revision": "074e8fe087f289f6e4bad41458a41a4306ee0053",
    "sha256": "114575d4b8d05813b4e5723fa81dc3091dd185b5f8cc97a88707dd3d3809e719",
    "bytes": 1846,
    "groups": [
@@ -166,7 +166,7 @@
   },
   {
    "path": "so101_pick_place/arch_ablation/nrd/1mlt_c1_s62/complete.json",
-   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
+   "revision": "074e8fe087f289f6e4bad41458a41a4306ee0053",
    "sha256": "dfc9559f691dac60016f1994e13c18097a46fbf342ac2d31946a5964bb9c85d9",
    "bytes": 1847,
    "groups": [
@@ -176,7 +176,7 @@
   },
   {
    "path": "so101_pick_place/arch_ablation/nrd/3m_c1_s62/best.pt",
-   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
+   "revision": "074e8fe087f289f6e4bad41458a41a4306ee0053",
    "sha256": "d8453f793ce2f9ee79456c34dbdaa5b06eed1b16862de78fd8a5aa3af006d98e",
    "bytes": 10882155,
    "groups": [
@@ -186,7 +186,7 @@
   },
   {
    "path": "so101_pick_place/arch_ablation/nrd/1tlt_c1_s62/best.pt",
-   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
+   "revision": "074e8fe087f289f6e4bad41458a41a4306ee0053",
    "sha256": "41538b8a99b14b13688f0ca7721fc675e554fe47a2c5641f9a8bdd792c79e789",
    "bytes": 11085701,
    "groups": [
@@ -196,7 +196,7 @@
   },
   {
    "path": "so101_pick_place/arch_ablation/code/archives/NeDM_b780e6044c9d.tar.gz",
-   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
+   "revision": "074e8fe087f289f6e4bad41458a41a4306ee0053",
    "sha256": "1ac762fd178e34db73f2f4a06e90176f5182d2fc3a845261dec55707fb5137b5",
    "bytes": 3093443,
    "groups": [
@@ -206,7 +206,7 @@
   },
   {
    "path": "so101_pick_place/arch_ablation/eval/mujoco/3t/tA_3t_s62_a_final_gate2.npz",
-   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
+   "revision": "074e8fe087f289f6e4bad41458a41a4306ee0053",
    "sha256": "c1a573f34073ff8cb90eb32061cbf82c1cea4e318eb943f84be6dfddf3306262",
    "bytes": 6032668,
    "groups": [
@@ -217,7 +217,7 @@
   },
   {
    "path": "so101_pick_place/arch_ablation/eval/mujoco/3t/tA_3t_s62_b_final_gate2.npz",
-   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
+   "revision": "074e8fe087f289f6e4bad41458a41a4306ee0053",
    "sha256": "3066eb11a9a92030d5dfcad97dfbd2a3a66ad4bf83aa22dae118bdc7b594ca93",
    "bytes": 6001644,
    "groups": [
@@ -228,7 +228,7 @@
   },
   {
    "path": "so101_pick_place/arch_ablation/eval/mujoco/3t/tA_3t_s62_c_final_gate2.npz",
-   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
+   "revision": "074e8fe087f289f6e4bad41458a41a4306ee0053",
    "sha256": "eeea5f505da884d14d04796d3a123e533d41be1bfcce141d2559e46fdf4cdb8d",
    "bytes": 6070486,
    "groups": [
@@ -239,7 +239,7 @@
   },
   {
    "path": "so101_pick_place/arch_ablation/eval/mujoco/3m/tA_3m_s62_a_final_gate2.npz",
-   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
+   "revision": "074e8fe087f289f6e4bad41458a41a4306ee0053",
    "sha256": "709e2fc701f6be404fbc605d0948acc28eb204d4679f4663c8ffb2e1c7d08f3c",
    "bytes": 5868560,
    "groups": [
@@ -250,7 +250,7 @@
   },
   {
    "path": "so101_pick_place/arch_ablation/eval/mujoco/3m/tA_3m_s62_b_final_gate2.npz",
-   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
+   "revision": "074e8fe087f289f6e4bad41458a41a4306ee0053",
    "sha256": "b04340d0299ddfb4ca71432bdb0c0fbb22e9fa6b42f04ee65ef0a81a03e4f485",
    "bytes": 5769608,
    "groups": [
@@ -261,7 +261,7 @@
   },
   {
    "path": "so101_pick_place/arch_ablation/eval/mujoco/3m/tA_3m_s62_c_final_gate2.npz",
-   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
+   "revision": "074e8fe087f289f6e4bad41458a41a4306ee0053",
    "sha256": "d30d1bdfc159d7fd947d68f43154ceb689cca6e15b6f6c1bddf3534c0467adbb",
    "bytes": 5809058,
    "groups": [
@@ -272,7 +272,7 @@
   },
   {
    "path": "so101_pick_place/arch_ablation/eval/mujoco/1tlt/tA_1tlt_s62_a_final_gate2.npz",
-   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
+   "revision": "074e8fe087f289f6e4bad41458a41a4306ee0053",
    "sha256": "293d727177098b3cd0d0c8fe9ef5131c68e4e859e09c2f1c5b4b423be807e44a",
    "bytes": 5769220,
    "groups": [
@@ -283,7 +283,7 @@
   },
   {
    "path": "so101_pick_place/arch_ablation/eval/mujoco/1tlt/tA_1tlt_s62_b_final_gate2.npz",
-   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
+   "revision": "074e8fe087f289f6e4bad41458a41a4306ee0053",
    "sha256": "906147d32aada3991c5e3a1cf3f10f64d90995c03b0d173cd4d8bba06a4bb693",
    "bytes": 6512293,
    "groups": [
@@ -294,7 +294,7 @@
   },
   {
    "path": "so101_pick_place/arch_ablation/eval/mujoco/1tlt/tA_1tlt_s62_c_final_gate2.npz",
-   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
+   "revision": "074e8fe087f289f6e4bad41458a41a4306ee0053",
    "sha256": "83bb02e73290c120f76abd3b38172ea7e9e009930fe7df77f8bbde890a731922",
    "bytes": 6503765,
    "groups": [
@@ -305,7 +305,7 @@
   },
   {
    "path": "so101_pick_place/arch_ablation/eval/mujoco/1mlt/tA_1mlt_s62_a_final_gate2.npz",
-   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
+   "revision": "074e8fe087f289f6e4bad41458a41a4306ee0053",
    "sha256": "4c922f7adb181c5ffb5a9c80134835db824e72908349764919082302fdb3cee5",
    "bytes": 6225412,
    "groups": [
@@ -316,7 +316,7 @@
   },
   {
    "path": "so101_pick_place/arch_ablation/eval/mujoco/1mlt/tA_1mlt_s62_b_final_gate2.npz",
-   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
+   "revision": "074e8fe087f289f6e4bad41458a41a4306ee0053",
    "sha256": "2a55838c19458ded8e92bedbeb1e6e887f0491c039a6f8799c0a611851cdade2",
    "bytes": 6300464,
    "groups": [
@@ -327,7 +327,7 @@
   },
   {
    "path": "so101_pick_place/arch_ablation/eval/mujoco/1mlt/tA_1mlt_s62_c_final_gate2.npz",
-   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
+   "revision": "074e8fe087f289f6e4bad41458a41a4306ee0053",
    "sha256": "b62cf60ea344c43ee195b2f7c0add8b37946f7b88110089b7efe954dd16c4b83",
    "bytes": 6333846,
    "groups": [
@@ -338,7 +338,7 @@
   },
   {
    "path": "so101_pick_place/arch_ablation/eval/mujoco_second_computer/tA_3t_s62_a_final_gate2.npz",
-   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
+   "revision": "074e8fe087f289f6e4bad41458a41a4306ee0053",
    "sha256": "16baf6e274ef6968446020c74c477d4e84e4a2de9c6cbaafb6dd2665bbeb4c5e",
    "bytes": 6032587,
    "groups": [
@@ -349,7 +349,7 @@
   },
   {
    "path": "so101_pick_place/arch_ablation/eval/mujoco_second_computer/tA_3t_s62_b_final_gate2.npz",
-   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
+   "revision": "074e8fe087f289f6e4bad41458a41a4306ee0053",
    "sha256": "e3d4ae4188b010a6a44b5d41cf738c081c220fdcdc91ececb1c5c408f5c6a0c3",
    "bytes": 6001886,
    "groups": [
@@ -360,7 +360,7 @@
   },
   {
    "path": "so101_pick_place/arch_ablation/eval/mujoco_second_computer/tA_3t_s62_c_final_gate2.npz",
-   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
+   "revision": "074e8fe087f289f6e4bad41458a41a4306ee0053",
    "sha256": "fbf1171bd4ea7f2dbb4fcf37892e7e6ab7793c833a255ac819acbd48312fbda2",
    "bytes": 6070490,
    "groups": [
@@ -371,7 +371,7 @@
   },
   {
    "path": "so101_pick_place/arch_ablation/eval/mujoco_second_computer/tA_3m_s62_a_final_gate2.npz",
-   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
+   "revision": "074e8fe087f289f6e4bad41458a41a4306ee0053",
    "sha256": "1de11ec7706ab91b633bcdbe57433950fd60d3eed6b3e7438276c7c2bd3fd0ea",
    "bytes": 5868798,
    "groups": [
@@ -382,7 +382,7 @@
   },
   {
    "path": "so101_pick_place/arch_ablation/eval/mujoco_second_computer/tA_3m_s62_b_final_gate2.npz",
-   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
+   "revision": "074e8fe087f289f6e4bad41458a41a4306ee0053",
    "sha256": "ef6c4e366a387abfc8798d7b7e51c854ae905eca1cd6af528a05540bc24c477a",
    "bytes": 5770084,
    "groups": [
@@ -393,7 +393,7 @@
   },
   {
    "path": "so101_pick_place/arch_ablation/eval/mujoco_second_computer/tA_3m_s62_c_final_gate2.npz",
-   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
+   "revision": "074e8fe087f289f6e4bad41458a41a4306ee0053",
    "sha256": "faa1f8a1351ff286f0ec6bb4204757dfdeedbf912d0f3ca1bddab3da2835ed9a",
    "bytes": 5808913,
    "groups": [
@@ -404,7 +404,7 @@
   },
   {
    "path": "so101_pick_place/arch_ablation/eval/mujoco_second_computer/tA_1tlt_s62_a_final_gate2.npz",
-   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
+   "revision": "074e8fe087f289f6e4bad41458a41a4306ee0053",
    "sha256": "849a66b5f10524c8481842312cdfc56d8efe7293f823ab62b9309bca3e2a887c",
    "bytes": 5769241,
    "groups": [
@@ -415,7 +415,7 @@
   },
   {
    "path": "so101_pick_place/arch_ablation/eval/mujoco_second_computer/tA_1tlt_s62_b_final_gate2.npz",
-   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
+   "revision": "074e8fe087f289f6e4bad41458a41a4306ee0053",
    "sha256": "8707294cf063cbad60e96457aa77709330b417ac0712f28c5f385e49d719b85b",
    "bytes": 6510570,
    "groups": [
@@ -426,7 +426,7 @@
   },
   {
    "path": "so101_pick_place/arch_ablation/eval/mujoco_second_computer/tA_1tlt_s62_c_final_gate2.npz",
-   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
+   "revision": "074e8fe087f289f6e4bad41458a41a4306ee0053",
    "sha256": "f1078c5df5571cec92723fb5f573ab36a630354eef4caa5c828dc6b358ffb6be",
    "bytes": 6505262,
    "groups": [
@@ -437,7 +437,7 @@
   },
   {
    "path": "so101_pick_place/arch_ablation/eval/mujoco_second_computer/tA_1mlt_s62_a_final_gate2.npz",
-   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
+   "revision": "074e8fe087f289f6e4bad41458a41a4306ee0053",
    "sha256": "3390cb316778dc10b217a4469fa9fffa8c4a8704f1029d0995986d4b58e3df2f",
    "bytes": 6222283,
    "groups": [
@@ -448,7 +448,7 @@
   },
   {
    "path": "so101_pick_place/arch_ablation/eval/mujoco_second_computer/tA_1mlt_s62_b_final_gate2.npz",
-   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
+   "revision": "074e8fe087f289f6e4bad41458a41a4306ee0053",
    "sha256": "2f8dfe909c3674d6c6fa3d35f31f8aeca11d00ce1430fea638ed4ae0ebfe61cf",
    "bytes": 6298639,
    "groups": [
@@ -459,7 +459,7 @@
   },
   {
    "path": "so101_pick_place/arch_ablation/eval/mujoco_second_computer/tA_1mlt_s62_c_final_gate2.npz",
-   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
+   "revision": "074e8fe087f289f6e4bad41458a41a4306ee0053",
    "sha256": "1ca4c6ac797c4bb3e4f4bc41244b8b268bbe08d63af4f22f065ab3050ddabc5c",
    "bytes": 6336063,
    "groups": [
@@ -470,7 +470,7 @@
   },
   {
    "path": "so101_pick_place/arch_ablation/eval/mujoco_second_computer/README.md",
-   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
+   "revision": "074e8fe087f289f6e4bad41458a41a4306ee0053",
    "sha256": "932bd60ad21fbe53a5031687ddf497e66903f9137ac57f5fceb5f6d12748b308",
    "bytes": 3309,
    "groups": [
@@ -480,7 +480,7 @@
   },
   {
    "path": "so101_pick_place/arch_ablation/eval/mujoco_second_computer/compare.txt",
-   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
+   "revision": "074e8fe087f289f6e4bad41458a41a4306ee0053",
    "sha256": "8b7d5825c3aeaf075373c9d7e674ad0b8de318d077f60bec08cd8b3b20baf56c",
    "bytes": 1079,
    "groups": [
@@ -490,7 +490,7 @@
   },
   {
    "path": "so101_pick_place/arch_ablation/eval/mujoco_second_computer/runs.txt",
-   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
+   "revision": "074e8fe087f289f6e4bad41458a41a4306ee0053",
    "sha256": "a555daed404bd0a952607ad102e502b3d33d52733757ca3473f5ca5b8017959d",
    "bytes": 342,
    "groups": [
@@ -500,7 +500,7 @@
   },
   {
    "path": "so101_pick_place/arch_ablation/eval/mujoco_second_computer/fetch_sources_c2.log",
-   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
+   "revision": "074e8fe087f289f6e4bad41458a41a4306ee0053",
    "sha256": "b719bbad5d07ff4d74f032e8521dca196937d517b7cc7b27fafe2b57084512d1",
    "bytes": 237,
    "groups": [
@@ -510,7 +510,7 @@
   },
   {
    "path": "so101_pick_place/arch_ablation/eval/mujoco_second_computer/pol_setup.py",
-   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
+   "revision": "074e8fe087f289f6e4bad41458a41a4306ee0053",
    "sha256": "a215d7f2b68cbd4d6e8c94a98d37160ca5abefaa8ae1f058ea2390e53ac1df68",
    "bytes": 1103,
    "groups": [
@@ -520,7 +520,7 @@
   },
   {
    "path": "so101_pick_place/arch_ablation/eval/mujoco_second_computer/pol_run.sh",
-   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
+   "revision": "074e8fe087f289f6e4bad41458a41a4306ee0053",
    "sha256": "87a44c694202f86c447299adb091e347fd8021485b32c545f8927e50d89a136c",
    "bytes": 1395,
    "groups": [
@@ -530,7 +530,7 @@
   },
   {
    "path": "so101_pick_place/arch_ablation/eval/mujoco_second_computer/pol_compare.py",
-   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
+   "revision": "074e8fe087f289f6e4bad41458a41a4306ee0053",
    "sha256": "a1a84783f04d0f64c826e5559b66d2434277467a026a40fe673d4907df64d3af",
    "bytes": 1107,
    "groups": [
@@ -540,7 +540,7 @@
   },
   {
    "path": "so101_pick_place/arch_ablation/eval/mujoco_second_computer/done",
-   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
+   "revision": "074e8fe087f289f6e4bad41458a41a4306ee0053",
    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
    "bytes": 0,
    "groups": [
@@ -550,7 +550,7 @@
   },
   {
    "path": "so101_pick_place/arch_ablation/eval/mujoco_second_computer/tA_3t_s62_a.log",
-   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
+   "revision": "074e8fe087f289f6e4bad41458a41a4306ee0053",
    "sha256": "bda211c625b1f88ad706e358678abb161abc54019f67641a995282f26f3df85b",
    "bytes": 444,
    "groups": [
@@ -560,7 +560,7 @@
   },
   {
    "path": "so101_pick_place/arch_ablation/eval/mujoco_second_computer/tA_3t_s62_b.log",
-   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
+   "revision": "074e8fe087f289f6e4bad41458a41a4306ee0053",
    "sha256": "04ad86f4024f691fd644c06e1307bd0fc0b475ece07c94d29adc47f781eb66c5",
    "bytes": 404,
    "groups": [
@@ -570,7 +570,7 @@
   },
   {
    "path": "so101_pick_place/arch_ablation/eval/mujoco_second_computer/tA_3t_s62_c.log",
-   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
+   "revision": "074e8fe087f289f6e4bad41458a41a4306ee0053",
    "sha256": "a6c631dd96dfb9c3611458fb5c1fea3b3466fb3beb0ad1c00c4c089cbd6c1984",
    "bytes": 444,
    "groups": [
@@ -580,7 +580,7 @@
   },
   {
    "path": "so101_pick_place/arch_ablation/eval/mujoco_second_computer/tA_3m_s62_a.log",
-   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
+   "revision": "074e8fe087f289f6e4bad41458a41a4306ee0053",
    "sha256": "414d1f3412b7d46715dcce1c240cd5da44a0e8809880729e5355ad295714516d",
    "bytes": 413,
    "groups": [
@@ -590,7 +590,7 @@
   },
   {
    "path": "so101_pick_place/arch_ablation/eval/mujoco_second_computer/tA_3m_s62_b.log",
-   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
+   "revision": "074e8fe087f289f6e4bad41458a41a4306ee0053",
    "sha256": "a0c9600ee7167504f96dead6e35943371f92800456c857bc43345b83219d648c",
    "bytes": 453,
    "groups": [
@@ -600,7 +600,7 @@
   },
   {
    "path": "so101_pick_place/arch_ablation/eval/mujoco_second_computer/tA_3m_s62_c.log",
-   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
+   "revision": "074e8fe087f289f6e4bad41458a41a4306ee0053",
    "sha256": "11319c325771486710dca193d0a0253cd308128f0855b039e4f8ac7c6f7459e8",
    "bytes": 391,
    "groups": [
@@ -610,7 +610,7 @@
   },
   {
    "path": "so101_pick_place/arch_ablation/eval/mujoco_second_computer/tA_1tlt_s62_a.log",
-   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
+   "revision": "074e8fe087f289f6e4bad41458a41a4306ee0053",
    "sha256": "fc5dbb2ed0a0dccecf35b980dc95cabffafdd3ece6c273e4130533d6f52c15b9",
    "bytes": 395,
    "groups": [
@@ -620,7 +620,7 @@
   },
   {
    "path": "so101_pick_place/arch_ablation/eval/mujoco_second_computer/tA_1tlt_s62_b.log",
-   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
+   "revision": "074e8fe087f289f6e4bad41458a41a4306ee0053",
    "sha256": "15890ef41bf0055f1e4af945b02c4611e9147f6e0ca85e3d35a0def6a253ae3e",
    "bytes": 516,
    "groups": [
@@ -630,7 +630,7 @@
   },
   {
    "path": "so101_pick_place/arch_ablation/eval/mujoco_second_computer/tA_1tlt_s62_c.log",
-   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
+   "revision": "074e8fe087f289f6e4bad41458a41a4306ee0053",
    "sha256": "250b8ce4bef127cb6435cf8eeb0477ddfeb84e8b051b7e64c601476a299324c4",
    "bytes": 486,
    "groups": [
@@ -640,7 +640,7 @@
   },
   {
    "path": "so101_pick_place/arch_ablation/eval/mujoco_second_computer/tA_1mlt_s62_a.log",
-   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
+   "revision": "074e8fe087f289f6e4bad41458a41a4306ee0053",
    "sha256": "cb4cb046589a900775e408b264bb7f522bcf9e5259d37f7717a000f0b4156f07",
    "bytes": 509,
    "groups": [
@@ -650,7 +650,7 @@
   },
   {
    "path": "so101_pick_place/arch_ablation/eval/mujoco_second_computer/tA_1mlt_s62_b.log",
-   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
+   "revision": "074e8fe087f289f6e4bad41458a41a4306ee0053",
    "sha256": "54597f6f071e3847a6f432b003acc6075bc583dce770871f553b5da0b7467755",
    "bytes": 472,
    "groups": [
@@ -660,7 +660,7 @@
   },
   {
    "path": "so101_pick_place/arch_ablation/eval/mujoco_second_computer/tA_1mlt_s62_c.log",
-   "revision": "ad2172e1c264f0549f1d5a3099bb1081bdba9018",
+   "revision": "074e8fe087f289f6e4bad41458a41a4306ee0053",
    "sha256": "5f59e2cb2bd394c45a3c423d89ef78baa5984778f7afe21f5e02fd22d3cc9106",
    "bytes": 448,
    "groups": [

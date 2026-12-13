@@ -18,12 +18,13 @@ Records (HF uwsbel/NeDM, go2_sand_finetune/):
   data/lateral_crm_v2_test_hip/unified_data.npz       the 60 test episodes of the gate (stalled-window rebuild)
   nrd/fresh_b/, data/      NRD run records, split manifest, plan statistics, system.json
   eval/mechanism/          failure mechanism
-  robot_20261124/          robot session of 2026-11-24 (tracker CSVs, processing script, processed outputs, session.json)
+  robot_20261211/          robot test of 2026-12-11 (tracker CSVs, processing script, processed outputs, session.json)
 GitHub harryzhang1018/legged_rl_deploy @ 4797c1b0: deploy ONNX and config.yaml of the five robot policies.
 """
 import csv
 import datetime
 import hashlib
+import importlib.util
 import json
 import re
 import statistics
@@ -38,7 +39,7 @@ import numpy as np
 from .common import eq, load_json, num, path
 
 G = "go2_sand_finetune/"
-ROBOT = G + "robot_20261124/"
+ROBOT = G + "robot_20261211/"
 HO = G + "arch_ablation/heldout_suite/"
 DEPLOY = "github/harryzhang1018/legged_rl_deploy/policies/go2/"
 PACKAGES = {"Base": "unitree_rl_mjlab", "1M": "nrd_finetune_lateral_arch1m_seed81",
@@ -161,7 +162,11 @@ def heldout(d):
              claim("heldout.falls_uneven", f"{W}, all six falls occurred on the uneven beds",
                    all(e["bed"] == "relief" for e in falls), ", ".join(sorted(CELL[(e['soil'], e['bed'])] for e in falls))),
              eq("heldout.falls_base", f"{W}, base policy fell in none", 0,
-                sum(bool(e["fell"]) for e in prim if e["role"] == "teacher"))]
+                sum(bool(e["fell"]) for e in prim if e["role"] == "teacher")),
+             eq("heldout.flat_episodes", f"{W}, medium flat sand: 24 episodes of the released policy", 24,
+                sum(e["role"] == REL and (e["soil"], e["bed"]) == ("medium", "flat") for e in prim)),
+             eq("heldout.flat_falls", f"{W}, on medium flat sand the released policy fell in none of its episodes", 0,
+                sum((e["soil"], e["bed"]) == ("medium", "flat") for e in falls))]
     # uneven beds: berms across the path and mounds and dips (suite_v2.json relief recipe)
     rec = suite["beds"]["relief"]["recipe"]
     bumps = rec["mound_height_m"] + rec["dip_height_m"]
@@ -494,194 +499,326 @@ def mechanism(d):
     return rows
 
 
-# --------------------------------------------------------------------------------------------- robot session
+# ---------------------------------------------------------------------------------------------- robot test
 def robot(d):
     rows = []
     trk = sorted(path(d, ROBOT + "tracker").glob("*.csv"))
     proc = path(d, ROBOT + "processed")
-    script = path(d, ROBOT + "go2_real_lateral.py")
+    script = path(d, ROBOT + "go2_real_traverse.py")
     session = load_json(d, ROBOT + "session.json")
-    # (0) the processing script, run on the tracker files, gives the released processed/ files bit for bit
+    sync = json.loads((proc / "video_sync.json").read_text())
+    pols = ("base", "1m", "1t", "3m", "3t")
+    lab_of = dict(zip(pols, PACKAGES))
+    # (0) the processing script, run on the tracker files, writes the released files of processed/ bit for bit.
+    #     The script stops at a frame with a tracking fault, so a complete run also shows that no frame has one.
+    made = ["summary.json", "traverses.csv"] + [f"{p}_timeseries.csv" for p in pols]
     with tempfile.TemporaryDirectory() as tmp:
         subprocess.run([sys.executable, "-I", str(script), "--data", str(trk[0].parent), "--out", tmp], check=True,
                        capture_output=True)
-        same = sum((Path(tmp) / p.name).read_bytes() == p.read_bytes() for p in proc.iterdir())
-    rows.append(eq("robot.reprocess", "App. B-C (app:sel-tracker): go2_real_lateral.py on the tracker files reproduces "
-                   "processed/ (files identical)", 7, same))
-    ex = list(csv.DictReader(open(proc / "excursions.csv")))
+        same = sum((Path(tmp) / n).read_bytes() == (proc / n).read_bytes() for n in made)
+    rows.append(eq("robot.reprocess", "Sec. VIII-B robot test and App. B-C (app:sel-tracker): go2_real_traverse.py on the "
+                   "tracker files finds no frame with a tracking fault and reproduces processed/ (files identical)", 7, same))
+    tv = list(csv.DictReader(open(proc / "traverses.csv")))
     summ = json.loads((proc / "summary.json").read_text())
+    lo, hi = summ["band_cm"]
+    key = f"time_{lo:.0f}_{hi:.0f}_s"
+    length = (hi - lo) / 100.0                                   # m
+    cmd = session["command"]["lateral_mps"]                      # m/s
 
-    def f(e, k):
-        return float(e[k]) if e[k] not in ("", "None") else None
+    def times(lab, sign, k=key):
+        return [float(r[k]) for r in tv if r["policy"] == lab and r["direction"] == sign]
 
-    def holds(lab):
-        return [e for e in ex if e["policy"] == lab]
+    T = {lab: {s: times(lab, s) for s in ("+y", "-y")} for lab in PACKAGES}
+    every = {lab: T[lab]["+y"] + T[lab]["-y"] for lab in PACKAGES}
+    med = {lab: {s: statistics.median(T[lab][s]) for s in ("+y", "-y")} for lab in PACKAGES}
+    ft = [v for x in FT for v in every[x]]
+    three_left = [v for x in ("3M", "3T") for v in T[x]["+y"]]
+    one_left = [v for x in ("1M", "1T") for v in T[x]["+y"]]
+    ft_right = [v for x in FT for v in T[x]["-y"]]
 
-    scored = {lab: [f(e, "out_10_80_fill_time_s") for e in holds(lab) if e["scored"] == "True"] for lab in PACKAGES}
-    med = {lab: statistics.median(v) for lab, v in scored.items()}
-    crossed = {lab: [e for e in holds(lab) if f(e, "out_10_80_fill_time_s") is not None] for lab in PACKAGES}
-    band = summ["bands_cm"][0]
-    ft_lo, ft_hi = min(med[x] for x in FT), max(med[x] for x in FT)
-    ft_max_obs = max(max(f(e, "out_10_80_fill_time_s"), f(e, "out_10_80_time_hi_s")) for x in FT for e in crossed[x])
-    base_min = min(min(f(e, "out_10_80_fill_time_s"), f(e, "out_10_80_time_lo_s")) for e in crossed["Base"])
+    # crossing times of all traverses, wherever printed
+    for where in ("Abstract", "Sec. I introduction", "Fig. 1 (fig:method) label", "Sec. X conclusion", "Sec. VIII-B 'Outcome'"):
+        cmd_where = "Table 3 (tab:architecture-policies) caption" if where.startswith("Fig. 1") else where
+        rows += [num("robot.band_m", f"{where}, 1.2 m", "1.2", length),
+                 num("robot.command", f"{cmd_where}, lateral command 0.5 m/s (session.json)", "0.5", cmd),
+                 num("robot.ft_lo", f"{where}, fine-tuned policies 2.4-5.3 s (low end)", "2.4", min(ft)),
+                 num("robot.ft_hi", f"{where}, fine-tuned policies 2.4-5.3 s (high end)", "5.3", max(ft)),
+                 num("robot.base_lo", f"{where}, base policy 5.8-7.2 s (low end)", "5.8", min(every["Base"])),
+                 num("robot.base_hi", f"{where}, base policy 5.8-7.2 s (high end)", "7.2", max(every["Base"]))]
+    O = "Sec. VIII-B 'Outcome'"
+    for lab in PACKAGES:
+        rows += [eq(f"robot.traverses.{lab}", f"{O}, {lab}: five scored traverses", 5, len(every[lab])),
+                 eq(f"robot.left.{lab}", f"{O}, {lab}: three to its left", 3, len(T[lab]["+y"])),
+                 eq(f"robot.right.{lab}", f"{O}, {lab}: two to its right", 2, len(T[lab]["-y"]))]
+    rows += [eq("robot.ft_traverses", f"{O}, 20 traverses of the four fine-tuned policies", 20, len(ft)),
+             num("robot.at_command", f"{O}, the crossing takes 2.4 s at the commanded speed", "2.4", length / cmd),
+             claim("robot.all_faster", f"{O} and Sec. I contributions: every crossing of a fine-tuned policy was faster "
+                   "than every crossing of the base policy", max(ft) < min(every["Base"]),
+                   f"slowest fine-tuned {max(ft):.2f} s, fastest base {min(every['Base']):.2f} s"),
+             num("robot.released_lo", f"{O}, the released policy took 2.6-3.6 s (low end)", "2.6", min(every["3T"])),
+             num("robot.released_hi", f"{O}, the released policy took 2.6-3.6 s (high end)", "3.6", max(every["3T"])),
+             eq("robot.ft_crossings", "Sec. I contributions, faster than the base policy in all 20 of their crossings", 20,
+                len(ft))]
+    R = "Sec. VIII-B robot text"
+    for where in (R,):
+        rows += [num("robot.three_left_lo", f"{where}, three-network policies toward +y 2.7-3.9 s (low end)", "2.7", min(three_left)),
+                 num("robot.three_left_hi", f"{where}, three-network policies toward +y 2.7-3.9 s (high end)", "3.9", max(three_left)),
+                 num("robot.one_left_lo", f"{where}, one-network policies toward +y 3.8-5.3 s (low end)", "3.8", min(one_left)),
+                 num("robot.one_left_hi", f"{where}, one-network policies toward +y 3.8-5.3 s (high end)", "5.3", max(one_left)),
+                 num("robot.right_lo", f"{where}, fine-tuned policies toward -y 2.4-2.8 s (low end)", "2.4", min(ft_right)),
+                 num("robot.right_hi", f"{where}, fine-tuned policies toward -y 2.4-2.8 s (high end)", "2.8", max(ft_right))]
 
-    # robot crossing numbers wherever printed
-    places = {
-        "Abstract": ("70", "2.0", "4.3", "8.9", None, None),
-        "Sec. I introduction": ("70", "2.0", "4.3", "8.9", None, None),
-        "Fig. 1 (fig:method) label": ("70", "2.0", "4.3", "8.9", None, None),
-        "Sec. X conclusion": ("70", "2.0", "4.3", "8.9", None, None),
-        "Sec. VIII-B 'Outcome'": ("70", "2.0", "4.3", "8.9", "5.2", "8.6"),
-    }
-    for where, (cm, lo, hi, base, mx, mn) in places.items():
-        if cm:
-            rows.append(num("robot.band_cm", f"{where}, 70 cm", cm, band[1] - band[0]))
-        if lo:
-            rows += [num("robot.ft_median_lo", f"{where}, fine-tuned medians 2.0-4.3 s (low end)", lo, ft_lo),
-                     num("robot.ft_median_hi", f"{where}, fine-tuned medians 2.0-4.3 s (high end)", hi, ft_hi),
-                     num("robot.base_median", f"{where}, base 8.9 s", base, med["Base"])]
-        if mx:
-            rows += [num("robot.ft_max_observed", f"{where}, every observed fine-tuned crossing at most 5.2 s", mx, ft_max_obs),
-                     num("robot.base_min", f"{where}, every base crossing at least 8.6 s", mn, base_min)]
-    rows.append(num("robot.band_cm", "Sec. VIII-B robot test, 70 cm", "70", band[1] - band[0]))
-    rows.append(eq("robot.all_faster", "Sec. VIII-B 'Outcome' and Sec. I contributions: the fine-tuned policies "
-                   "crossed faster than the base policy in every observed hold", True, ft_max_obs < base_min))
-    three_fastest = max(med["3T"], med["3M"]) < min(med["1T"], med["1M"])
-    rows.append(claim("robot.three_fastest", "Sec. VI-E robot paragraph: the policies from the three-network NRDs had "
-                      "shorter crossing times (Table 3)", three_fastest, ", ".join(f"{x} {med[x]:.2f} s" for x in FT)))
-    # Table tab:architecture-policies, Go2 robot block
+    def speed(v):                                                # mean speed in the band over the commanded speed
+        return length / v / cmd
+
+    rows += [num("robot.base_left_lo", f"{R}, base policy toward +y 6.1-6.8 s (low end)", "6.1", min(T["Base"]["+y"])),
+             num("robot.base_left_hi", f"{R}, base policy toward +y 6.1-6.8 s (high end)", "6.8", max(T["Base"]["+y"])),
+             num("robot.base_right_lo", f"{R}, base policy toward -y 5.8-7.2 s (low end)", "5.8", min(T["Base"]["-y"])),
+             num("robot.base_right_hi", f"{R}, base policy toward -y 5.8-7.2 s (high end)", "7.2", max(T["Base"]["-y"])),
+             num("robot.base_speed_lo", f"{R}, base policy at 0.33-0.41 of the commanded speed (low end)", "0.33",
+                 speed(max(every["Base"]))),
+             num("robot.base_speed_hi", f"{R}, base policy at 0.33-0.41 of the commanded speed (high end)", "0.41",
+                 speed(min(every["Base"]))),
+             num("robot.right_speed_lo", f"{R}, fine-tuned policies toward -y at 0.85-1.02 of the commanded speed (low end)",
+                 "0.85", speed(max(ft_right))),
+             num("robot.right_speed_hi", f"{R}, fine-tuned policies toward -y at 0.85-1.02 of the commanded speed (high "
+                 "end)", "1.02", speed(min(ft_right))),
+             num("robot.ratio_left_lo", f"{R}, medians 0.43-0.76 times that of the base policy toward +y (low end)", "0.43",
+                 min(med[x]["+y"] for x in FT) / med["Base"]["+y"]),
+             num("robot.ratio_left_hi", f"{R}, medians 0.43-0.76 times that of the base policy toward +y (high end)", "0.76",
+                 max(med[x]["+y"] for x in FT) / med["Base"]["+y"]),
+             num("robot.ratio_right_lo", f"{R}, medians 0.37-0.40 times that of the base policy toward -y (low end)", "0.37",
+                 min(med[x]["-y"] for x in FT) / med["Base"]["-y"]),
+             num("robot.ratio_right_hi", f"{R}, medians 0.37-0.40 times that of the base policy toward -y (high end)", "0.40",
+                 max(med[x]["-y"] for x in FT) / med["Base"]["-y"]),
+             num("robot.base_median_left", f"{R}, base policy medians 6.6 and 6.5 s (toward +y)", "6.6", med["Base"]["+y"]),
+             num("robot.base_median_right", f"{R}, base policy medians 6.6 and 6.5 s (toward -y)", "6.5", med["Base"]["-y"]),
+             num("robot.one_dir.1T", f"{R}, one-network policies 1.8 and 2.1 times as long toward +y as toward -y (1T)",
+                 "1.8", med["1T"]["+y"] / med["1T"]["-y"]),
+             num("robot.one_dir.1M", f"{R}, one-network policies 1.8 and 2.1 times as long toward +y as toward -y (1M)",
+                 "2.1", med["1M"]["+y"] / med["1M"]["-y"]),
+             num("robot.three_dir.3T", f"{R}, three-network policies 1.1 times as long toward +y as toward -y (3T)", "1.1",
+                 med["3T"]["+y"] / med["3T"]["-y"]),
+             num("robot.three_dir.3M", f"{R}, three-network policies 1.1 times as long toward +y as toward -y (3M)", "1.1",
+                 med["3M"]["+y"] / med["3M"]["-y"])]
+    # five crossings and the four reversals between them: total time, lateral path, time of the crossings alone
+    first5, path5, sum5 = {}, {}, {}
+    for lab, pol in zip(PACKAGES, pols):
+        tr = [r for r in tv if r["policy"] == lab]
+        t0, t1 = float(tr[0]["t_start_s"]), float(tr[4]["t_end_s"])
+        ts = list(csv.DictReader(open(proc / f"{pol}_timeseries.csv")))
+        ys = np.array([float(r["y_smooth_cm"]) for r in ts if t0 <= float(r["t_s"]) <= t1])
+        first5[lab], path5[lab] = t1 - t0, float(np.abs(np.diff(ys)).sum()) / 100.0
+        sum5[lab] = sum(float(r[key]) for r in tr[:5])
+    for where in (R, "Sec. I introduction", "Sec. VI-E robot paragraph", "Sec. X conclusion"):
+        for lab, printed in (("Base", "49"), ("1M", "28"), ("1T", "28"), ("3M", "21"), ("3T", "21")):
+            rows.append(num(f"robot.first5.{lab}", f"{where}, five crossings and the four reversals between them (from the "
+                            f"start of the first crossing to the end of the fifth), {lab} {printed} s", printed, first5[lab]))
+    rows += [claim("robot.first5_order", f"{R}: the total time gives the same order as the medians toward +y "
+                   "(three-network policies, then one-network policies, then the base policy)",
+                   max(first5["3M"], first5["3T"]) < min(first5["1M"], first5["1T"])
+                   and max(first5["1M"], first5["1T"]) < first5["Base"]
+                   and max(med["3M"]["+y"], med["3T"]["+y"]) < min(med["1M"]["+y"], med["1T"]["+y"])
+                   and max(med["1M"]["+y"], med["1T"]["+y"]) < med["Base"]["+y"],
+                   ", ".join(f"{lab} {first5[lab]:.2f} s" for lab in ("3M", "3T", "1M", "1T", "Base"))),
+             num("robot.path5_lo", f"{R}, lateral path of each run over this time 7.6-8.1 m (displacement after the "
+                 "0.6 s moving average, App. B-C; low end)", "7.6", min(path5.values())),
+             num("robot.path5_hi", f"{R}, lateral path of each run over this time 7.6-8.1 m (displacement after the "
+                 "0.6 s moving average, App. B-C; high end)", "8.1", max(path5.values()))]
+    for lab, printed in (("3T", "14.3"), ("3M", "14.9"), ("1T", "18.6"), ("1M", "19.8"), ("Base", "32.5")):
+        rows.append(num(f"robot.sum5.{lab}", f"{R}, the five crossings alone, {lab} {printed} s", printed, sum5[lab]))
+    # the run: number and length of the traverses, band
+    n_tr = [sum(r["policy"] == lab for r in tv) for lab in PACKAGES]
+    tp = {lab: summ["policies"][lab]["turning_points_cm"] for lab in PACKAGES}
+    dirs = {lab: [r["direction"] for r in tv if r["policy"] == lab] for lab in PACKAGES}
+    lengths = [abs(b - a) / 100.0 for lab in PACKAGES for a, b in zip([0.0] + tp[lab][:-1], tp[lab])]
+    for where in (R, "Sec. IX-D limits"):
+        rows += [eq("robot.traverses_min", f"{where}, five scored traverses per policy (fewest)", 5, min(n_tr)),
+                 eq("robot.traverses_max", f"{where}, five scored traverses per policy (most)", 5, max(n_tr))]
+    sixth = [lab for lab in PACKAGES if summ["policies"][lab]["not_scored"]]
+    rows += [eq("robot.scored", f"{R}, all 25 scored traverses are shown in Fig. 5", 25, len(tv)),
+             claim("robot.first_five", f"{R} and App. B-C: the first five traverses of each run are scored, three toward +y "
+                   "and two toward -y", all(dirs[lab] == ["+y", "-y", "+y", "-y", "+y"] for lab in PACKAGES)
+                   and all([int(r["traverse"]) for r in tv if r["policy"] == lab] == [1, 2, 3, 4, 5] for lab in PACKAGES),
+                   "traverses 1 to 5 of each run"),
+             eq("robot.sixth", "App. B-C (app:sel-tracker), the runs of the 1M and the 3T continued with a sixth traverse, "
+                "which is not scored (summary.json, not_scored)", "1M,3T", ",".join(sixth)),
+             eq("robot.sixth_n", "App. B-C (app:sel-tracker), one traverse not scored in each of these two runs", "6,6",
+                ",".join(str(x["traverse"]) for lab in sixth for x in summ["policies"][lab]["not_scored"]))]
+    start = np.array([summ["policies"][lab]["start_xz_cm"] for lab in PACKAGES])
+    apart = max(float(np.linalg.norm(a - b)) for a in start for b in start)
+    off = max(abs(v) for lab in PACKAGES for v in summ["policies"][lab]["perp_range_cm"])
+    rows += [num("robot.traverse_length_lo", f"{R}, each such walk of 1.5-1.7 m (distance between turning points, low end)",
+                 "1.5", min(lengths)),
+             num("robot.traverse_length_hi", f"{R}, each such walk of 1.5-1.7 m (distance between turning points, high end)",
+                 "1.7", max(lengths)),
+             claim("robot.same_start", f"{R}: the five runs started at the same place, within 5 cm (standing positions)",
+                   apart <= 5.0, f"largest distance between two standing positions {apart:.1f} cm"),
+             near("robot.track_line", f"{R}, the tracker stayed within about 10 cm of the straight line of the track "
+                  "(largest offset across the common direction, cm, whole runs)", "10", off, 1.0)]
+    for where in (R, "Fig. 5 (fig:go2-real) caption", "Table 3 (tab:architecture-policies) head and caption",
+                  "App. B-C (app:sel-tracker)"):
+        rows += [eq("robot.band_lo", f"{where}, band starts at 20 cm", 20, lo),
+                 eq("robot.band_hi", f"{where}, band ends at 140 cm", 140, hi)]
+    rows.append(num("robot.fig5.at_command", "Fig. 5 (fig:go2-real) caption, 2.4 s at the commanded speed", "2.4",
+                    length / cmd))
+    # Table tab:architecture-policies, Go2 robot block: the crossing times of the five scored traverses, in run order
     TA = "Table 3 (tab:architecture-policies), Go2, real robot"
-    printed = {"3T": (2, "2.5", "2.3", "2.6", "0.27"), "3M": (2, "2.0", "1.9", "2.0", "0.22"),
-               "1T": (3, "4.3", "4.2", "4.8", "0.48"), "1M": (3, "4.3", "4.3", "4.6", "0.49"),
-               "Base": (3, "8.9", "8.6", "9.1", "1")}
-    for lab, (n, m, lo, hi, r) in printed.items():
-        rows += [eq(f"robot.scored.{lab}", f"{TA} caption, {lab}, scored holds", n, len(scored[lab])),
-                 num(f"robot.median.{lab}", f"{TA}, {lab}, median (s)", m, med[lab]),
-                 num(f"robot.min.{lab}", f"{TA}, {lab}, range low (s)", lo, min(scored[lab])),
-                 num(f"robot.max.{lab}", f"{TA}, {lab}, range high (s)", hi, max(scored[lab])),
-                 num(f"robot.ratio.{lab}", f"{TA}, {lab}, ratio to base", r, med[lab] / med["Base"])]
-    # Sec. VIII-B robot text and Fig. go2-real caption
-    R, FR = "Sec. VIII-B robot text", "Fig. 5 (fig:go2-real) caption"
-    base = holds("Base")
-    stop = {x: next(e for e in holds(x) if e["stop_test"] == "True") for x in ("3M", "3T")}
-    gap = {x: [e for e in holds(x) if e["scored"] == "True" and e["out_10_80_exact"] == "False"] for x in ("3M", "3T")}
-    lost3t = [e for e in holds("3T") if f(e, "out_10_80_fill_time_s") is None]
-    shown = {lab: sum(e["shown"] == "True" for e in holds(lab)) for lab in PACKAGES}
-    unshown = [e for x in FT for e in crossed[x] if e["shown"] != "True"]
-    rows += [num("robot.base_lo", f"{R}, base 8.6-9.1 s (low end)", "8.6", min(scored["Base"])),
-             num("robot.base_hi", f"{R}, base 8.6-9.1 s (high end)", "9.1", max(scored["Base"])),
-             num("robot.ft_scored_max", f"{R}, fine-tuned at most 4.8 s in every scored hold", "4.8",
-                 max(v for x in FT for v in scored[x])),
-             num("robot.ratio_lo", f"{R}, medians 0.22-0.49 times that of the base policy (low end)", "0.22",
-                 min(med[x] for x in FT) / med["Base"]),
-             num("robot.ratio_hi", f"{R}, medians 0.22-0.49 (high end)", "0.49", max(med[x] for x in FT) / med["Base"]),
-             eq("robot.unshown", f"{R}, four tracked crossings of fine-tuned policies not shown", 4, len(unshown)),
-             num("robot.unshown_max", f"{R}, the four not shown agree, at most 5.2 s each", "5.2",
-                 max(max(f(e, "out_10_80_fill_time_s"), f(e, "out_10_80_time_hi_s")) for e in unshown)),
-             eq("robot.half", f"{R}, stop holds less than half the time of the fastest base hold", True,
-                max(f(e, "out_10_80_fill_time_s") for e in stop.values()) < min(scored["Base"]) / 2),
-             num("robot.ret_base_lo", f"{R}, return 2.3-2.6 s, base (low end)", "2.3",
-                 min(f(e, "ret_10_80_time_s") for e in base if e["ret_10_80_exact"] == "True")),
-             num("robot.ret_base_hi", f"{R}, return, base (high end)", "2.6",
-                 max(f(e, "ret_10_80_time_s") for e in base if e["ret_10_80_exact"] == "True")),
-             num("robot.ret_ft_lo", f"{R}, return 1.2-2.3 s where tracked, fine-tuned (low end)", "1.2",
-                 min(f(e, "ret_10_80_time_s") for x in FT for e in holds(x) if e["ret_10_80_exact"] == "True")),
-             num("robot.ret_ft_hi", f"{R}, return, fine-tuned (high end)", "2.3",
-                 max(f(e, "ret_10_80_time_s") for x in FT for e in holds(x) if e["ret_10_80_exact"] == "True")),
-             eq("robot.ret_faster", f"{R}, every policy returned faster than it went out", True,
-                all(f(e, "ret_10_80_time_s") < f(e, "out_10_80_fill_time_s") for e in ex
-                    if e["ret_10_80_exact"] == "True" and f(e, "out_10_80_fill_time_s") is not None)),
-             eq("robot.holds_min", f"{R} and held-out text, three to five holds per run (low end)", 3,
-                min(len(holds(x)) for x in PACKAGES)),
-             eq("robot.holds_max", f"{R} and held-out text, three to five holds per run (high end)", 5,
-                max(len(holds(x)) for x in PACKAGES)),
-             num("robot.peak_lo", f"{R}, 0.8-1.3 m in each tracked hold (low end)", "0.8",
-                 min(f(e, "peak_valid_cm") for x in PACKAGES for e in crossed[x]), 0.01),
-             num("robot.peak_hi", f"{R}, 0.8-1.3 m (high end)", "1.3",
-                 max(f(e, "peak_valid_cm") for x in PACKAGES for e in crossed[x]), 0.01),
-             eq("robot.band_lo", f"{R} and App. B-C, band starts at 10 cm", 10, band[0]),
-             eq("robot.band_hi", f"{R} and App. B-C, band ends at 80 cm", 80, band[1])]
-    for where in (FR, "App. B-C (app:sel-tracker)"):
-        rows.append(num("robot.gap_fill", f"{where}, gaps of up to 2.5 s bridged", "2.5", summ["gap_fill_s"]))
-    rows.append(eq("robot.lost3t", f"{R}, tracker lost two of the five 3T holds before 80 cm", 2, len(lost3t)))
-    rows.append(eq("robot.holds3t", f"{R}, of the five 3T holds", 5, len(holds("3T"))))
-    rows += [num("robot.stop3m", f"{R}, commanded stop and restart, 3M 4.0 s", "4.0", f(stop["3M"], "out_10_80_fill_time_s")),
-             num("robot.stop3t", f"{R}, commanded stop and restart, 3T 3.9 s", "3.9", f(stop["3T"], "out_10_80_fill_time_s"))]
-    rows += [eq("robot.stop_hold_3m", f"{R}, the third left hold of 3M has the commanded stop", 3,
-                int(stop["3M"]["excursion"])),
-             eq("robot.stop_hold_3t", f"{R}, the third left hold of 3T has the commanded stop", 3,
-                int(stop["3T"]["excursion"])),
-             eq("robot.shown", f"{FR}, three left holds of each run", "3,3,3,3,3", ",".join(str(shown[x]) for x in PACKAGES)),
-             eq("robot.gap_holds", f"{FR}, in one scored hold each of 3M and 3T a band end fell in a gap", "1,1",
-                f"{len(gap['3M'])},{len(gap['3T'])}"),
-             num("robot.gap3m_lo", f"{FR}, bounds 2.0-3.4 s (3M, low)", "2.0", f(gap["3M"][0], "out_10_80_time_lo_s")),
-             num("robot.gap3m_hi", f"{FR}, bounds 2.0-3.4 s (3M, high)", "3.4", f(gap["3M"][0], "out_10_80_time_hi_s")),
-             num("robot.gap3t_lo", f"{FR}, bounds 1.9-2.5 s (3T, low)", "1.9", f(gap["3T"][0], "out_10_80_time_lo_s")),
-             num("robot.gap3t_hi", f"{FR}, bounds 1.9-2.5 s (3T, high)", "2.5", f(gap["3T"][0], "out_10_80_time_hi_s"))]
-    # where the operator stopped the robot in the stop holds: median displacement over the tracked samples of the
-    # band crossing whose 1 s lateral speed is at most 5 cm/s (the stop plateau), to the nearest cm
-    for lab, printed_cm in (("3M", "54"), ("3T", "40")):
-        e = stop[lab]
-        t0, t1 = f(e, "out_10_80_t0_s"), f(e, "out_10_80_t0_s") + f(e, "out_10_80_fill_time_s")
-        ts = list(csv.DictReader(open(proc / f"{lab.lower()}_timeseries.csv")))
-        ys = [float(r["y_smooth_valid_cm"]) for r in ts if r["valid"] == "1" and t0 <= float(r["t_s"]) <= t1
-              and r["v_lateral_1s_cms"] != "nan" and abs(float(r["v_lateral_1s_cms"])) <= 5]
-        rows.append(near(f"robot.stop_pos.{lab}", f"{R}, stop near {printed_cm} cm ({lab})", printed_cm,
-                         statistics.median(ys), 1))
-    # session: order, length, tracker rate, joystick limit, policy identity
+    printed = {"3T": (("2.8", "3.6", "2.7"), ("2.6", "2.6")), "3M": (("3.0", "2.8", "3.9"), ("2.7", "2.5")),
+               "1T": (("5.0", "3.8", "4.6"), ("2.8", "2.4")), "1M": (("5.3", "5.0", "4.7"), ("2.4", "2.4")),
+               "Base": (("6.8", "6.6", "6.1"), ("7.2", "5.8"))}
+    for lab, (left, right) in printed.items():
+        rows += [eq(f"robot.n_left.{lab}", f"{TA} caption, {lab}, traverses toward +y", 3, len(T[lab]["+y"])),
+                 eq(f"robot.n_right.{lab}", f"{TA} caption, {lab}, traverses toward -y", 2, len(T[lab]["-y"]))]
+        for s, cells in (("+y", left), ("-y", right)):
+            for k, (pr, v) in enumerate(zip(cells, T[lab][s])):
+                rows.append(num(f"robot.time.{lab}.{s}.{k + 1}", f"{TA}, {lab}, toward {s}, crossing {k + 1} in run order "
+                                "(s)", pr, v))
+    V = "Sec. VI-E robot paragraph"
+    for where in (V, R):
+        rows += [num("robot.med_left.3T", f"{where}, three-network medians toward +y 2.8 and 3.0 s (3T)", "2.8", med["3T"]["+y"]),
+                 num("robot.med_left.3M", f"{where}, three-network medians toward +y 2.8 and 3.0 s (3M)", "3.0", med["3M"]["+y"]),
+                 num("robot.med_left.1T", f"{where}, one-network medians toward +y 4.6 and 5.0 s (1T)", "4.6", med["1T"]["+y"]),
+                 num("robot.med_left.1M", f"{where}, one-network medians toward +y 4.6 and 5.0 s (1M)", "5.0", med["1M"]["+y"])]
+    rows += [num("robot.vi.right_lo", f"{V}, toward -y the four policies crossed in 2.4-2.8 s (low end)", "2.4", min(ft_right)),
+             num("robot.vi.right_hi", f"{V}, toward -y the four policies crossed in 2.4-2.8 s (high end)", "2.8", max(ft_right)),
+             num("robot.vi.band_m", f"{V}, the 1.2 m band", "1.2", length),
+             num("robot.vi.at_command", f"{V}, 2.4 s at the commanded speed", "2.4", length / cmd),
+             num("robot.vi.1m_left_lo", f"{V}, the three crossings of the 1M toward +y 4.7-5.3 s (low end)", "4.7",
+                 min(T["1M"]["+y"])),
+             num("robot.vi.1m_left_hi", f"{V}, the three crossings of the 1M toward +y 4.7-5.3 s (high end)", "5.3",
+                 max(T["1M"]["+y"])),
+             num("robot.vi.three_left_lo", f"{V}, the six crossings of the three-network policies toward +y 2.7-3.9 s (low "
+                 "end)", "2.7", min(three_left)),
+             num("robot.vi.three_left_hi", f"{V}, the six crossings of the three-network policies toward +y 2.7-3.9 s (high "
+                 "end)", "3.9", max(three_left)),
+             eq("robot.vi.three_left_n", f"{V}, six crossings of the three-network policies toward +y", 6, len(three_left)),
+             claim("robot.1m_slower", f"{V}: on the robot the three crossings of the 1M toward +y were all slower than the "
+                   "six of the three-network policies", len(T["1M"]["+y"]) == 3 and min(T["1M"]["+y"]) > max(three_left),
+                   f"fastest 1M {min(T['1M']['+y']):.2f} s, slowest three-network {max(three_left):.2f} s")]
+    # Fig. go2 (c): frames of the traverse toward +y with the median crossing time, of the base and the 3T policy
+    FC = "Fig. 4 (fig:go2) (c)"
+    labels = {"Base": (("0.0", "0.20"), ("2.8", "0.65"), ("6.6", "1.40")), "3T": (("0.0", "0.20"), ("2.8", "1.40"))}
+    lab_err = []                                                 # rounding of the printed time labels (s)
+    for lab, pol in (("Base", "base"), ("3T", "3t")):
+        fr = [f for f in session["figure_frames"]["frames"] if f["policy"] == lab]
+        row = next(r for r in tv if r["policy"] == lab and int(r["traverse"]) == fr[0]["traverse"])
+        ts = list(csv.DictReader(open(proc / f"{pol}_timeseries.csv")))
+        tt, yy = [float(r["t_s"]) for r in ts], [float(r["y_smooth_cm"]) for r in ts]
+        rows += [claim(f"robot.fig4c.{lab}.median", f"{FC}: the {lab} frames are of its traverse toward +y with the median "
+                       "crossing time", row["direction"] == "+y" and float(row[key]) == med[lab]["+y"],
+                       f"traverse {row['traverse']}, {float(row[key]):.2f} s"),
+                 eq(f"robot.fig4c.{lab}.frames", f"{FC}: number of {lab} frames", len(labels[lab]), len(fr)),
+                 num(f"robot.fig4c.{lab}.cross", f"{FC}: the last {lab} frame is at the end of the crossing "
+                     f"({labels[lab][-1][0]} s)", labels[lab][-1][0], float(row[key]))]
+        for f, (t_lab, y_lab) in zip(fr, labels[lab]):
+            tq = float(row["t_start_s"]) + f["t_after_start_s"]
+            lab_err.append(abs(f["t_after_start_s"] - float(t_lab)))
+            rows += [num(f"robot.fig4c.{lab}.{t_lab}.t", f"{FC} label, {lab}, time from the start of the crossing (s)", t_lab,
+                         f["t_after_start_s"]),
+                     num(f"robot.fig4c.{lab}.{t_lab}.y", f"{FC} label, {lab} at {t_lab} s, displacement (m)", y_lab,
+                         float(np.interp(tq, tt, yy)), 0.01),
+                     claim(f"robot.fig4c.{lab}.{t_lab}.frame", f"{FC}: the {lab} frame at {t_lab} s is the video frame of "
+                           "that tracker time (video time + offset)",
+                           abs(f["video_time_s"] + sync[pol]["offset_s"] - tq) <= 0.002
+                           and abs(f["tracker_time_s"] - tq) <= 0.002, f"video {f['video_time_s']:.3f} s")]
+    mid = next(f for f in session["figure_frames"]["frames"] if f["policy"] == "Base" and 0 < f["t_after_start_s"] < med["Base"]["+y"])
+    half_frame = max(0.5 * sync[pol]["video_duration_s"] / sync[pol]["frames"] for pol in ("base", "3t"))
+    off_err = max(abs(t["offset_s"] - sync[pol]["offset_s"]) for pol in ("base", "3t") for t in sync[pol]["offset_by_traverse"])
+    rows += [num("robot.fig4c.end", f"{FC} caption: the crossing ends at 1.40 m", "1.40", hi, 0.01),
+             num("robot.fig4c.start", f"{FC} caption: the crossing starts at the pass through 0.20 m", "0.20", lo, 0.01),
+             claim("robot.fig4c.middle", f"{FC} caption: the middle frame of the base policy is at the crossing time of "
+                   "the released policy", abs(mid["t_after_start_s"] - med["3T"]["+y"]) <= 0.001,
+                   f"frame at {mid['t_after_start_s']:.3f} s, 3T crossing {med['3T']['+y']:.3f} s"),
+             claim("robot.fig4c.aligned", f"{FC} caption and App. B-C: a frame and its label agree to within 0.1 s (rounding "
+                   "of the label + half a video frame + largest difference between the offset fitted on a single traverse "
+                   "and the run offset, base and 3T runs)", max(lab_err) + half_frame + off_err <= 0.1,
+                   f"{max(lab_err):.3f} + {half_frame:.3f} + {off_err:.3f} = {max(lab_err) + half_frame + off_err:.3f} s")]
+    # Appendix: tracker, band rule, smoothing, second band, order and length of the session, video alignment
+    A = "App. B-C (app:sel-tracker)"
+    far = [p for lab in PACKAGES for p, s in zip(tp[lab], dirs[lab]) if s == "+y"]
+    near_end = [p for lab in PACKAGES for p, s in zip(tp[lab], dirs[lab]) if s == "-y"]
+
+    def rule(a, b):
+        return a - max(near_end) >= 10 and min(far) - b >= 10
+
+    rows.append(claim("robot.band_rule", f"{A}: 20-140 cm is the widest band, in steps of 10 cm, whose two ends are 10 cm or "
+                      "more from every turning point", rule(lo, hi) and not rule(lo - 10, hi) and not rule(lo, hi + 10),
+                      f"turning points: near end at most {max(near_end):.1f} cm, far end at least {min(far):.1f} cm"))
+    spec = importlib.util.spec_from_file_location("go2_real_traverse", script)
+    g = importlib.util.module_from_spec(spec)
+    keep, sys.dont_write_bytecode = sys.dont_write_bytecode, True  # write nothing into the data folder
+    spec.loader.exec_module(g)
+    sys.dont_write_bytecode = keep
+    vary = 0.0
+    for pol in pols:
+        ts = list(csv.DictReader(open(proc / f"{pol}_timeseries.csv")))
+        t, y = np.array([float(r["t_s"]) for r in ts]), np.array([float(r["y_lateral_cm"]) for r in ts])
+        a = np.array([[e - s for _, s, e in g.traverses(t, y if w == 0 else g.smooth(y, w / 10), lo, hi)[:g.N_SCORED]]
+                      for w in range(11)])
+        vary = max(vary, float((a.max(axis=0) - a.min(axis=0)).max()))
+    rows.append(claim("robot.smoothing_range", f"{A}: with moving averages of 0 to 1.0 s, the crossing time of each "
+                      "traverse varies by 0.12 s at most", vary <= 0.12, f"largest variation {vary:.3f} s"))
+    m2 = {lab: statistics.median(times(lab, "+y", "time_10_150_s")) for lab in PACKAGES}
+    ft2 = [v for x in FT for s in ("+y", "-y") for v in times(x, s, "time_10_150_s")]
+    base2 = times("Base", "+y", "time_10_150_s") + times("Base", "-y", "time_10_150_s")
+    rows.append(claim("robot.band_10_150", f"{A}: with the 10-150 cm band, the medians toward +y keep their order, and every "
+                      "crossing of a fine-tuned policy remains faster than every crossing of the base policy",
+                      sorted(PACKAGES, key=m2.get) == sorted(PACKAGES, key=lambda x: med[x]["+y"]) and max(ft2) < min(base2),
+                      f"order {', '.join(sorted(PACKAGES, key=m2.get))}; slowest fine-tuned {max(ft2):.2f} s, fastest base "
+                      f"{min(base2):.2f} s"))
     names = [p.name for p in trk]
     t_start = {n: sum(int(x) * k for x, k in zip(n[-12:-4].split("_"), (3600, 60, 1))) for n in names}
     order = sorted(names, key=t_start.get)
-    lab_of = {"base": "Base", "1m": "1M", "1t": "1T", "3m": "3M", "3t": "3T"}
-    dur = {}
-    rate = []
+    dur, rate = {}, []
     for p in trk:
         ts = [float(l.split(",", 1)[0]) for l in p.read_text().splitlines()[1:] if l]
         dur[p.name] = ts[-1]
         rate.append(1 / statistics.median(b - a for a, b in zip(ts, ts[1:])))
     span = t_start[order[-1]] + dur[order[-1]] - t_start[order[0]]
-    rows += [eq("robot.order", f"{R}, order base, 1M, 1T, 3M, 3T", "Base,1M,1T,3M,3T",
+    offs = max(s["offset_by_traverse_range_s"][1] - s["offset_by_traverse_range_s"][0] for s in sync.values())
+    rows += [eq("robot.order", f"{A}, order base, 1M, 1T, 3M, 3T", "Base,1M,1T,3M,3T",
                 ",".join(lab_of[n[:2] if n[:2] in lab_of else "base"] for n in order)),
-             num("robot.session_min", f"{R}, one session of about 6 min", "6", span / 60),
-             num("robot.rate", "App. B-C, 60 Hz", "60", statistics.median(rate)),
-             eq("robot.base_station", "App. B-C, seen by one base station (trackingRef devices in the files)", 1,
+             num("robot.session_min", f"{A}, the five runs were recorded in about 16 min", "16", span / 60),
+             num("robot.rate", f"{A}, 60 Hz", "60", statistics.median(rate)),
+             eq("robot.base_station", f"{A}, seen by one base station (trackingRef devices in the files)", 1,
                 len({c.split("_")[0] for p in trk for c in p.read_text().split("\n", 1)[0].split(",") if c.startswith("trackingRef")})),
-             num("robot.smoothing", "App. B-C (app:sel-tracker), 0.6 s moving average (go2_real_lateral.py valid_smooth)", "0.6",
-                 float(re.search(r"def valid_smooth\(y, valid, width=([0-9.]+)\)", script.read_text()).group(1)))]
+             num("robot.smoothing", f"{A}, 0.6 s moving average (SMOOTH_S of go2_real_traverse.py)", "0.6",
+                 float(re.search(r"(?m)^SMOOTH_S = ([0-9.]+)", script.read_text()).group(1))),
+             num("robot.smoothing_frames", f"{A}, 36 frames (0.6 s at the frame rate)", "36",
+                 float(re.search(r"(?m)^SMOOTH_S = ([0-9.]+)", script.read_text()).group(1)) * statistics.median(rate)),
+             num("robot.axis_spread", f"{A}, the main directions of the five runs differ by 2.6 deg at most", "2.6",
+                 max(summ["policies"][lab]["axis_deg"] for lab in PACKAGES)
+                 - min(summ["policies"][lab]["axis_deg"] for lab in PACKAGES)),
+             eq("robot.videos", f"{A}, a video of each run is aligned with the tracker data", 5, len(sync)),
+             claim("robot.video_offsets", f"{A}: the time offsets fitted on the single traverses of a run agree to within "
+                   "0.04 s", offs <= 0.04, f"largest range in a run {offs:.3f} s")]
+    # deployment stack: limit of the lateral command, policy identity
     lim = []
     for lab, pk in PACKAGES.items():
         y = path(d, DEPLOY + pk + "/velocity/config.yaml").read_text().split("base_velocity:")[1]   # command clip
         mx = re.search(r"(?m)^\s+max:\s*\[([^\]]+)\]", y).group(1).split(",")                      # [vx, vy, wz]
         mn = re.search(r"(?m)^\s+min:\s*\[([^\]]+)\]", y).group(1).split(",")
         lim.append((float(mn[1]), float(mx[1])))
-    rows.append(num("robot.joystick", f"{R}, the stack limits the lateral command to 0.5 m/s", "0.5",
-                    max(max(abs(a), abs(b)) for a, b in lim)))
+    rows.append(claim("robot.stack_limit", f"{R}: the lateral command of 0.5 m/s is the limit of the stack (config.yaml of "
+                      "each of the five packages)", len(lim) == 5 and all(a == -cmd and b == cmd for a, b in lim),
+                      "lateral clip " + "; ".join(sorted({f"{a:g} to {b:g} m/s" for a, b in lim}))))
     rel = released_onnx(d)
     runs = {r["label"]: r for r in session["runs"]}
+    cands = load_json(d, G + "arch_ablation/selection_suite/candidates_abl.json")["candidates"]
+    arch = {"1M": "1m", "1T": "1t", "3M": "3m", "3T": "3t_ctl"}
+    first_run = {x: min((c["ppo_seed"], c["expect_sha256"]) for c in cands if c.get("arch") == arch[x]) for x in FT}
     ident = all(_sha(path(d, DEPLOY + PACKAGES[lab] + "/velocity/policy.onnx")) == runs[lab]["policy"]["deploy_onnx"]["sha256"]
                 for lab in PACKAGES)
     rows += [eq("robot.onnx_match", f"{R}, the ONNX of each run (session.json) is the file at the pinned deploy commit",
                 True, ident),
              eq("robot.3t_released", f"{R}, Fig. 4 caption (c) and Fig. 1 caption: the 3T robot policy is the released "
                 "policy", True, runs["3T"]["policy"]["deploy_onnx"]["sha256"] == rel),
-             eq("robot.seed81", f"{R}, one fine-tuned policy of each variant from its first PPO run (seed 81)", True,
-                all(PACKAGES[x].endswith("_seed81") for x in FT))]
-    # Fig. go2 (c): the frames are of base hold 2 and 3T hold 4 (session.json, figure_frames); each label prints the
-    # time from the start of the hold and the tracker displacement (y_filled_cm, linear interpolation) in m
-    FC = "Fig. 4 (fig:go2) (c) frame label"
-    for lab, hold, labels, t_cross in (("Base", 2, (("0.0", "0.10"), ("2.6", "0.46"), ("8.9", "0.80")), "8.9"),
-                                       ("3T", 4, (("0.0", "0.10"), ("2.6", "0.81")), "2.6")):
-        e = next(e for e in holds(lab) if int(e["excursion"]) == hold)
-        ts = list(csv.DictReader(open(proc / f"{lab.lower()}_timeseries.csv")))
-        for t_lab, y_lab in labels:
-            tq = f(e, "t_start_s") + float(t_lab)
-            k = next(i for i, r in enumerate(ts) if float(r["t_s"]) >= tq)
-            (ta, ya), (tb, yb) = [(float(ts[i]["t_s"]), float(ts[i]["y_filled_cm"])) for i in (k - 1, k)]
-            y = ya + (yb - ya) * (tq - ta) / (tb - ta)
-            rows.append(num(f"robot.fig4c.{lab}.{t_lab}", f"{FC}, {lab} hold {hold} at {t_lab} s, displacement (m)",
-                            y_lab, y, 0.01))
-        rows.append(num(f"robot.fig4c.{lab}.cross", f"{FC}, {lab} hold {hold}: the last frame ({t_cross} s) is its "
-                        "crossing time", t_cross, f(e, "out_10_80_fill_time_s")))
+             eq("robot.seed81", f"{R}, one fine-tuned policy of each variant from its first PPO run (seed 81): the ONNX of "
+                "each run is that of the run with the lowest PPO seed of its variant (candidates_abl.json)", True,
+                all(first_run[x][0] == 81 and first_run[x][1] == runs[x]["policy"]["deploy_onnx"]["sha256"] for x in FT)),
+             eq("robot.tracker_files", f"{R}, session.json names the five tracker files with their SHA-256", True,
+                all(_sha(path(d, ROBOT + runs[lab]["tracker_file"])) == runs[lab]["tracker_sha256"] for lab in PACKAGES))]
     return rows
 
 

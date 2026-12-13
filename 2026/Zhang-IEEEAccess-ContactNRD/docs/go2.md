@@ -2,10 +2,10 @@
 
 Released records: HF uwsbel/NeDM, `go2_sand_finetune/` @ `ee97b73e395e690659a50b45db8a32bda97a9575`. Architecture-study
 records, among them the released policy (3T, PPO seed 81, role `abl3tctl_s81`, ONNX `3aea21c1`), its PPO run and its
-rigid check: `go2_sand_finetune/arch_ablation/` @ `ad2172e1` (tag `nrd-access-2026`). Held-out suite run of the
-released policy: `go2_sand_finetune/arch_ablation/heldout_suite/` @ `ad2172e1`;
+rigid check: `go2_sand_finetune/arch_ablation/` @ `074e8fe0` (tag `nrd-access-2026`). Held-out suite run of the
+released policy: `go2_sand_finetune/arch_ablation/heldout_suite/` @ `074e8fe0`;
 `go2_sand_finetune/arch_ablation/deploy_rigid/` holds C++ deployment-stack runs in MuJoCo, which the paper does not
-report. Robot records: `go2_sand_finetune/robot_20261124/` @ `ad2172e1`.
+report. Robot records: `go2_sand_finetune/robot_20261211/` @ `074e8fe0`.
 Robot policies: github.com/harryzhang1018/legged_rl_deploy @ `4797c1b0fc984467056cb2328fc12adcce55bca7`; the 3T package
 `nrd_finetune_lateral_arch3t_seed81` is the released policy.
 
@@ -18,9 +18,9 @@ Robot policies: github.com/harryzhang1018/legged_rl_deploy @ `4797c1b0fc98446705
 | Table 1 Go2 row | `data/splits/splits_lateral_v2.json`, `data/lateral_crm_v2_test_hip/system.json` | `check_tables.py --only go2` |
 | Sec. VIII-B failure | `eval/mechanism/{results.json, data/episodes.json, TABLES.txt}` | `check_tables.py --only go2` |
 | Sec. VIII-B fine-tuning, App. B-B released policy | `arch_ablation/ppo/go2ppo_3t_ctl_s81/config.json`, `arch_ablation/selection_suite/candidates_abl.json`, `arch_ablation/heldout_suite/{RELEASE.json, logs/sacct_ablq3t.txt}` | `check_tables.py --only go2` |
-| Robot: Sec. VIII-B, Fig. 5, Table 3 robot block, abstract, Secs. I, VI-E, X, Fig. 1 label, Fig. 4 (c) labels, App. B-C | `robot_20261124/{session.json, go2_real_lateral.py, tracker/*.csv, processed/*}`; legged_rl_deploy `policies/go2/{unitree_rl_mjlab, nrd_finetune_lateral_arch{1m,1t,3m,3t}_seed81}/velocity/{policy.onnx, config.yaml}` | `check_tables.py --only go2` (re-runs the tracker processing and compares it bit for bit); `python figures/go2/fig_go2_real.py --data data` |
-| Fig. 4 (a), (c) and Fig. 1 images | not reproducible from released files: the render inputs (Chrono CRM showcase recording of Fig. 4 (a) and Fig. 1) are not released. The robot videos are released: `robot_20261124/video/` (five session videos, frames of Fig. 4 (c)) | - |
-| Sec. VIII-B rigid-floor test on the real robot (unscored) | `robot_rigid/video/3t_rigid.mov` (released policy on a rigid floor, SHA-256 `fe30168b...`, 67 MB, no audio), `robot_rigid/video/README.md` | `python fetch.py --group media-go2` (the six robot videos, 355 MB, SHA-256 checked) |
+| Robot: Sec. VIII-B, Fig. 5, Table 3 robot block, abstract, Secs. I, VI-E, IX-D, X, Fig. 1 label, Fig. 4 (c) labels, App. B-C | `robot_20261211/{session.json, go2_real_traverse.py, tracker/*.csv, processed/{summary.json, traverses.csv, *_timeseries.csv, video_sync.json}}`; legged_rl_deploy `policies/go2/{unitree_rl_mjlab, nrd_finetune_lateral_arch{1m,1t,3m,3t}_seed81}/velocity/{policy.onnx, config.yaml}` | `check_tables.py --only go2` (re-runs the tracker processing and compares it bit for bit); `python figures/go2/fig_go2_real.py --data data` |
+| Fig. 4 (a), (c) and Fig. 1 images | not reproducible from released files: the render inputs (Chrono CRM showcase recording of Fig. 4 (a) and Fig. 1) are not released. The robot videos are released: `robot_20261211/video/` (one video of each run; frames of Fig. 4 (c) and the robot image of Fig. 1; `robot_20261211/video_sync.py` aligns each video with its tracker file) | - |
+| Sec. VIII-B rigid-floor test on the real robot (unscored) | `robot_rigid/video/3t_rigid.mov` (released policy on a rigid floor, SHA-256 `fe30168b...`, 67 MB, no audio), `robot_rigid/video/README.md` | `python fetch.py --group media-go2` (the six robot videos, 267 MB, SHA-256 checked) |
 
 Stalled 4 s window (Sec. V-C). The gate record `nrd/gates/candidate_runs/FRESH-b/gate_results.json` holds the shares
 in `g2_test.4s.teacher_recorded_noise.all.stalled`: `true` (Chrono, 0.542), `pred` (NRD, 0.332), `abs_gap` (0.210)

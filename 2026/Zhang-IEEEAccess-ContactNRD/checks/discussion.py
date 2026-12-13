@@ -8,7 +8,7 @@ and the G1 falls of the Limitations.
 Records: released files of uwsbel/NeDM (Hugging Face) at their pinned revisions, the study READMEs on GitHub
 uwsbel/NeDM main (for times that have no released log), and the Discussion records under
 so101_pick_place/discussion/ and the Go2 PPO run go2_sand_finetune/arch_ablation/ppo/go2ppo_3t_ctl_s81/ (revision
-ad2172e1, tag nrd-access-2026).
+074e8fe0, tag nrd-access-2026).
 """
 import csv
 import io

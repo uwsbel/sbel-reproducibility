@@ -21,18 +21,20 @@ NRD to the real robots.
 
 ### Real robots
 
-<img src="media/go2_robot_sand.webp" width="800" alt="Two videos side by side of a real Unitree Go2 on a sand bed, walking sideways to its left while an operator holds a safety strap. Left, the base policy, which moves slowly. Right, the fine-tuned policy, which crosses the bed quickly.">
+<img src="media/go2_robot_sand.webp" width="800" alt="Two videos side by side of a real Unitree Go2 on a sand bed, walking sideways to its left while an operator holds a safety strap. Left, the base policy, which moves slowly. Right, the fine-tuned policy, which crosses the bed quickly and then walks back.">
 
-Real Go2 on sand, session of 2026-11-24. Left: base policy, hold 2. Right: released policy (3T, fine-tuned with PPO
-in the NRD), hold 4. Both clips start at the start of the hold (the last pass through 10 cm), the frames of
-Fig. 4 (c), and play in real time. In these two holds the robot crossed 10 to 80 cm in 8.9 s (base) and 2.6 s (3T).
-The operator commanded the holds with a joystick and held a safety strap. The joystick command was not recorded, so
-the two holds are not under the same command. Full videos (HEVC, 1920 x 1080):
-[`base.mov`](https://huggingface.co/datasets/uwsbel/NeDM/blob/nrd-access-2026/go2_sand_finetune/robot_20261124/video/base.mov),
-[`3t.mov`](https://huggingface.co/datasets/uwsbel/NeDM/blob/nrd-access-2026/go2_sand_finetune/robot_20261124/video/3t.mov),
-the other three policies in
-[`robot_20261124/video/`](https://huggingface.co/datasets/uwsbel/NeDM/tree/nrd-access-2026/go2_sand_finetune/robot_20261124/video),
-and the released policy on a rigid floor in
+Real Go2 on sand, test of 2026-12-11, at a constant lateral command of 0.5 m/s on a track leveled before each run.
+Left: base policy, traverse 3. Right: released policy (3T, fine-tuned with PPO in the NRD), traverse 1. Each is the
+traverse of its policy toward +y (the left of the robot) with the median crossing time. Both clips start at the start
+of the crossing (the pass through 20 cm), the first frame of each policy in Fig. 4 (c), and play in real time for
+8 s. In these two traverses the robot crossed 20 to 140 cm in 6.6 s (base) and 2.8 s (3T). The right clip goes on
+through the reversal into the next traverse. The operator held a safety strap. Full videos of the sand test (HEVC,
+1920 x 1080):
+[`base.mov`](https://huggingface.co/datasets/uwsbel/NeDM/blob/nrd-access-2026/go2_sand_finetune/robot_20261211/video/base.mov),
+[`3t.mov`](https://huggingface.co/datasets/uwsbel/NeDM/blob/nrd-access-2026/go2_sand_finetune/robot_20261211/video/3t.mov),
+and the other three policies in
+[`robot_20261211/video/`](https://huggingface.co/datasets/uwsbel/NeDM/tree/nrd-access-2026/go2_sand_finetune/robot_20261211/video).
+The released policy on a rigid floor (H.264, 540 x 960) is in
 [`robot_rigid/video/3t_rigid.mov`](https://huggingface.co/datasets/uwsbel/NeDM/blob/nrd-access-2026/go2_sand_finetune/robot_rigid/video/3t_rigid.mov).
 `python fetch.py --group media-go2` downloads all six and checks their SHA-256.
 
@@ -64,11 +66,11 @@ The files in `media/` are illustrations. No check reads them.
 
 | What | Where |
 |---|---|
-| Data sets, NRD checkpoints, policy checkpoints, evaluation records, robot records | Hugging Face dataset [`uwsbel/NeDM`](https://huggingface.co/datasets/uwsbel/NeDM). Files released for this paper are at tag `nrd-access-2026` (commit `ad2172e1c264f0549f1d5a3099bb1081bdba9018`). Earlier study releases keep their own pins (below). |
+| Data sets, NRD checkpoints, policy checkpoints, evaluation records, robot records | Hugging Face dataset [`uwsbel/NeDM`](https://huggingface.co/datasets/uwsbel/NeDM). Files released for this paper are at tag `nrd-access-2026` (commit `074e8fe087f289f6e4bad41458a41a4306ee0053`). Earlier study releases keep their own pins (below). |
 | Training and evaluation code | GitHub [`uwsbel/NeDM`](https://github.com/uwsbel/NeDM), tag `nrd-access-2026` (= `main` at `facaeb67352833d0176c7e1b2d3b6bd1d9a854dc`); tag `nrd-access-2026-pusht-eval` (`0e1e2c5674f6993c02767d51f5b443111b2814e8`, push-T Chrono evaluation); tag `nrd-access-2026-pickplace-study` (`3599103704032ba67cb2736ff0aee501f2e537b9`, Discussion E1-E4 code) |
 | Code that is not on GitHub | as `git archive` tarballs on Hugging Face: pick-and-place overlay `so101_pick_place/code/source.tar.gz`; Go2 study `go2_sand_finetune/code/`; architecture studies `so101_pick_place/arch_ablation/code/`, `go2_sand_finetune/arch_ablation/code/` |
 | Go2 robot policies (ONNX) | GitHub [`harryzhang1018/legged_rl_deploy`](https://github.com/harryzhang1018/legged_rl_deploy) at `4797c1b0fc984467056cb2328fc12adcce55bca7`; the released Go2 policy of the paper is `nrd_finetune_lateral_arch3t_seed81` (ONNX `3aea21c1`, the 3T policy of the architecture study) |
-| File list with SHA-256 and revision | `files/*.json` in this folder (449 files; 21 released records that no check reads are in no group, and only `--group all` fetches them; group `media-go2` holds the six Go2 robot videos, group `mujoco2-arch_pickplace` the MuJoCo evaluation of the pick-and-place teachers on a second computer and the 12 records it is compared with) |
+| File list with SHA-256 and revision | `files/*.json` in this folder (456 files; 27 released records that no check reads are in no group, and only `--group all` fetches them; group `media-go2` holds the six Go2 robot videos, group `mujoco2-arch_pickplace` the MuJoCo evaluation of the pick-and-place teachers on a second computer and the 12 records it is compared with) |
 
 Pinned revisions of the Hugging Face files:
 
@@ -80,7 +82,7 @@ Pinned revisions of the Hugging Face files:
 | `so101_pick_place/` | `dcb873bc5da3da8ad5abdec6137c77ef46038f43` (code overlay `6039542eea5eb96bd925f64dcdaf94d647d5d67c`) |
 | `go2_sand_finetune/` | `ee97b73e395e690659a50b45db8a32bda97a9575` |
 | `contact_nrd/arch_ablation/` (3M, 1T, 1M models of ball, pool, push-T, G1) | `3d6517d81d96cd3945de9c34eac42c5681a462c1` |
-| New for this paper: `contact_nrd/{bouncing_ball,pool,so101_push_t}/results/`, `contact_nrd/arch_rescore/`, `g1_footstep_rl/results/test/`, `go2_sand_finetune/arch_ablation/` (with `heldout_suite/`, the held-out Chrono suite of the released Go2 policy, and `deploy_rigid/`), `go2_sand_finetune/robot_20261124/`, `go2_sand_finetune/robot_rigid/`, `so101_pick_place/arch_ablation/` (with `eval/mujoco_second_computer/`, the MuJoCo evaluation of the twelve pick-and-place teachers on a second computer), `so101_pick_place/discussion/` | `ad2172e1c264f0549f1d5a3099bb1081bdba9018` (tag `nrd-access-2026`) |
+| New for this paper: `contact_nrd/{bouncing_ball,pool,so101_push_t}/results/`, `contact_nrd/arch_rescore/`, `g1_footstep_rl/results/test/`, `go2_sand_finetune/arch_ablation/` (with `heldout_suite/`, the held-out Chrono suite of the released Go2 policy, and `deploy_rigid/`), `go2_sand_finetune/robot_20261211/`, `go2_sand_finetune/robot_rigid/`, `so101_pick_place/arch_ablation/` (with `eval/mujoco_second_computer/`, the MuJoCo evaluation of the twelve pick-and-place teachers on a second computer), `so101_pick_place/discussion/` | `074e8fe087f289f6e4bad41458a41a4306ee0053` (tag `nrd-access-2026`) |
 
 Each new folder on Hugging Face has a `README.md` (what each file is, how it was made) and a `MANIFEST.sha256`.
 
@@ -89,7 +91,7 @@ Each new folder on Hugging Face has a `README.md` (what each file is, how it was
 | Level | What it does | Needs | Size, time |
 |---|---|---|---|
 | T0 | `fetch.py` downloads the pinned files and checks the SHA-256 of each | Python, `huggingface_hub` | as below |
-| T1 | `check_tables.py` recomputes 1,116 printed values of the paper from the released records and prints PASS or FAIL. No simulation. | Python, numpy | 312 files, 0.79 GB; about 1 min after the download |
+| T1 | `check_tables.py` recomputes 1,250 printed values of the paper from the released records and prints PASS or FAIL. No simulation. | Python, numpy | 313 files, 0.79 GB; about 1 min after the download |
 | T2 | `smoke/<part>/run.sh` runs the test of released NRDs again on a GPU and compares every number with the stored record | NVIDIA GPU, torch with CUDA | 0.08 to 3.3 GB and 15 s to 5 min per part |
 
 Policy runs in MuJoCo and Chrono are not scripted here. `docs/<part>.md` gives the exact commands that were tested,
@@ -100,8 +102,8 @@ with their run times and how close a rerun came.
 ```bash
 python -m venv .venv && source .venv/bin/activate
 python -m pip install -r requirements.txt
-python fetch.py --group t1          # 312 files, 0.79 GB, into ./data
-python check_tables.py              # ends with "1116 of 1116 values match" and PASS
+python fetch.py --group t1          # 313 files, 0.79 GB, into ./data
+python check_tables.py              # ends with "1250 of 1250 values match" and PASS
 ```
 
 `python fetch.py --list` lists all groups and their sizes. `--fragment <part>` restricts a download to the files of

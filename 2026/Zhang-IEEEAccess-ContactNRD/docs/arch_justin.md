@@ -9,8 +9,8 @@ Records (Hugging Face dataset `uwsbel/NeDM`):
 | Sec. VI-A matching (2.40-2.53 M, within 1%), 150,000 updates and stages, seeds (3T two in ball, pool, G1; the push-T 3T one model: `runs` of the `horizon_errors.json` files), 3M two blocks of width 256, 1T six layers; Table 2 note a marks; Appendix A push-T validation (1T, 1M, 3M) and G1 validation order | `contact_nrd/arch_ablation/<case>/runs/<case>_{3m,1t,1m}_s61/{cfg.yaml,metrics.jsonl}`, `.../runs/<case>_{1t,1m}_s61/manifest.json`, `contact_nrd/arch_ablation/<case>/checkpoints/<case>_{3m,1t}_s61.pt`, `contact_nrd/arch_ablation/g1_locomotion/horizon_errors.json` @ `3d6517d8`; `contact_nrd/g1_locomotion/models/seed61_training/{complete.json,run_config.json}` @ `cba82611210e401dc0155cb78fcf456a385ecef4` |
 | Appendix A push-T 3T (144,112 training episodes; validation 37.7 / 1.53 mm on 2,500) | `so101_push_rl/nrd/rot_sc8_s61/{run_config.json,best.pt}` @ `5ea250d5b0c1bc5091778df17af3483ff010e508` |
 | Fig. 2 (c): half of all test episodes have had the arm-T contact at 1.54 s | `contact_nrd/so101_push_t/test/{unified_data.npz,system.json}` @ `d68fa3c4` (contact labels of the test set) |
-| Table 2 pool side-share row and note b; Sec. VI-B shares and shifts | `contact_nrd/arch_rescore/ballpool/out/pool_rollouts_local.npz` @ `ad2172e1` (tag `nrd-access-2026`) |
-| Table 2 G1 whole-episode row; Fig. 2 (d); Sec. VI-E (1T below the 3T from 0.2 s on, ratios); Sec. VI-F (3M less accurate on G1) | `contact_nrd/arch_rescore/pusht_g1/out/horizon_g1.npz` @ `ad2172e1` (tag `nrd-access-2026`) |
+| Table 2 pool side-share row and note b; Sec. VI-B shares and shifts | `contact_nrd/arch_rescore/ballpool/out/pool_rollouts_local.npz` @ `074e8fe0` (tag `nrd-access-2026`) |
+| Table 2 G1 whole-episode row; Fig. 2 (d); Sec. VI-E (1T below the 3T from 0.2 s on, ratios); Sec. VI-F (3M less accurate on G1) | `contact_nrd/arch_rescore/pusht_g1/out/horizon_g1.npz` @ `074e8fe0` (tag `nrd-access-2026`) |
 
 The abstract, Sec. I and Sec. X repeat pool values of Sec. VI (83-84%, 50%, 0.0004 mm; Sec. I also 4,800 shots and
 0.04-0.18 mm); the checks compare each of them with the same records.

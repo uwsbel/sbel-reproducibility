@@ -1,13 +1,17 @@
 """Architecture study, Go2 on sand: Table tab:architecture (Go2 rows and note d), the Chrono column of the Go2 block
 of Table tab:architecture-policies, Fig. fig:architecture (f), and the Go2 values of Secs. VI-A, VI-E, VI-F and App. A.
+The robot paragraph of Sec. VI-E: the suite values of the four robot policies and the split by command direction.
 
 Records (HF dataset uwsbel/NeDM):
-  go2_sand_finetune/arch_ablation/...                      the Go2 architecture study (rev ad2172e1; see its README.md)
+  go2_sand_finetune/arch_ablation/...                      the Go2 architecture study (rev 074e8fe0; see its README.md)
   go2_sand_finetune/nrd/gates/candidate_runs/FRESH-b/...   released gate record of the 3T seed-62 NRD (ee97b73e)
   go2_sand_finetune/nrd/fresh_b/export/...loader.pt        released 3T seed-62 NRD (ee97b73e), read without torch
   go2_sand_finetune/arch_ablation/code/go2nrd_abl-go2-arch_564680b.tar.gz
                                                            gate spec, windows and gate code of the 16 gate records
                                                            (read with tarfile; nothing is extracted or run)
+  go2_sand_finetune/code/study_scripts_lateral_stuck_20261108.tar.gz
+                                                           eval_suite/suite_v1.json: the commands of the selection suite
+                                                           (read with tarfile)
 
 3T = FRESH-a..d (training seeds 61-64), 3M / 1T / 1M = go2_<arch>_s61..s64. Policies of Table tab:architecture-policies:
 abl3tctl (3T row; abl3tctl_s81 is the released policy), abl3m, abl1t, abl1m, three PPO runs (seeds 81-83) each.
@@ -23,7 +27,7 @@ import zipfile
 import numpy as np
 
 from .common import eq, load_json, num, path
-from .go2 import stall_definition
+from .go2 import STUDY_M, STUDY_TAR, stall_definition, tar_members
 
 A = "go2_sand_finetune/arch_ablation"
 FRESHB_GATE = "go2_sand_finetune/nrd/gates/candidate_runs/FRESH-b/gate_results.json"
@@ -40,6 +44,8 @@ NRD = {"3T": [f"FRESH-{x}" for x in "abcd"], **{a: [f"go2_{a.lower()}_s{s}" for 
 POLICY = {"3T": "abl3tctl", "3M": "abl3m", "1T": "abl1t", "1M": "abl1m"}       # Table tab:architecture-policies rows
 PPO_SEEDS = (81, 82, 83)
 REALISTIC = {("medium", "flat"), ("medium", "relief"), ("firm", "relief")}   # medium flat, medium/firm uneven
+SUITE_V1 = STUDY_M + "eval_suite/suite_v1.json"
+E1_COMMANDS = ("lat_p03", "lat_m03", "lat_p05", "lat_m05", "diag_p04", "lat_rev04")   # commands of the block stuck time
 
 T5 = "Table 2 (tab:architecture), Go2"
 T6 = "Table 3 (tab:architecture-policies), Go2, Chrono CRM"
@@ -287,11 +293,73 @@ def run(data_dir):
     rows.append(claim("go2.text.only_1t_differs", "Sec. VI-E text: only the range of the 1T does not overlap that of the 3T",
                       disjoint("1T") and not disjoint("3M") and not disjoint("1M"),
                       ", ".join(f"{a} {min(v):.3f}-{max(v):.3f}" for a, v in stuck.items())))
-    m = {a: np.mean(v) for a, v in stuck.items()}
-    rows.append(claim("go2.text.1m_close", "Sec. VI-E robot paragraph: in Chrono, the 1M had a stuck-time ratio close "
-                      "to those of the three-network policies (between the 3T and 3M means)",
-                      min(m["3T"], m["3M"]) <= m["1M"] <= max(m["3T"], m["3M"]),
-                      ", ".join(f"{a} {v:.3f}" for a, v in m.items())))
+    # Sec. VI-E robot paragraph: the four policies that ran on the robot (first PPO run of each variant, seed 81)
+    V = "Sec. VI-E robot paragraph"
+    first = {a: ratio(roles(POLICY[a])[0]) for a in ARCHS}
+    for a, pr in (("3T", "0.25"), ("3M", "0.30"), ("1T", "0.48"), ("1M", "0.25")):
+        rows.append(num(f"go2.robot_policy.{a}", f"{V}: stuck-time ratio in the selection suite of the {a} policy that ran "
+                        "on the robot", pr, first[a]))
+    rows.append(claim("go2.text.1m_same", f"{V}: the 1M had the same stuck-time ratio as the 3T in the suite (to the two "
+                      "printed decimals)", f"{first['1M']:.2f}" == f"{first['3T']:.2f}",
+                      f"1M {first['1M']:.3f}, 3T {first['3T']:.3f}"))
+    # The suite split by the direction of the lateral command. The block stuck time (e1) is the sum over six commands:
+    # the holds toward +y and toward -y, the diagonal (toward +y) and the reversal, whose two legs are stored one by
+    # one (a leg toward +y, then a leg toward -y). Directions, leg order and leg length come from suite_v1.json; the
+    # first 0.5 s of an episode is not scored (planned time 15.5 s of 16 s). After a fall, the rest of the planned
+    # time counts as stuck (as in stuck_fp_s), in the leg in which the robot fell and in the leg that it did not walk.
+    cmds = json.loads(tar_members(path(d, STUDY_TAR), [SUITE_V1])[SUITE_V1])["commands"]
+    legs_of = {c: [(t1 - t0, 1 if vy > 0 else -1) for t0, t1, vx, vy, wz in cmds[c]["segments"]] for c in E1_COMMANDS}
+    plan = {v["planned_window_s"] for k, v in agg["e1"].items()}
+    plan = plan.pop() / len(E1_COMMANDS) if len(plan) == 1 else float("nan")       # planned scored time of an episode
+    delay = sum(t for t, _ in legs_of["lat_p03"]) - plan
+    err_e1 = max(abs(sum(cells[k + (c,)]["stuck_s"] for c in E1_COMMANDS) - v["stuck_s"]) for k, v in e1.items())
+
+    def by_direction(role):
+        """Stuck time (s) of a policy toward +y and toward -y on the realistic cells, the rest counted after a fall."""
+        out = {1: 0.0, -1: 0.0}
+        for (s_, b_, r_, p_, c_), v in cells.items():
+            if r_ != role or (s_, b_) not in REALISTIC or c_ not in E1_COMMANDS:
+                continue
+            miss = plan - v["window_s"] if v["reason"] == "fell" else 0.0
+            if len(legs_of[c_]) == 1:
+                out[legs_of[c_][0][1]] += v["stuck_s"] + miss
+                continue
+            (t_a, s_a), (t_b, s_b) = legs_of[c_]
+            miss_a = max(0.0, (t_a - delay) - v["window_s"]) if miss else 0.0     # the first leg, cut short by the fall
+            name = {1: "plus", -1: "minus"}
+            out[s_a] += v["legs"][name[s_a]]["stuck_s"] + miss_a
+            out[s_b] += v["legs"][name[s_b]]["stuck_s"] + miss - miss_a
+        return out
+
+    whole = lambda role: sum(v["stuck_fp_s"] for (s_, b_, r_, p_), v in e1.items() if r_ == role and (s_, b_) in REALISTIC)
+    twelve = [r for a in ARCHS for r in roles(POLICY[a])]
+    err_dir = max(abs(sum(by_direction(r).values()) - whole(r)) for r in twelve + ["teacher"])
+    legs_ok = all(abs(v["legs"]["plus"]["stuck_s"] + v["legs"]["minus"]["stuck_s"] - v["stuck_s"]) < 1e-6
+                  for k, v in cells.items() if k[4] == "lat_rev04")
+    rows.append(claim("go2.dir.consistent", f"{V}: the stuck times toward +y and toward -y add up to the block stuck time "
+                      "of Table 3 (six commands; the reversal by its two legs)",
+                      err_e1 < 1e-6 and err_dir < 1e-6 and legs_ok and abs(delay - 0.5) < 1e-9
+                      and [s_ for _, s_ in legs_of["lat_rev04"]] == [1, -1],
+                      f"largest difference {max(err_e1, err_dir):.1e} s; reversal: {legs_of['lat_rev04'][0][0]:g} s toward "
+                      f"+y, then {legs_of['lat_rev04'][1][0]:g} s toward -y; first {delay:g} s not scored"))
+    base_dir = by_direction("teacher")
+    rdir = {a: [{sg: by_direction(r)[sg] / base_dir[sg] for sg in (1, -1)} for r in roles(POLICY[a])] for a in ARCHS}
+    one = [x for a in ("1T", "1M") for x in rdir[a]]
+    three = [x for a in ("3T", "3M") for x in rdir[a]]
+    rows.append(claim("go2.dir.contrast", f"{V}: split by the direction of the lateral command, the suite shows the same "
+                      "contrast (toward +y each of the six one-network policies has a higher stuck-time ratio than each of "
+                      "the six three-network policies; toward -y the one-network range lies lower)",
+                      len(one) == len(three) == 6 and min(x[1] for x in one) > max(x[1] for x in three)
+                      and max(x[-1] for x in one) < max(x[-1] for x in three)
+                      and min(x[-1] for x in one) < min(x[-1] for x in three),
+                      f"toward +y: lowest one-network {min(x[1] for x in one):.3f}, highest three-network "
+                      f"{max(x[1] for x in three):.3f}"))
+    for sg, word, cells_p in ((1, "+y", (("0.43", "0.68"), ("0.21", "0.33"))), (-1, "-y", (("0.03", "0.25"), ("0.20", "0.39")))):
+        for grp, name, (plo, phi) in ((one, "one", cells_p[0]), (three, "three", cells_p[1])):
+            rows += [num(f"go2.dir.{name}.{word}.lo", f"{V}: stuck-time ratio toward {word}, six {name}-network policies "
+                         f"{plo}-{phi} (low end)", plo, min(x[sg] for x in grp)),
+                     num(f"go2.dir.{name}.{word}.hi", f"{V}: stuck-time ratio toward {word}, six {name}-network policies "
+                         f"{plo}-{phi} (high end)", phi, max(x[sg] for x in grp))]
     rig = load_json(d, f"{A}/selection_suite/rigid_results_ablsel1.json")["per_role"]
     falls = sum(rig[r]["falls"] for a in ARCHS for r in roles(POLICY[a]))
     rows.append(eq("go2.text.rigid_falls", "Sec. VI-E text: on rigid ground in MuJoCo, no policy fell (the 12 policies "

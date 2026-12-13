@@ -7,7 +7,7 @@ Sources (repo paths of the Hugging Face dataset uwsbel/NeDM):
   contact_nrd/so101_push_t/           push-T test set (contact labels, rev d68fa3c4)
   so101_push_rl/nrd/rot_sc8_s61/      the push-T 3T (the model used for PPO, rev 5ea250d5)
   contact_nrd/arch_rescore/           local rescoring of the release: per-shot pool rollouts and per-episode
-                                      G1 whole-episode errors (rev ad2172e1, tag nrd-access-2026)
+                                      G1 whole-episode errors (rev 074e8fe0, tag nrd-access-2026)
 
 Every value is recomputed from these records with numpy and the standard library. Checkpoints are read with a
 restricted unpickler (no torch): the push-T 3T only for its stored per-episode validation errors, the 3M and 1T
