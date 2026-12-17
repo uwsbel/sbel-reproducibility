@@ -1,0 +1,18 @@
+{
+  "duration": 3.0,
+  "time_step": 0.001,
+  "up": "z",
+  "entities": [
+    {"name": "ball", "body": "ball", "size": [0.1, 0.1, 0.1], "moves": true,
+     "rests_on": "table", "initial_velocity": [0.3, 0, 0]},
+    {"name": "table", "body": "table", "size": [2.0, 0.9, 0.75], "moves": false, "rests_on": "ground"},
+    {"name": "ground", "body": "ground", "size": [8, 6, 0.1], "moves": false}
+  ],
+  "cameras": [
+    {"name": "main", "must_see": [{"entity": "ball", "from": 0, "to": 3.0},
+                                  {"entity": "table", "from": 0, "to": 3.0}]}
+  ],
+  "process": [
+    {"show": "the ball rolls along the table", "from": 0, "to": 3.0, "subjects": ["ball"]}
+  ]
+}

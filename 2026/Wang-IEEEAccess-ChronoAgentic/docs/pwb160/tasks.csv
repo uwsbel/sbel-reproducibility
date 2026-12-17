@@ -1,0 +1,161 @@
+tier,id,task,physics_prompt,expected_min
+,167,pwb_167_plastic_bottle_is_stepped_on,"A plastic bottle is stepped on, causing it to crumple and flatten, with air escaping through small openings.",240
+,279,pwb_279_massive_suspension_bridge_dips_slightly_when_large,"A massive suspension bridge dips slightly when a large vehicle passes over it, deflecting under the weight but returning to its original position afterward.",240
+,107,pwb_107_stone_dropped_still_pond,"A stone is dropped into a still pond, creating ripples that expand outward symmetrically across the pond's surface.",240
+,229,pwb_229_aluminum_can_is_crushed_underfoot,"An aluminum can is crushed underfoot, collapsing permanently under the applied force.",240
+,200,pwb_200_spoon_is_placed_in_glass_of_water,"When a spoon is placed in a glass of water, light bends at the boundary between air and water due to refraction, making the spoon appear distorted or misaligned.",240
+,128,pwb_128_buoy_is_in_ocean,"A buoy floats upright, rising and falling with the waves of the ocean.",201
+,112,pwb_112_wave_crashes_onto_shore,"A wave of water curls and breaks as it crashes onto the shore, creating white foam as it collapses onto the sand.",179
+,135,pwb_135_honey_drips_from_spoon_into_jar,"Honey from a spoon flows slowly and forms a continuous, thick, sticky stream into a jar.",178
+,049,pwb_049_wet_cloth_dragged_across_counter,"A wet cloth clings to the surface as it is dragged across a counter, slowing down its movement.",153
+,225,pwb_225_metal_wire_bent_into_spiral,"A metal wire is bent into a spiral shape, undergoing plastic deformation to retain the coiled form.",137
+,110,pwb_110_boat_moves_across_lake,"A boat moves across a lake, leaving a V-shaped wake as it displaces water along its path.",126
+,138,pwb_138_glue_flows_out_of_bottle_onto_paper,"Glue slowly flows out of a bottle onto paper in thick lines, sticking onto the surface.",120
+,268,pwb_268_small_model_bridge_and_full_scale_bridge,"A small model bridge and a full-scale bridge are tested under weight, with the model deforming under heavy loads while the full-scale bridge distributes force more effectively.",119
+,263,pwb_263_small_and_large_drum_are_struck_with,"A small and large drum are struck with drumsticks, with the larger drum having a greater surface area and air displacement.",112
+,139,pwb_139_lava_flows_down_side_volcano,"Molten lava moves sluggishly down the side of the volcano, cooling and thickening as it descends.",106
+hard,131,pwb_131_cork_dropped_glass_water,"When a cork is dropped into a glass of water, it briefly sinks slightly before remaining afloat at the surface of the water, partially submerged.",103
+,122,pwb_122_sand_is_poured_in_hourglass,"Fine sand grains fall uniformly through the narrow neck of an hourglass, forming a conical pile below.",98
+hard,106,pwb_106_bathtub_s_drain_is_opened,"A bathtub's drain is opened, resulting in a vortex forming as the water drains, and the water level in the bathtub gradually decreases.",90
+,066,pwb_066_spring_is_pressed_from_both_ends_by,"A spring is pressed from both ends by hand, compressing the spring and shortening its length.",88
+,162,pwb_162_baseball_hits_pillow,"A baseball hits a pillow, compressing the fabric as the ball deforms upon contact, absorbing some of the impact before bouncing away.",86
+,254,pwb_254_breeze_over_leaf_and_tree_branch,"A light breeze blows over a leaf and a tree branch, lifting and carrying the leaf while the tree branch sways but resists movement.",74
+medium,265,pwb_265_cube_basketball_roll_down_hill_zero,"A cube and a basketball roll down a hill from zero speed, with the basketball gaining speed quickly due to its smooth, rounded shape, while the cube tumbles awkwardly, slowing as its flat faces catch against the ground.",72
+,228,pwb_228_clay_sculpture_is_reshaped,"A clay sculpture is reshaped, retaining the new form due to plastic deformation.",71
+,081,pwb_081_bowstring_is_pulled_back_and_then_released,"As a bowstring is pulled back, the bow flexes backwards, and when it is released the bowstring propels an arrow forwards as the bow returns to its original shape.",69
+hard,236,pwb_236_dry_twig_breaks_when_stepped_on,"A dry twig breaks when stepped on, snapping sharply without bending.",69
+hard,163,pwb_163_steel_ball_drops_onto_soft_clay,"A steel ball drops onto a soft clay block, and the surface of the clay visibly deforms and shows an indentation.",67
+,272,pwb_272_small_large_tent_wind,"A small and large tent are set up in the wind, with the smaller tent flapping vigorously and risking collapse while the larger tent remains stable.",66
+,212,pwb_212_two_fingers_pull_on_rubber_band,"A rubber band is stretched between two fingers, elongating under tension and demonstrating elastic deformation.",63
+,123,pwb_123_handful_rice_tossed_air,"A handful of rice is tossed into the air, making the rice grains arc through the air, falling back to the ground in a dispersed pattern.",61
+,182,pwb_182_car_s_headlights_move_through_tunnel,"A car's headlights move through a tunnel, creating two beams of light that illuminate the tunnel's walls and floor.",55
+,083,pwb_083_bungee_jumper_leaps_from_bridge,"A bungee cord stretches, storing elastic energy that pulls the jumper back upward.",54
+,179,pwb_179_candle_is_carried_down_hallway,"A candle is carried down a hallway, and the flickering light casts shifting and elongating shadows along the walls and floor.",53
+,111,pwb_111_glass_water_stirred_spoon,"A glass of water is stirred by a spoon, making the water form a vortex spiraling toward the center.",50
+,017,pwb_017_ball_rolls_around_in_bowl,"A ball rolls around in a bowl in a circular motion, following the shape of the bowl.",49
+,262,pwb_262_pebble_and_boulder_thrown_into_lake,"A pebble and a boulder are thrown into a lake, with the pebble creating small ripples and the boulder generating large, expanding waves.",49
+,068,pwb_068_rubber_band_pulled_both_ends,"A rubber band is pulled from both ends, stretching the rubber band and elongating it in the direction it is pulled.",48
+hard,079,pwb_079_rubber_band_stretched_then_released,"A rubber band lengthens as it is stretched, and quickly snaps back to its original shape when it is released.",48
+,222,pwb_222_spring_compressed_released,"A spring is compressed and released, storing potential energy and returning to its original shape when released.",48
+medium,040,pwb_040_two_toy_cars_collide_on_track,"Two toy cars collide on a track, causing one to spin while the other continues in a new direction",47
+,201,pwb_201_light_from_following_car_hits_side_mirror,"A car's side mirror reflects a following vehicle, with the curved surface reducing the image size and altering the perceived distance.",47
+hard,255,pwb_255_large_and_small_boat_on_waves,"A large and small boat float on ocean waves, with the small boat rising and falling dramatically while the larger boat moves steadily with minimal rocking.",47
+,056,pwb_056_raindrop_falls_from_leaf,"A raindrop falls from the tip of a leaf, accelerating until it merges with water on the ground.",46
+,108,pwb_108_faucet_drips_into_sink_full_of_water,"Droplets from a faucet drip into a sink full of water, creating small splashes and surface waves that radiate outward.",46
+hard,137,pwb_137_molasses_is_poured_onto_stack_of_pancakes,"Molasses poured onto pancakes moves slowly and thickly, cascading down the stack of pancakes without separating into droplets.",44
+,078,pwb_078_palm_tree_hit_by_strong_winds,"A palm tree is hit by strong winds, causing it to bend in the wind, while the tree tries to return to its original shape.",42
+,140,pwb_140_paint_poured_onto_canvas,"Paint flows in vibrant streaks, blending at the edges as it spreads across the surface of a canvas.",42
+,070,pwb_070_sponge_squeezed_tightly,"A sponge is squeezed tightly, compressing the sponge.",40
+,146,pwb_146_wrench_tightens_bolt,"A wrench tightens a bolt, and the wrench applies torque to the bolt, causing it to rotate and secure into place.",40
+,178,pwb_178_sun_rises_over_mountain_range,"As the sun rises over a mountain range, sunlight gradually illuminates the peaks while the valleys remain shadowed.",40
+,181,pwb_181_streetlamp_illuminates_falling_snow,"A streetlamp illuminates falling snow, with the light reflecting off snowflakes.",39
+,028,pwb_028_record_played_on_turntable,"As a record is played on a turntable, it spins at a constant speed",37
+,217,pwb_217_pressure_applied_released_credit_card,"A credit card is bent and released, flexing under pressure and snapping back into its flat shape.",37
+,221,pwb_221_rubber_ball_bounces_off_wall,"A rubber ball bounces off a wall, deforming on impact and springing back to its original shape as it rebounds.",37
+hard,226,pwb_226_metal_spoon_is_bent_by_hand,"A metal spoon is bent by hand, undergoing plastic deformation and remaining distorted after the force is applied.",36
+hard,015,pwb_015_car_drifts_around_sharp_turn,"A car drifts around a sharp turn, taking a circular path of travel.",35
+hard,091,pwb_091_vibrating_string_on_guitar_stops_moving,"A guitar string's vibrations lose amplitude, eventually ceasing as energy dissipates.",34
+,130,pwb_130_beach_ball_thrown_pool,"A beach ball is thrown into a pool, where it floats atop the water, floating steadily.",34
+,142,pwb_142_spinning_top_rotates_table,"A spinning top rotates on a table. The top maintains balance while spinning, gradually slowing down as friction reduces its rotational energy.",34
+medium,177,pwb_177_flashlight_moves_across_dark_room,"A flashlight moves across a dark room, and the beam of light follows its movement, illuminating objects directly in its path while leaving others in shadow.",34
+,277,pwb_277_tall_building_sways_high_wind,"A tall building sways in high wind, oscillating more than a shorter building of the same material.",34
+hard,016,pwb_016_tetherball_swings_around_pole_being_hit,"A tetherball swings around the pole in a circular motion after being hit, with tension in the rope maintaining its path",33
+,044,pwb_044_sled_slides_down_snowy_hill,"A sled slides down a snowy hill, gradually slowing as friction increases.",33
+,276,pwb_276_small_wooden_plank_bends_under_weight,"A small wooden plank bends under a weight, flexing more than a larger, thicker plank under the same force.",33
+medium,087,pwb_087_spinning_top_experiences_friction,"A spinning top loses energy to friction, gradually slowing until it tips over.",32
+,133,pwb_133_log_drifts_downriver,"A log floats, with the majority of its mass above water, moving steadily with the current as it drifts downriver.",32
+,011,pwb_011_stone_thrown_across_river,"A stone is thrown across a river, and the stone follows a curved trajectory, peaking before falling to the far bank.",31
+medium,046,pwb_046_puck_slides_ice,"A hockey puck glides smoothly across ice, maintaining speed with minimal resistance before eventually stopping.",31
+,202,pwb_202_light_mountains_reaches_still_lake,"A lake reflects the surrounding mountains, forming a near-perfect mirror image of the landscape due to the still water.",31
+,003,pwb_003_train_moves_along_straight_track_at_constant,"A train moves along a straight track at constant speed, moving only in a straight line, with no acceleration or deceleration along the track.",30
+,198,pwb_198_sunlight_shines_onto_mirror_room,"A mirror reflects sunlight into a room, redirecting the light at an equal angle.",30
+easy,218,pwb_218_rubber_band_ball_is_dropped_onto_desk,"A rubber band ball is dropped onto a desk, compressing slightly on impact and rebounding due to stored elastic energy.",29
+,238,pwb_238_porcelain_vase_drops_on_floor,"A porcelain vase shatters when dropped on floor, breaking into large, irregular pieces without bending.",29
+,094,pwb_094_rollercoaster_moves_between_hills_of_different_heights,"As a rollercoaster moves over hills, the rollercoaster speeds up as it descends each hill, and slows down as it reaches the peak of each hill.",28
+,152,pwb_152_glass_of_water_is_placed_precariously_near,"A glass of water is placed near the edge of a table, and is able to balance on the table as long as its center of mass remains above the table surface.",28
+,065,pwb_065_rope_pulled_both_ends,"A rope is pulled from both ends, slightly stretching the rope and making it taut.",27
+,209,pwb_209_sunlight_passes_through_translucent_curtain,"A translucent curtain diffuses sunlight, scattering the light and forming soft, overlapping shadows on the surface below.",27
+,247,pwb_247_small_pebble_and_large_boulder_are_rolled,"A small pebble and a large boulder are rolled down a hill with the same force, with the boulder accelerating more slowly but maintaining greater momentum while the pebble reaches higher speeds more quickly.",27
+,007,pwb_007_soccer_ball_rolls_toward_goal_directly_after,"A soccer ball rolls toward the goal directly after being kicked, moving in a straight line with no curve or arc in the ball's path.",25
+,077,pwb_077_rollercoaster_reaches_peak_of_track_and_begins,"A rollercoaster reaches the peak of a track, from where it begins to speed up as it descends.",25
+,187,pwb_187_hand_passes_over_table_lamp,"A hand passes over a table lamp, partially blocking the light and creating overlapping, diffused shadows on the surface below.",25
+,203,pwb_203_light_passes_through_magnifying_glass,"Light bends through a magnifying glass, refracting and enlarging the image beneath while distorting its edges.",24
+medium,267,pwb_267_small_and_large_arch_are_tested_with,"A small and large arch are tested with weights, with the small arch deforming earlier while the large arch supports greater loads.",24
+,024,pwb_024_wind_blows_windmill,"As a steady wind blows at a windmill, the windmill's blades rotate around its fixed axis.",23
+,048,pwb_048_coin_slides_stop,"A coin slides, losing speed as it comes to a stop.",22
+,097,pwb_097_yo_yo_moves_up_down_string,"A yo-yo converts kinetic energy to potential energy as it rises and falls, conserving energy through the cycle.",22
+,250,pwb_250_feather_stone_dropped_vacuum_chamber,"A feather and a stone are dropped in a vacuum chamber, where both fall at the same rate without air resistance, unaffected by their mass.",22
+,002,pwb_002_skateboard_rolls_down_flat_sidewalk,"A skateboard rolls steadily down a flat sidewalk in a straight line, driven by the initial push, with minimal friction slowing it down.",21
+easy,121,pwb_121_salt_is_sprinkled_onto_table,"As salt is sprinkled onto a table, salt grains scatter randomly, accumulating in uneven clusters on the surface.",21
+,176,pwb_176_lighthouse_beam_rotates,"A lighthouse beam rotates across the ocean, illuminating the water in a sweeping arc.",21
+,214,pwb_214_pressure_applied_wooden_stick,"A wooden stick bends slightly when pressed, resisting deformation but demonstrating limited elasticity.",21
+,273,pwb_273_small_and_large_rock_wall_face_powerful,"A small and large rock wall face a powerful wave, with the small wall crumbling under the force while the large wall absorbs the impact and stands firm.",21
+hard,278,pwb_278_small_rod_snaps_under_tension_thicker,"A small rod snaps under tension while a thicker rod stays intact, as the smaller rod cannot withstand the same tensile force.",21
+,134,pwb_134_open_bottle_of_ketchup_is_held_upside,"An open bottle of ketchup is held upside down, and initially no ketchup flows, and then flows out rapidly.",20
+medium,180,pwb_180_ceiling_fan_spins_under_bright_light,"A ceiling fan spins under a bright light, intermittently blocking the light and creating rhythmic moving shadows around the room.",20
+,270,pwb_270_small_large_tree_sway_storm,"A small and large tree sway during a storm, with the small tree bending significantly while the large tree moves slightly.",20
+,271,pwb_271_toy_building_block_skyscraper_subjected_shaking,"A toy building block and a skyscraper are subjected to shaking, with the block falling easily while the skyscraper's structure absorbs vibrations and remains upright.",20
+medium,031,pwb_031_bowling_ball_rolls_toward_pins,"As a bowling ball rolls towards the pins, it simultaneously rotates around its axis and moves towards the pins in translational motion.",19
+hard,038,pwb_038_car_crashes_into_stationary_barrier,"A car crashes into a stationary barrier, crumpling the front end while the barrier remains intact.",19
+,261,pwb_261_small_large_spring_compressed_hand,"A small and large spring are compressed by hand, with the larger spring requiring more force to compress but storing greater potential energy.",19
+hard,053,pwb_053_glass_cup_falls_from_table,"A glass cup drops from a table, shattering upon impact with the floor.",18
+hard,071,pwb_071_dam_opened,"A dam is opened, causing the stationary water to begin moving out rapidly.",18
+easy,027,pwb_027_ferris_wheel_operates_at_amusement_park,"As the Ferris wheel operates, it rotates about its central hub.",17
+medium,037,pwb_037_two_billiard_balls_collide,"Two billiard balls collide, bouncing off of each other continuing to move in opposite directions.",17
+easy,072,pwb_072_rock_sits_at_edge_of_hill_and,"A rock sitting at the edge of a hill begins to accelerate down the hill, picking up speed as it descends.",17
+,186,pwb_186_branch_sways_in_front_of_streetlight,"A tree branch sways in front of a streetlight, intermittently blocking the light and casting shifting shadows on the ground.",17
+,204,pwb_204_hanging_plant_is_near_window_at_dusk,"A hanging plant casts a shadow near a window at dusk, with the low-angle light creating soft, elongated shadows with blurred edges.",17
+,260,pwb_260_small_large_stone_rolled_down_slope,"A small and large stone are rolled down a slope, with the larger stone gathering more kinetic energy as it rolls.",17
+,004,pwb_004_paper_airplane_glides_straight_across_room,"A paper airplane flies in a straight line, maintaining direction and elevation as it flies across the room.",16
+,082,pwb_082_spring_loaded_toy_pressed_down_released,"A compressed spring in a toy releases energy, launching the toy upward.",16
+,159,pwb_159_suitcase_tips_packed_unevenly,An unevenly packed suitcase tips over due to an unbalanced distribution of weight shifting its center of mass.,16
+,029,pwb_029_tumbleweed_blows_across_desert,"A tumbleweed blows across the desert, rotating as it moves in the direction of travel.",15
+,055,pwb_055_basketball_falls_into_hoop,"A basketball falls through a hoop, accelerating under gravity before bouncing off the court.",15
+,064,pwb_064_slack_rope_used_pull_box,"As a slack rope is used to pull a box, first the box remains stationary until the rope is pulled taut, then the box is pulled by tension in the rope.",15
+,069,pwb_069_steel_rod_pushed_both_ends,"A steel rod is pushed from both ends, compressing the rod.",15
+,166,pwb_166_flexible_wooden_board_struck_falling_object,"A flexible wooden board bends upon being struck by a falling object, then returns to its original shape.",15
+,043,pwb_043_car_drives_on_icy_road,"A car drives on an icy road, slipping on patches of ice.",14
+easy,045,pwb_045_box_pushed_across_wooden_floor,"A box is pushed across a wooden floor, slowing down rapidly when force is no longer applied, eventually coming to a stop.",14
+medium,088,pwb_088_skateboard_rolls_on_ground_and_experiences_friction,"As a skateboard rolls on the ground, it slows down and the wheels spin slower, and the skateboard eventually stops moving entirely.",14
+,096,pwb_096_marble_released_top_half_pipe,"A marble oscillates in a half-pipe, reaching the same height on both sides, conserving mechanical energy.",14
+medium,157,pwb_157_backpack_is_loaded_off_center,"A backpack is loaded off center, shifting the center of mass and causing it to lose balance and tip forward.",14
+,158,pwb_158_crane_lifts_large_object,"A crane lifts a large object, applying upward force to counteract gravity and suspending the load securely in the air.",14
+,161,pwb_161_bowling_ball_strikes_pin,The bowling pin tips and falls once the force from the ball shifts its center of mass beyond its base.,14
+medium,248,pwb_248_feather_and_stone_in_air,"A feather and a stone are dropped in the air, where both fall, and the stone drop much faster.",14
+,274,pwb_274_thin_thick_rope_pulled_tug_war,"A thin and thick rope are pulled in a tug-of-war, with the thin rope snapping under tension while the thick rope holds.",14
+,019,pwb_019_moon_orbits_around_planet,"The moon travels in near-circular motion around the planet, influenced by gravitational forces.",13
+,095,pwb_095_pendulum_swings_between_two_peaks,"A pendulum swings back and forth, converting kinetic energy to potential energy at the peaks and vice versa at the lowest point.",13
+medium,098,pwb_098_ball_is_released_on_one_side_of,"A ball in a bowl rolls back and forth between the two sides, speeding up as it descends into the bowl, and slowing down as it rolls upwards.",13
+medium,052,pwb_052_rock_is_dropped_from_cliff,"A rock falls freely from a cliff, accelerating as it descends until it impacts the surface below.",12
+,150,pwb_150_stack_of_books_is_precariously_placed_on,"A stack of books is precariously placed on a table, teetering at an angle and risking collapse due to uneven weight distribution.",12
+,010,pwb_010_basketball_is_shot_toward_hoop_from_distance,"A basketball is shot toward the hoop from a distance, following a parabolic arc, and reaching its maximum height before descending into the hoop.",11
+,021,pwb_021_satellite_orbits_earth,"The satellite maintains circular motion, held in orbit by Earth's gravity.",11
+,025,pwb_025_ceiling_fan_is_turned_on,"As a ceiling fan is turned on, the fan blades begin rotating around the central axis.",11
+,085,pwb_085_ceiling_fan_is_turned_off,"A ceiling fan is turned off, resulting in the fan slowly coming to a halt",11
+,124,pwb_124_snow_falls_gently_sky_onto_ground,"Snowflakes drift downward, accumulating gradually as they land on the ground.",11
+,207,pwb_207_low_angle_sunlight_falls_on_tree,"A tree casts shadows at sunset, with the low-angle sunlight creating elongated and soft-edged shadows.",11
+,213,pwb_213_force_applied_removed_plastic_ruler,"A plastic ruler bends under force but returns to its original shape when the force is removed, showing flexibility.",11
+,215,pwb_215_hydraulic_press_pushes_on_steel_rod,"A steel rod bends when pushed by a hydraulic press, deforming slightly and springing back to its original form when the force is removed.",11
+,035,pwb_035_rolling_suitcase_moves_through_airport,"A rolling suitcase moves through the airport, and the wheels of the suitcase rotate while the suitcase itself undergoes translational motion.",10
+,051,pwb_051_apple_falls_from_tree_branch,"An apple falls from a tree branch, accelerating under gravity until it hits the ground.",10
+,194,pwb_194_sunlight_shines_through_bottle_of_water_onto,"A bottle of water refracts sunlight onto the table, bending the light and creating a bright spot with colors.",10
+,039,pwb_039_basketball_hits_ground_being_dropped,"A basketball hits the ground after being dropped, where it bounces off the ground, gradually losing height with each bounce.",9
+,067,pwb_067_wooden_plank_has_weight_top,"A wooden plank has a weight on top of it, causing the plank to slightly bend underneath the weight.",9
+,030,pwb_030_rolling_tire_moves_down_street,"As a tire rolls down the street, it rotates around its axle as it moves horizontally.",8
+,032,pwb_032_soccer_ball_rolls_across_field,"A soccer ball rolls across the field, spinning as it moves from one end of the field of the field to the other.",8
+,041,pwb_041_falling_metal_block_strikes_metal_plate,"A metal block falls onto a steel plate, producing a loud clang and slight deformation on the surface.",8
+easy,074,pwb_074_pendulum_released_raised_position,"As a pendulum is released from a raised position, it swings downward, accelerating as it reaches its lowest point, and decelerating as it ascends.",8
+,154,pwb_154_chair_on_uneven_floor,"A chair is placed on an uneven floor, causing it to wobble as its legs fail to make uniform contact with the surface.",8
+,205,pwb_205_table_lamp_light_falls_on_vase,"A table lamp casts a shadow of a vase, creating a sharp shadow near the vase and softer edges.",8
+,034,pwb_034_car_drives_forward,"As a car drives forward, the car's wheels spin in the same direction as the car moves.",7
+,047,pwb_047_book_slides_off_table,"A book slides off the edge of a table, slowing as it rubs against the surface before falling.",7
+,224,pwb_224_rubber_tire_is_dropped_and_falls_into,"A rubber tire is dropped and falls into the ground. The rubber tire bounces after being dropped, deforming upon impact and regaining its shape as it rebounds.",7
+medium,089,pwb_089_bouncy_ball_bounces_freely,"A ball loses energy with each bounce, eventually coming to rest on the floor.",6
+,165,pwb_165_soccer_ball_hits_wall,"A soccer ball hits a wall, and the ball momentarily compresses on contact before bouncing away.",6
+,168,pwb_168_tennis_ball_is_run_over_by_car,"A tennis ball is run over by a car tire, causing it to flatten and lose its bounce, with the air rapidly escaping and the rubber compressing under the weight.",6
+,275,pwb_275_large_steel_beam_placed_horizontally_between,"A large steel beam is placed horizontally between two supports, sagging slightly in the middle under its weight.",6
+easy,023,pwb_023_bicycle_wheel_spins_while_suspended_in_air,"A bicycle wheel undergoes rotational motion without translational movement, spinning around its central axle.",5
+easy,151,pwb_151_ladder_leans_against_wall,"A ladder leans against a wall, and the ladder remains upright as long as its center of mass stays between its base and the point of contact with the wall.",5
+easy,005,pwb_005_marble_rolls_along_flat_table,A marble rolls along a flat table in a straight line.,4
+,160,pwb_160_table_is_pushed_but_stays_upright,A table is pushed but stays upright. The table resists tipping as long as its center of mass remains within the base area.,4
+easy,210,pwb_210_overhead_sunlight_passes_through_fence,"A fence casts shadows on the ground at noon, with the direct overhead sunlight producing sharp, well-defined shadows.",3

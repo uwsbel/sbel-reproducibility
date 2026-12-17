@@ -1,0 +1,304 @@
+{
+  "schema_version": 1,
+  "skills": {
+    "baseline/code_style": {
+      "phases": [
+        "codegen",
+        "repair"
+      ],
+      "description": "Universal truth-style output, review-only stripping, and completeness contract.",
+      "always": true,
+      "provides": [
+        "code.style"
+      ],
+      "requires": []
+    },
+    "baseline/system": {
+      "phases": [
+        "codegen",
+        "repair"
+      ],
+      "description": "Universal ChSystem creation, gravity, solver, data path, and collision-system setup.",
+      "always": true,
+      "provides": [
+        "physics.system"
+      ],
+      "requires": []
+    },
+    "baseline/bodies": {
+      "phases": [
+        "codegen",
+        "repair"
+      ],
+      "description": "Universal rigid-body factories, dimensions, mass properties, collision, and visuals.",
+      "always": true,
+      "provides": [
+        "physics.rigid_body"
+      ],
+      "requires": [
+        "baseline/system"
+      ]
+    },
+    "baseline/render": {
+      "phases": [
+        "codegen",
+        "repair"
+      ],
+      "description": "Universal headless OptiX sensor-camera rendering and camera-framing rules.",
+      "always": true,
+      "output_modes": [
+        "headless"
+      ],
+      "provides": [
+        "rendering.headless"
+      ],
+      "requires": [
+        "baseline/system"
+      ]
+    },
+    "baseline/plots": {
+      "phases": [
+        "codegen",
+        "repair"
+      ],
+      "description": "Physics output profile (no camera/GPU): numeric CSV evidence and declared diagrams instead of sensor video.",
+      "always": true,
+      "output_modes": [
+        "plots"
+      ],
+      "provides": [
+        "rendering.plots"
+      ],
+      "requires": [
+        "baseline/system"
+      ]
+    },
+    "feature/sensor/camera": {
+      "phases": [
+        "codegen",
+        "repair"
+      ],
+      "description": "Camera outputs beyond a plain video: grayscale, resized or several streams, noise, lens models, reading pixels back.",
+      "always": false,
+      "output_modes": [
+        "headless"
+      ],
+      "provides": [
+        "rendering.sensor_camera"
+      ],
+      "requires": [
+        "baseline/render"
+      ]
+    },
+    "feature/sensor/manager": {
+      "phases": [
+        "codegen",
+        "repair"
+      ],
+      "description": "Sensor manager details for lidar, GPS and IMU, and lighting traps; the render skill covers ordinary cameras.",
+      "always": false,
+      "output_modes": [
+        "headless"
+      ],
+      "provides": [
+        "rendering.sensor_manager"
+      ],
+      "requires": [
+        "feature/sensor/camera"
+      ]
+    },
+    "feature/contact": {
+      "phases": [
+        "codegen",
+        "repair"
+      ],
+      "description": "Contact, collision, friction, restitution, and NSC/SMC material behavior.",
+      "provides": [
+        "interaction.contact"
+      ],
+      "requires": [
+        "baseline/system",
+        "baseline/bodies"
+      ]
+    },
+    "feature/joints": {
+      "phases": [
+        "codegen",
+        "repair"
+      ],
+      "description": "Joints, constraints, springs, motors, shafts, and gear mechanisms.",
+      "provides": [
+        "mechanism.joints"
+      ],
+      "requires": [
+        "baseline/system",
+        "baseline/bodies"
+      ]
+    },
+    "feature/rotations": {
+      "phases": [
+        "codegen",
+        "repair"
+      ],
+      "description": "Nontrivial quaternion, axis-angle, Euler, and frame transformations.",
+      "provides": [
+        "math.rotations"
+      ],
+      "requires": []
+    },
+    "feature/fea": {
+      "phases": [
+        "codegen",
+        "repair"
+      ],
+      "description": "Bodies that change shape: ropes, strings, cables and bands (ANCF cable), bending or buckling beams, cloth and shells, soft solids, denting/crushing thin metal cans, plasticity, and PyChrono FEA element solvers.",
+      "provides": [
+        "physics.fea"
+      ],
+      "requires": [
+        "baseline/system"
+      ]
+    },
+    "feature/fsi": {
+      "phases": [
+        "codegen",
+        "repair"
+      ],
+      "description": "Causal liquid or granular SPH/FSI, including CRM terrain.",
+      "provides": [
+        "fluid.liquid.fsi",
+        "terrain.crm"
+      ],
+      "covers": [
+        "scene.mesh"
+      ],
+      "requires": [
+        "feature/contact"
+      ]
+    },
+    "feature/vehicle/wheeled_vehicle": {
+      "phases": [
+        "codegen",
+        "repair"
+      ],
+      "description": "Built-in PyChrono wheeled and tracked vehicle wrappers.",
+      "provides": [
+        "platform.vehicle.wrapper"
+      ],
+      "requires": [
+        "feature/vehicle/terrain",
+        "feature/vehicle/driver"
+      ]
+    },
+    "feature/vehicle/terrain": {
+      "phases": [
+        "codegen",
+        "repair"
+      ],
+      "description": "Rigid, SCM, CRM, heightmap, or sampled-road terrain for mobile platforms.",
+      "provides": [
+        "terrain.vehicle"
+      ],
+      "requires": [
+        "feature/contact"
+      ]
+    },
+    "feature/vehicle/driver": {
+      "phases": [
+        "codegen",
+        "repair"
+      ],
+      "description": "Driving a vehicle with feedback: the path-following driver that keeps it on a road, your own control on its measured state, and a script that runs as is.",
+      "provides": [
+        "control.vehicle"
+      ],
+      "requires": [
+        "baseline/system"
+      ]
+    },
+    "feature/rover": {
+      "phases": [
+        "codegen",
+        "repair"
+      ],
+      "description": "Built-in Viper, Curiosity, or TurtleBot rover models and controls.",
+      "provides": [
+        "platform.rover.builtin"
+      ],
+      "requires": [
+        "feature/rotations",
+        "feature/contact"
+      ]
+    },
+    "feature/urdf": {
+      "phases": [
+        "codegen",
+        "repair"
+      ],
+      "description": "Explicitly requested external URDF robot or arm import.",
+      "provides": [
+        "platform.robot.urdf"
+      ],
+      "requires": [
+        "baseline/system"
+      ]
+    },
+    "feature/ros": {
+      "phases": [
+        "codegen",
+        "repair"
+      ],
+      "description": "ROS 2 handlers for simulation, sensor, robot, or vehicle state.",
+      "provides": [
+        "integration.ros2"
+      ],
+      "requires": [
+        "baseline/system"
+      ]
+    },
+    "feature/assets": {
+      "phases": [
+        "codegen",
+        "repair"
+      ],
+      "description": "External or generated mesh assets, scaling, collision, and placement.",
+      "provides": [
+        "scene.mesh"
+      ],
+      "requires": [
+        "feature/contact"
+      ]
+    },
+    "baseline/sim_loop": {
+      "phases": [
+        "codegen",
+        "repair"
+      ],
+      "description": "Only custom stepping or render cadence beyond the canonical loop.",
+      "provides": [
+        "loop.custom"
+      ],
+      "requires": [
+        "baseline/system"
+      ]
+    },
+    "feature/support_surfaces": {
+      "phases": [
+        "codegen",
+        "repair"
+      ],
+      "description": "Resting placement: support surfaces, stacking gaps and footing so props neither float, sink nor eject.",
+      "provides": [],
+      "requires": []
+    },
+    "feature/asset_discovery": {
+      "phases": [
+        "codegen",
+        "repair"
+      ],
+      "description": "Finding, measuring and minting mesh assets and their real-world dimensions.",
+      "provides": [],
+      "requires": []
+    }
+  }
+}

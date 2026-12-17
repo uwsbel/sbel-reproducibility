@@ -1,0 +1,5 @@
+#!/bin/sh
+# Run chrono-agentic with the PyChrono interpreter named in .runtime/capabilities.json.
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+PY="$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['python'])" "$ROOT/.runtime/capabilities.json")" || exit 2
+cd "$ROOT" && PYTHONPATH="$ROOT" exec "$PY" -u -m infra "$@"

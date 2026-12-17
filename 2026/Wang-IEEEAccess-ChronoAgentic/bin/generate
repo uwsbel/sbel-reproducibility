@@ -1,0 +1,134 @@
+#!/usr/bin/env python3
+"""Prepare one fresh demo under history/ and hand it to the standard runner."""
+import argparse
+import json
+import os
+import re
+import shutil
+from datetime import datetime
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+HISTORY = ROOT / 'history'
+
+
+def saved_request(demo):
+    record = demo / 'run.json'
+    data = json.loads(record.read_text()) if record.is_file() else {}
+    if not isinstance(data, dict):
+        raise ValueError(f'invalid run record: {record}')
+    if isinstance(data.get('request'), str) and data['request'].strip():
+        return data['request']
+    for path in (demo / 'prompt.txt', demo / 'iteration_000/prompt.txt'):
+        if path.is_file():
+            return path.read_text()
+    if isinstance(data.get('prompt'), str):
+        project = demo.parent.parent
+        path = (project / data['prompt']).resolve()
+        if path.is_relative_to(project / 'prompt') and path.is_file():
+            return path.read_text()
+    raise ValueError(f'no saved request in {demo}')
+
+
+def source(value):
+    path = Path(value)
+    if len(path.parts) == 1 and len(value.encode()) < 240 and (HISTORY / path).is_dir():
+        path = Path('history') / path
+    if path.parts[:1] == ('history',):
+        demo = (ROOT / path).resolve()
+        if '..' in path.parts or demo.parent.name != 'history' or not demo.is_relative_to(ROOT):
+            raise ValueError('expected one demo under history/')
+        return demo.name, saved_request(demo), demo
+    if path.parts[:1] == ('prompt',) or (path.suffix == '.txt' and ' ' not in value):
+        prompt = (ROOT / path).resolve()
+        if not prompt.is_relative_to(ROOT / 'prompt') or prompt.suffix != '.txt':
+            raise ValueError('expected prompt/<file>.txt')
+        return prompt.stem, prompt.read_text(), None
+    if not value.strip() or path.is_absolute() or value in ('.', '..'):
+        raise ValueError('expected one request, prompt file or history demo')
+    return re.sub('[^a-z0-9]+', '_', value.lower())[:48].strip('_') or 'demo', value, None
+
+
+def copy_tree(folder, destination):
+    # The builder must only see files from the selected asset snapshot.
+    if folder.is_symlink() or any(p.is_symlink() for p in folder.rglob('*')):
+        raise ValueError(f'linked files in asset snapshot: {folder}')
+    shutil.copytree(folder, destination)
+
+
+def copy_assets(demo, request, destination):
+    if not (demo / 'iteration_000/prompt.txt').is_file() or (demo / 'assets').is_dir():
+        for folder in [demo, *sorted(demo.glob('iteration_*'), reverse=True)]:
+            if (folder / 'assets').is_dir():
+                copy_tree(folder / 'assets', destination)
+                break
+        return request
+    return archived_assets(demo.parent.parent, request, destination)
+
+
+def archived_assets(project, request, destination):
+    # Older runs shared a project catalog. Include the mesh directories it indexes.
+    names = set(re.findall(r'\bassets/([\w.-]+)', request))
+    if 'mesh_catalog.json' in names:
+        catalog = json.loads((project / 'assets/mesh_catalog.json').read_text())
+        if not isinstance(catalog, dict):
+            raise ValueError('invalid mesh catalog')
+        for item in catalog.values():
+            if not isinstance(item, dict) or not isinstance(item.get('path'), str):
+                raise ValueError('invalid mesh catalog path')
+            names.add(item['path'].split('/')[0])
+    policies = set(re.findall(r'(?<![\w/])Policy/([\w.-]+\.onnx)', request))
+    for name in sorted(names | {'Policy/' + p for p in policies}):
+        src = project / ('assets' if name in names else '') / name
+        dst = destination / name
+        if name in ('', '.', '..') or not src.resolve().is_relative_to(project):
+            raise ValueError(f'invalid asset: {name}')
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        if src.is_dir():
+            copy_tree(src, dst)
+        else:
+            shutil.copy2(src, dst)
+    return re.sub(r'(?<![\w/])Policy/(?=[\w.-]+\.onnx)', 'assets/Policy/', request)
+
+
+def prepare(stem, request, demo):
+    name = f'{stem[:64]}_{datetime.now():%Y%m%d_%H%M%S_%f}'
+    run = HISTORY / name
+    workspace = ROOT / '.runtime/workspace' / name
+    workspace.mkdir(parents=True)
+    try:
+        if demo:
+            request = copy_assets(demo, request, workspace / 'assets')
+        run.mkdir(parents=True)
+    except Exception:
+        shutil.rmtree(workspace)
+        raise
+    prompt = run / 'prompt.txt'
+    prompt.write_text(request)
+    return name, prompt
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
+    parser.add_argument('demo', help='history/<demo>, prompt/<file>.txt or one quoted request')
+    parser.add_argument('--max-iterations', type=int)
+    args = parser.parse_args()
+    options = []
+    if args.max_iterations is not None:
+        if args.max_iterations < 1:
+            parser.error('--max-iterations must be positive')
+        options = ['--max-iterations', str(args.max_iterations)]
+    try:
+        stem, request, demo = source(args.demo)
+        if not request.strip():
+            raise ValueError('empty request')
+        name, prompt = prepare(stem, request, demo)
+    except (OSError, ValueError) as exc:
+        parser.error(str(exc))
+    runner = ROOT / 'bin/chrono-agentic'
+    print(f'Run directory: {prompt.parent}', flush=True)
+    os.execv(runner, [runner, 'run', prompt, '--name', name, *options])
+
+
+if __name__ == '__main__':
+    main()

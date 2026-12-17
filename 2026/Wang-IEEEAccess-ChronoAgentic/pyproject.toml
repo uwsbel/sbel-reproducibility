@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "chrono-agentic"
+version = "0.1.0"
+description = "Text to PyChrono 10.0 simulation: one builder, one judge and a script."
+readme = "README.md"
+requires-python = ">=3.12"
+
+# PyChrono 10.0 is selected separately via the user-generated runtime report,
+# never installed from the unrelated PyPI version constraint.
+dependencies = [
+    "numpy>=1.26.0",
+    "matplotlib>=3.8.0",
+    "pillow>=10.0.0",
+    "requests>=2.31.0",
+]
+
+[project.optional-dependencies]
+# Needed only when a simulation loads custom mesh assets / convex decomposition.
+# Install with: pip install -e ".[assets]"
+assets = [
+    "scipy>=1.11.0",
+    "trimesh>=4.0.0",
+    "coacd>=1.0.0",
+    "opencv-python>=4.8.0",
+]
+# 3D asset GENERATION (Mode 2) is intentionally NOT a pip extra: it needs an NVIDIA GPU + the
+# vendored SAM3D stack (vendor/sam3d); setup and dependency locks: README.md#sam3d-setup. The
+# core pipeline (Mode 1) does not need it. See docs/assets.md + README "SAM3D".
+dev = [
+    "pytest>=7.4.0",
+    "black>=23.0.0",
+    "ruff>=0.1.0",
+]
+
+[tool.setuptools]
+# chrono-agentic runs from this checkout (bin/chrono-agentic); this metadata installs dependencies.
+py-modules = []
+
+[tool.black]
+line-length = 100
+
+[tool.ruff]
+line-length = 110
+extend-exclude = ["scripts", "skills", "vendor"]   # kept setup and asset scripts, unchanged
+
+[tool.ruff.lint]
+select = ["E", "F", "C901"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 12
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

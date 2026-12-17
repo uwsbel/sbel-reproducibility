@@ -1,0 +1,35 @@
+# Python & test caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.conda/
+.venv/
+venv/
+
+# Secrets & local config
+.env
+.mcp.json
+.claude/
+
+# Runtime & generated simulation artifacts
+.runtime/
+history/
+outputs/
+output/
+assets/
+vendor/
+
+# Heavy binary outputs & media
+*.mp4
+*.npz
+*.obj
+*.mtl
+*.blend
+*.onnx
+*.pdf
+*.pptx
+*.xlsx
