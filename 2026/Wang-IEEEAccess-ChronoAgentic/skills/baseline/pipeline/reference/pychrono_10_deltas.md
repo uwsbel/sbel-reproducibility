@@ -17,7 +17,7 @@ the compatibility notes do not authorize installing or switching environments.
 
 # PyChrono 9.0.x ↔ 10.0 runtime API deltas
 
-**Verified 2026-07-13 by diffing the two installed envs** (`chrono-code` = 9.0.1, `chrono-10` = 10.0.0)
+**Verified 2026-07-13 by diffing the two installed envs** (`chrono-agentic` = 9.0.1, `chrono-10` = 10.0.0)
 plus the `uwsbel/chrono-rag` index over the 10.0 source (query it with `/rag` or the `search_chrono`
 MCP tool). **The headline: 9→10 is largely ADDITIVE — core rigid-body / system / solver / materials /
 terrain / driver / FSI-granular-and-CFD are UNCHANGED.** Only a handful of surfaces broke; they are all
@@ -166,7 +166,7 @@ driver/build compatibility branches were:
 - OptiX sensor render is **headless** (no `LD_PRELOAD`/`DISPLAY` recipe needed — that recipe was only for
   9.0.1's *Irrlicht* path). When running several GPU jobs concurrently, gate them through the
   `GPU_SLOTS` flock pool (`/tmp/chrono_gpu.<i>.lock`; FSI/SPH always 1).
-- A conda 9.0.1 env (`chrono-code`) may still exist but is no longer the target; author + run 10.0.
+- A conda 9.0.1 env (`chrono-agentic`) may still exist but is no longer the target; author + run 10.0.
 
 ## Skill-vs-source deltas found by retrieval
 

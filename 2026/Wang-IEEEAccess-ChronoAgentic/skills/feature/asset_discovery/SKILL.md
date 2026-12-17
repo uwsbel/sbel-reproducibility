@@ -122,11 +122,11 @@ SAM3D minting is the DEFAULT way a distinctive scene prop gets its mesh (e.g.
 "pallet jack", "forklift cage", "industrial spool", a sofa, a dining table): generate
 a real textured mesh rather than reaching for a fixed kit or settling for a primitive
 box. Reuse an existing catalog row only when one already covers the object. Minting is
-an OFFLINE asset-prep step run in the `chrono-code` conda env (torch + SAM3D deps —
+an OFFLINE asset-prep step run in the `chrono-agentic` conda env (torch + SAM3D deps —
 NOT `$CHRONO_PY`, the PyChrono env, which has no torch), never inside `simulation.py`:
 
 ```bash
-conda run -n chrono-code python $REPO_ROOT/scripts/assets/gen_asset.py \
+conda run -n chrono-agentic python $REPO_ROOT/scripts/assets/gen_asset.py \
     --prompt "industrial orange pallet jack" --key palletJack
 # -> writes assets/generated/palletJack.obj (+ .mtl + texture)
 #    and appends {"palletJack": {path, nx, ny, nz}} to assets/mesh_catalog.json
@@ -141,7 +141,7 @@ Rules:
 
 - **Gated / graceful fallback — resolved at PLAN time.** `gen_asset.py` runs in the
   minting env recorded by `setup_sam3d.py` (`.runtime/sam3d.json`, historically
-  `chrono-code`) and needs the SAM3D checkpoints + `OPENAI_API_KEY`; the plan
+  `chrono-agentic`) and needs the SAM3D checkpoints + `OPENAI_API_KEY`; the plan
   role reaches it only through `premint_assets.py`. PLAN declares a real fallback; when
   the premint reports a key `failed`, the plan switches that row to the fallback and
   commits the fallback's measured cell. ASSET_PREP selects a fallback itself only for a

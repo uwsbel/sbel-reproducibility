@@ -56,14 +56,14 @@ def sam3d_python(root=ROOT):
     """argv prefix that runs a script in the minting environment.
 
     Prefers the prefix recorded by setup_sam3d.py (ready + prefix still on disk);
-    falls back to the historical `chrono-code` name so an unrefreshed machine keeps
+    falls back to the historical `chrono-agentic` name so an unrefreshed machine keeps
     working. The report, not this fallback, is the contract.
     """
     report = extra_report('sam3d', root)
     if report and report.get('ready') and isinstance(report.get('execution_prefix'), list) \
             and Path(report.get('prefix', '')).is_dir():
         return list(report['execution_prefix'])
-    return ['conda', 'run', '-n', 'chrono-code', 'python']
+    return ['conda', 'run', '-n', 'chrono-agentic', 'python']
 
 
 def command(python_args, root=ROOT):

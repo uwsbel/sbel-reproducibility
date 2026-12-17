@@ -2,12 +2,12 @@
 """User-run SAM3D minting-stack setup/checks; the report lands in .runtime/sam3d.json.
 
 SAM3D is the optional text/image -> textured-mesh minter behind `gen_asset.py`. It
-lives in its OWN conda environment (historically `chrono-code`), never in the
+lives in its OWN conda environment (historically `chrono-agentic`), never in the
 PyChrono one, and the pipeline only ever consumes the catalog it appends to.
 
     check    probe hardware + the selected environment + sources/weights; never installs
     freeze   snapshot the selected environment's exact package set to vendor/sam3d/sam3d-lock.txt
-    install  create/extend the env (--env NAME, default chrono-code, or --prefix PATH) from the lock (or the upstream manifests with
+    install  create/extend the env (--env NAME, default chrono-agentic, or --prefix PATH) from the lock (or the upstream manifests with
              --from-upstream), clone the pinned sources, apply the 24 GB patch,
              download weights when HF access is already granted, then check
     verify   run one real image -> mesh mint into an isolated catalog (needs the GPU;
@@ -44,7 +44,7 @@ from scripts.runtime.runtime import capture, python_command, run, setting
 REPORT = ROOT / ".runtime/sam3d.json"
 LOCK = ROOT / "vendor/sam3d/sam3d-lock.txt"   # next to what it locks; vendor/ is gitignored
 VENDOR = ROOT / "vendor/sam3d/external"
-DEFAULT_ENV_NAME = "chrono-code"
+DEFAULT_ENV_NAME = "chrono-agentic"
 MIN_VRAM_GB = 16.0     # sam3d_bridge.MIN_VRAM_GB: the SLAT decode cannot fit below this
 MIN_DISK_GB = 20       # two source trees + ~16 GB of weights + JIT caches
 PYTHON = "3.12"

@@ -152,7 +152,7 @@ benchmark runs: without SAM3D, scenes automatically use Chrono's built-in mesh m
 and geometric primitives.
 
 SAM3D needs an NVIDIA GPU with at least **16 GB VRAM** (24 GB is the tested setup),
-about **20 GB free disk**, and a separate Conda environment named `chrono-code`.
+about **20 GB free disk**, and a separate Conda environment named `chrono-agentic`.
 The installer supplies Python 3.12, CUDA build tools, and the model sources.
 Keep this environment separate from PyChrono. Existing meshes and primitives
 remain available without SAM3D.
@@ -160,7 +160,7 @@ remain available without SAM3D.
 **Check the machine and request model access.**
 
 ```bash
-python3 scripts/runtime/setup_sam3d.py check --env chrono-code
+python3 scripts/runtime/setup_sam3d.py check --env chrono-agentic
 ```
 
 If it reports `NOT INSTALLABLE`, read the printed reason. Otherwise, request access
@@ -173,7 +173,7 @@ Hugging Face account and wait for approval.
 before running:
 
 ```bash
-python3 scripts/runtime/setup_sam3d.py install --env chrono-code
+python3 scripts/runtime/setup_sam3d.py install --env chrono-agentic
 ```
 
 The lock file is not included in a fresh clone. Without it, the installer uses
@@ -184,8 +184,8 @@ follow any errors and the checker's `next_steps` before continuing.
 until you authenticate. After both model access requests are approved, run:
 
 ```bash
-conda run --no-capture-output -n chrono-code hf auth login
-python3 scripts/runtime/setup_sam3d.py install --env chrono-code
+conda run --no-capture-output -n chrono-agentic hf auth login
+python3 scripts/runtime/setup_sam3d.py install --env chrono-agentic
 ```
 
 For text-to-3D generation, add your `OPENAI_API_KEY` to the repository's `.env`,
@@ -195,14 +195,14 @@ the OpenAI key.
 **Verify a real mesh and save the working dependency versions.**
 
 ```bash
-python3 scripts/runtime/setup_sam3d.py verify --env chrono-code
+python3 scripts/runtime/setup_sam3d.py verify --env chrono-agentic
 ```
 
 Continue only when it prints **SAM3D: VERIFIED** and saves `verified: true` in
 `.runtime/sam3d.json`. Then create a lock file for future installations:
 
 ```bash
-python3 scripts/runtime/setup_sam3d.py freeze --env chrono-code
+python3 scripts/runtime/setup_sam3d.py freeze --env chrono-agentic
 ```
 
 After configuring either optional component, rerun the validation command in
